@@ -17,6 +17,9 @@ EditorUserSettings:
     RecentlyUsedSceneGuid-1:
       value: 00070c0255070f59090b55751525074412164f28297c7f69787c1c6bb4b6616d
       flags: 0
+    lightmappingBakingProfile:
+      value: 51
+      flags: 0
     vcSharedLogLevel:
       value: 0d5e400f0650
       flags: 0
