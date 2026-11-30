@@ -1,0 +1,932 @@
+{
+    "missionId" : "M01_ExtingIncendiBloc",
+    "title" : "Incendi",
+    "description" : "Incendi en una vivenda plurifamiliar de 4 plantes",
+    "entry": "step_arribada_vivenda",
+    "steps" : [
+        {
+            "stepId" : "step_arribada_vivenda",
+            "type" : "freeroam",
+            "objectiveTitle" : "Arribada al lloc",
+            "objectiveDescription" : "L'autobomba gira la cantonada. Es veu fum per una finestra del 3r pis i gent cridant al carrer. Què fas en arribar?",
+            "activate" : [
+                "trigger_d1_parar_abans_volta",
+                "",
+                "",
+                ""
+            ],
+            "decisions" : [
+                {
+                    "decisionId" : "d1_parar_abans_volta",
+                    "decisionDescrition": "Paro abans d'arribar a l'edifici i dono una volta a peu per veure-ho tot",
+                    "decisionDisplayedText" : "Paro abans i faig una volta a peu per mirar-ho",
+                    "triggeredBy" : "trigger_d1_parar_abans_volta",
+                    "isCorrect" : true,
+                    "effects" : [
+                        {
+                            "flag" : "volta_a_peu", "value" : true
+                        }
+                    ],
+                    "next" : "step_reconeixement_inicial"
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                }
+            ]
+        },
+        {
+        "stepId" : "",
+            "type" : "freeroam",
+            "objectiveTitle" : "",
+            "objectiveDescription" : "",
+            "activate" : [
+                "",
+                "",
+                "",
+                ""
+            ],
+            "decisions" : [
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : true,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                }
+            ]
+        },
+        {
+        "stepId" : "",
+            "type" : "freeroam",
+            "objectiveTitle" : "",
+            "objectiveDescription" : "",
+            "activate" : [
+                "",
+                "",
+                "",
+                ""
+            ],
+            "decisions" : [
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : true,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                }
+            ]
+        },
+        {
+        "stepId" : "",
+            "type" : "freeroam",
+            "objectiveTitle" : "",
+            "objectiveDescription" : "",
+            "activate" : [
+                "",
+                "",
+                "",
+                ""
+            ],
+            "decisions" : [
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : true,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                }
+            ]
+        },
+        {
+        "stepId" : "",
+            "type" : "freeroam",
+            "objectiveTitle" : "",
+            "objectiveDescription" : "",
+            "activate" : [
+                "",
+                "",
+                "",
+                ""
+            ],
+            "decisions" : [
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : true,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                }
+            ]
+        },
+        {
+        "stepId" : "",
+            "type" : "freeroam",
+            "objectiveTitle" : "",
+            "objectiveDescription" : "",
+            "activate" : [
+                "",
+                "",
+                "",
+                ""
+            ],
+            "decisions" : [
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : true,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                }
+            ]
+        },
+        {
+        "stepId" : "",
+            "type" : "freeroam",
+            "objectiveTitle" : "",
+            "objectiveDescription" : "",
+            "activate" : [
+                "",
+                "",
+                "",
+                ""
+            ],
+            "decisions" : [
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : true,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                }
+            ]
+        },
+        {
+        "stepId" : "",
+            "type" : "freeroam",
+            "objectiveTitle" : "",
+            "objectiveDescription" : "",
+            "activate" : [
+                "",
+                "",
+                "",
+                ""
+            ],
+            "decisions" : [
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : true,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                }
+            ]
+        },
+        {
+        "stepId" : "",
+            "type" : "freeroam",
+            "objectiveTitle" : "",
+            "objectiveDescription" : "",
+            "activate" : [
+                "",
+                "",
+                "",
+                ""
+            ],
+            "decisions" : [
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : true,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                }
+            ]
+        },
+        {
+        "stepId" : "",
+            "type" : "freeroam",
+            "objectiveTitle" : "",
+            "objectiveDescription" : "",
+            "activate" : [
+                "",
+                "",
+                "",
+                ""
+            ],
+            "decisions" : [
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : true,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                }
+            ]
+        },
+        {
+        "stepId" : "",
+            "type" : "freeroam",
+            "objectiveTitle" : "",
+            "objectiveDescription" : "",
+            "activate" : [
+                "",
+                "",
+                "",
+                ""
+            ],
+            "decisions" : [
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : true,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                }
+            ]
+        },
+        {
+        "stepId" : "",
+            "type" : "freeroam",
+            "objectiveTitle" : "",
+            "objectiveDescription" : "",
+            "activate" : [
+                "",
+                "",
+                "",
+                ""
+            ],
+            "decisions" : [
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : true,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                }
+            ]
+        },
+        {
+        "stepId" : "",
+            "type" : "freeroam",
+            "objectiveTitle" : "",
+            "objectiveDescription" : "",
+            "activate" : [
+                "",
+                "",
+                "",
+                ""
+            ],
+            "decisions" : [
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : true,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                }
+            ]
+        },
+        {
+        "stepId" : "",
+            "type" : "freeroam",
+            "objectiveTitle" : "",
+            "objectiveDescription" : "",
+            "activate" : [
+                "",
+                "",
+                "",
+                ""
+            ],
+            "decisions" : [
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : true,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                },
+                {
+                    "decisionId" : "",
+                    "decisionDescrition": "",
+                    "decisionDisplayedText" : "",
+                    "triggeredBy" : "",
+                    "isCorrect" : false,
+                    "effects" : [
+                        {
+                            "flag" : "", "value" : true
+                        }
+                    ],
+                    "next" : ""
+                }
+            ]
+        }        
+    ]
+}
