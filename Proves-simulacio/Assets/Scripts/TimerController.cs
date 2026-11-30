@@ -50,4 +50,14 @@ public class TimerController : MonoBehaviour
     {
         currentTime = maxTime;
     }
+
+    public float GetCurrentTime()
+    {
+        return currentTime;
+    }
+
+    public void SetCurrentTime(float time)
+    {
+        currentTime = time;
+    }
 }
