@@ -3,7 +3,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-
 [System.Serializable]
 public class MissionData
 {
@@ -29,7 +28,7 @@ public class StepData
 public class DecisionData
 {
     public string decisionId;
-    public string decisionDescrition; // Mantiene el nombre exacto de tu JSON
+    public string decisionDescrition;
     public string decisionDisplayedText;
     public string triggeredBy;
     public bool isCorrect;
@@ -47,25 +46,26 @@ public class EffectData
 public class DecisionsUIManager : MonoBehaviour
 {
     [Header("Archivo JSON")]
-    [Tooltip("Arrastra aquí tu archivo .json directamente desde Project")]
     public TextAsset archivoJson;
 
-    [Header("Textos Principales")]
+    [Header("Panel de Decisiones")]
+    [Tooltip("El GameObject padre que contiene el título, la descripción y los botones")]
+    public GameObject panelDecisiones;
     public TextMeshProUGUI titleText;
     public TextMeshProUGUI descriptionText;
-
-    [Header("Botones de Decisión (Arrastra los GameObjects Button)")]
     public Button[] decisionButtons;
 
-    [Header("Opciones de Visualización")]
-    [Tooltip("Si está marcado usa 'decisionDescrition' (corto); si no, usa 'decisionDisplayedText' (largo)")]
-    public bool usarTextoCortoEnBotones = true;
+    [Header("HUD de Objetivo Activo")]
+    [Tooltip("Texto en pantalla donde se mostrará la decisión elegida como objetivo")]
+    public TextMeshProUGUI tituloObjectivoActual;
+    public TextMeshProUGUI textoObjetivoActual;
 
+    // Estado interno
     private MissionData misionActual;
     private Dictionary<string, StepData> mapaPasos = new Dictionary<string, StepData>();
     private Dictionary<string, bool> flagsEstado = new Dictionary<string, bool>();
-    private int aciertos = 0;
-    private int errores = 0;
+    private StepData pasoActual;
+    private string pasoSiguienteId;
 
     void Start()
     {
@@ -82,11 +82,8 @@ public class DecisionsUIManager : MonoBehaviour
     public void IniciarMision(string jsonText)
     {
         misionActual = JsonUtility.FromJson<MissionData>(jsonText);
-
         mapaPasos.Clear();
         flagsEstado.Clear();
-        aciertos = 0;
-        errores = 0;
 
         foreach (StepData step in misionActual.steps)
         {
@@ -95,6 +92,12 @@ public class DecisionsUIManager : MonoBehaviour
                 mapaPasos.Add(step.stepId, step);
             }
         }
+
+        if (tituloObjectivoActual != null)
+            tituloObjectivoActual.text = "";
+
+        if (textoObjetivoActual != null)
+            textoObjetivoActual.text = "";
 
         MostrarPaso(misionActual.entry);
     }
@@ -107,16 +110,20 @@ public class DecisionsUIManager : MonoBehaviour
             return;
         }
 
-        StepData paso = mapaPasos[stepId];
+        pasoActual = mapaPasos[stepId];
 
-        titleText.text = paso.objectiveTitle;
-        descriptionText.text = paso.objectiveDescription;
+        // Activar el panel y rellenar textos
+        panelDecisiones.SetActive(true);
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        titleText.text = pasoActual.objectiveTitle;
+        descriptionText.text = pasoActual.objectiveDescription;
 
         for (int i = 0; i < decisionButtons.Length; i++)
         {
-            if (i < paso.decisions.Count)
+            if (i < pasoActual.decisions.Count)
             {
-                DecisionData decision = paso.decisions[i];
+                DecisionData decision = pasoActual.decisions[i];
                 Button btn = decisionButtons[i];
 
                 btn.gameObject.SetActive(true);
@@ -124,9 +131,7 @@ public class DecisionsUIManager : MonoBehaviour
                 TextMeshProUGUI textoBoton = btn.GetComponentInChildren<TextMeshProUGUI>();
                 if (textoBoton != null)
                 {
-                    textoBoton.text = usarTextoCortoEnBotones
-                        ? decision.decisionDescrition
-                        : decision.decisionDisplayedText;
+                    textoBoton.text = decision.decisionDescrition;
                 }
 
                 btn.onClick.RemoveAllListeners();
@@ -141,9 +146,8 @@ public class DecisionsUIManager : MonoBehaviour
 
     private void SeleccionarDecision(DecisionData decision)
     {
-        if (decision.isCorrect) aciertos++;
-        else errores++;
-
+        Debug.Log("Botón pulsado: " + decision.decisionId);
+        // 1. Guardar los flags de esta decisión
         if (decision.effects != null)
         {
             foreach (EffectData efecto in decision.effects)
@@ -152,23 +156,40 @@ public class DecisionsUIManager : MonoBehaviour
             }
         }
 
-        MostrarPaso(decision.next);
+        // 2. Poner el título del paso y la decisión escogida como objetivo actual en el HUD
+        if (tituloObjectivoActual != null && pasoActual != null)
+        {
+            tituloObjectivoActual.text = pasoActual.objectiveTitle;
+        }
+
+        if (textoObjetivoActual != null)
+        {
+            textoObjetivoActual.text = decision.decisionDisplayedText;
+        }
+
+        // 3. Guardar cuál será el próximo paso y desactivar el panel
+        pasoSiguienteId = decision.next;
+        panelDecisiones.SetActive(false);
+    }
+
+    // Llama a este método desde tus triggers/eventos cuando el jugador complete el objetivo en el mapa
+    public void AvanzarAlSiguientePaso()
+    {
+        MostrarPaso(pasoSiguienteId);
     }
 
     private void FinalizarMision()
     {
-        titleText.text = "Simulació completada";
-        descriptionText.text = $"Has completat la missió '{misionActual.title}'.\n" +
-                               $"Decisions correctes: {aciertos} | Errors comesos: {errores}";
+        panelDecisiones.SetActive(false);
 
-        foreach (Button btn in decisionButtons)
+        if (tituloObjectivoActual != null)
         {
-            btn.gameObject.SetActive(false);
+            tituloObjectivoActual.text = misionActual.title;
         }
 
-        foreach (var flag in flagsEstado)
+        if (textoObjetivoActual != null)
         {
-            Debug.Log($"Flag registrado -> {flag.Key}: {flag.Value}");
+            textoObjetivoActual.text = "Missió completada";
         }
     }
 }

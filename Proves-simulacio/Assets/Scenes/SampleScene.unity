@@ -2672,6 +2672,7 @@ GameObject:
   - component: {fileID: 1817875560}
   - component: {fileID: 1817875559}
   - component: {fileID: 1817875558}
+  - component: {fileID: 1817875562}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -2764,6 +2765,29 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1817875562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1817875557}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ff0eadb1c1278b49a1694c11a9605b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DecisionsUIManager
+  archivoJson: {fileID: 4900000, guid: 506cdfbb44fd2e7428466139b2c6731a, type: 3}
+  panelDecisiones: {fileID: 1966759576}
+  titleText: {fileID: 1063551801}
+  descriptionText: {fileID: 1462782684}
+  decisionButtons:
+  - {fileID: 1388793702}
+  - {fileID: 1960189568}
+  - {fileID: 1376347304}
+  - {fileID: 1397649462}
+  tituloObjectivoActual: {fileID: 176011571}
+  textoObjetivoActual: {fileID: 1735441936}
 --- !u!1 &1843640487
 GameObject:
   m_ObjectHideFlags: 0
@@ -2960,7 +2984,6 @@ GameObject:
   - component: {fileID: 1966759577}
   - component: {fileID: 1966759579}
   - component: {fileID: 1966759578}
-  - component: {fileID: 1966759580}
   m_Layer: 5
   m_Name: OptionsPanel
   m_TagString: Untagged
@@ -3026,27 +3049,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1966759576}
   m_CullTransparentMesh: 1
---- !u!114 &1966759580
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1966759576}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ff0eadb1c1278b49a1694c11a9605b2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  archivoJson: {fileID: 4900000, guid: 506cdfbb44fd2e7428466139b2c6731a, type: 3}
-  titleText: {fileID: 1063551801}
-  descriptionText: {fileID: 1462782684}
-  decisionButtons:
-  - {fileID: 1388793702}
-  - {fileID: 1960189568}
-  - {fileID: 1376347304}
-  - {fileID: 1397649462}
-  usarTextoCortoEnBotones: 1
 --- !u!1 &2048656041
 GameObject:
   m_ObjectHideFlags: 0
