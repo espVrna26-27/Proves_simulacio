@@ -1,21 +1,21 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\",
+  "WorkspaceRootPath": "C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\assets\\scripts\\playercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\assets\\scripts\\playercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\playercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|c:\\users\\hwl\\downloads\\espvrna\\proves-simulacio\\assets\\scripts\\puertainteractuable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|c:\\users\\angel_espvrna\\proves_simulacio\\proves-simulacio\\assets\\scripts\\puertainteractuable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\puertainteractuable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|c:\\users\\hwl\\downloads\\espvrna\\proves-simulacio\\assets\\scripts\\playerinteraction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\assets\\scripts\\playerinteraction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\playerinteraction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\assets\\scripts\\iinteratable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\assets\\scripts\\iinteratable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\iinteratable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -32,11 +32,11 @@
               "$type": "Document",
               "DocumentIndex": 1,
               "Title": "PuertaInteractuable.cs",
-              "DocumentMoniker": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\PuertaInteractuable.cs",
+              "DocumentMoniker": "C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\Assets\\Scripts\\PuertaInteractuable.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\PuertaInteractuable.cs",
-              "ToolTip": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\PuertaInteractuable.cs",
+              "ToolTip": "C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\Assets\\Scripts\\PuertaInteractuable.cs",
               "RelativeToolTip": "Assets\\Scripts\\PuertaInteractuable.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-26T09:13:06.529Z",
               "EditorCaption": ""
@@ -45,22 +45,21 @@
               "$type": "Document",
               "DocumentIndex": 2,
               "Title": "PlayerInteraction.cs",
-              "DocumentMoniker": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\PlayerInteraction.cs",
+              "DocumentMoniker": "C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\Assets\\Scripts\\PlayerInteraction.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\PlayerInteraction.cs",
-              "ToolTip": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\PlayerInteraction.cs",
+              "ToolTip": "C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\Assets\\Scripts\\PlayerInteraction.cs",
               "RelativeToolTip": "Assets\\Scripts\\PlayerInteraction.cs",
               "ViewState": "AgIAACYAAAAAAAAAAAAUwEwAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T09:12:30.719Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-26T09:12:30.719Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
               "Title": "IInteratable.cs",
-              "DocumentMoniker": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\IInteratable.cs",
+              "DocumentMoniker": "C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\Assets\\Scripts\\IInteratable.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\IInteratable.cs",
-              "ToolTip": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\IInteratable.cs",
+              "ToolTip": "C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\Assets\\Scripts\\IInteratable.cs",
               "RelativeToolTip": "Assets\\Scripts\\IInteratable.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAqwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -70,11 +69,11 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "PlayerController.cs",
-              "DocumentMoniker": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\PlayerController.cs",
+              "DocumentMoniker": "C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\Assets\\Scripts\\PlayerController.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\PlayerController.cs",
-              "ToolTip": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\PlayerController.cs",
+              "ToolTip": "C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\Assets\\Scripts\\PlayerController.cs",
               "RelativeToolTip": "Assets\\Scripts\\PlayerController.cs",
-              "ViewState": "AgIAAAkCAAAAAAAAAAAkwDACAAAEAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADACAAAEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-25T10:33:16.797Z",
               "EditorCaption": ""
