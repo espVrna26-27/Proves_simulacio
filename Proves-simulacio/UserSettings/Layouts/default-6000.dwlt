@@ -1040,7 +1040,7 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: 112.56338, y: -6.310269, z: -53.721294}
+    m_Target: {x: 14.649629, y: -4.7508883, z: -8.189922}
     speed: 2
     m_Value: {x: 112.56338, y: -6.310269, z: -53.721294}
   m_RenderMode: 0
@@ -1089,11 +1089,11 @@ MonoBehaviour:
     m_gridOpacity: 0.5
     m_NearestPlaneToHandleMode: 0
   m_Rotation:
-    m_Target: {x: -0.037122585, y: -0.8434201, z: 0.04750304, w: -0.53398746}
+    m_Target: {x: -0.0040560495, y: 0.940174, z: -0.33967426, w: -0.028639507}
     speed: 2
     m_Value: {x: 0.037122585, y: 0.8434201, z: -0.04750304, w: 0.53398746}
   m_Size:
-    m_Target: 56.271107
+    m_Target: 6.6500077
     speed: 2
     m_Value: 56.271107
   m_Ortho:
@@ -1375,7 +1375,7 @@ MonoBehaviour:
       m_Data: 64008
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 47638
+    - m_Data: 48002
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1410,7 +1410,7 @@ MonoBehaviour:
       m_Data: 46084
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 47638
+    - m_Data: 48002
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
