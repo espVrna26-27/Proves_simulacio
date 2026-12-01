@@ -62,8 +62,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Scripts\PlayerController.cs" />
-    <Compile Include="Assets\Scripts\TimerController.cs" />
+    <Compile Include="Assets\Scripts\UIManager.cs" />
+    <Compile Include="Assets\Scripts\ObjectiveTrigger.cs" />
+    <Compile Include="Assets\Scripts\DecisionsUIManager.cs" />
     <Compile Include="Assets\Scripts\PuertaInteractuable.cs" />
+    <Compile Include="Assets\Scripts\ObjectiveGroup.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
     <Compile Include="Assets\Scripts\IInteratable.cs" />
     <Compile Include="Assets\Scripts\PlayerInteraction.cs" />

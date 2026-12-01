@@ -8,7 +8,7 @@ using UnityEditor;
 #endif
 
 [RequireComponent(typeof(CharacterController))]
-public class BasicFPCC : MonoBehaviour
+public class PlayerController : MonoBehaviour
 {
     [Header("Layer Mask")]
     [Tooltip("Layer Mask for sphere/raycasts. Assign the Player object to a Layer, then Ignore that layer here.")]
@@ -17,6 +17,7 @@ public class BasicFPCC : MonoBehaviour
     // - Components -
     private CharacterController controller;
     private Transform playerTx;
+    private PlayerController _playerInputs;
 
     [Header("Main Camera")]
     [Tooltip("Drag the FPC Camera here")]
@@ -107,7 +108,11 @@ public class BasicFPCC : MonoBehaviour
     private float ceilingOffsetY = 0;
     [Space(5)]
     public bool cursorActive = false;
-
+    public static PlayerController Instance { get; private set; }
+    void Awake()
+    {
+        Instance = this;
+    }
     void Reset()
     {
         lookAction = new InputAction("Look", InputActionType.Value);
@@ -578,25 +583,25 @@ public class BasicFPCC : MonoBehaviour
 #endif
 }
 
-public class BasicFPCC_Setup : MonoBehaviour
+public class PlayerController_Setup : MonoBehaviour
 {
 #if UNITY_EDITOR
     private static int playerLayer = 2;
 
-    [MenuItem("GameObject/3D Object/BasicFPCC", false, 0)]
-    public static void CreateBasicFPCC()
+    [MenuItem("GameObject/3D Object/PlayerController", false, 0)]
+    public static void CreatePlayerController()
     {
         GameObject go = new GameObject("Player");
 
         CharacterController controller = go.AddComponent<CharacterController>();
         controller.center = new Vector3(0, 1, 0);
 
-        BasicFPCC basicFPCC = go.AddComponent<BasicFPCC>();
+        PlayerController playerController = go.AddComponent<PlayerController>();
 
         go.layer = playerLayer;
-        basicFPCC.castingMask = ~(1 << playerLayer);
+        playerController.castingMask = ~(1 << playerLayer);
         Debug.LogWarning(
-            "Assign the BasicFPCC Player object to its own Layer, then assign the Layer Mask to ignore the BasicFPCC Player object Layer. Currently using layer "
+            "Assign the PlayerController Player object to its own Layer, then assign the Layer Mask to ignore the PlayerController Player object Layer. Currently using layer "
             + playerLayer.ToString() + ": " + LayerMask.LayerToName(playerLayer)
         );
 
@@ -607,18 +612,18 @@ public class BasicFPCC_Setup : MonoBehaviour
             mainCamObject.transform.localPosition = new Vector3(0, 1.7f, 0);
             mainCamObject.transform.localRotation = Quaternion.identity;
 
-            basicFPCC.cameraTx = mainCamObject.transform;
+            playerController.cameraTx = mainCamObject.transform;
         }
         else
         {
-            GameObject camGo = new GameObject("BasicFPCC Camera");
+            GameObject camGo = new GameObject("PlayerController Camera");
             camGo.AddComponent<Camera>();
 
             camGo.transform.parent = go.transform;
             camGo.transform.localPosition = new Vector3(0, 1.7f, 0);
             camGo.transform.localRotation = Quaternion.identity;
 
-            basicFPCC.cameraTx = camGo.transform;
+            playerController.cameraTx = camGo.transform;
         }
 
         GameObject gfx = GameObject.CreatePrimitive(PrimitiveType.Capsule);
@@ -628,7 +633,11 @@ public class BasicFPCC_Setup : MonoBehaviour
         gfx.transform.localPosition = new Vector3(0, 1, 0);
         gfx.name = "GFX";
         gfx.layer = playerLayer;
-        basicFPCC.playerGFX = gfx.transform;
+        playerController.playerGFX = gfx.transform;
     }
 #endif
+    private void DisableInputs(bool disable)
+    {
+        //_playerInputs.enabled = !disable;
+    }
 }   

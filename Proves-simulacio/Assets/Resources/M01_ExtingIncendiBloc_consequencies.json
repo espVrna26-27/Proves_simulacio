@@ -1,0 +1,716 @@
+{
+    "missionId": "M01_ExtingIncendiBloc",
+    "description": "Regles complementàries per interpretar els flags del JSON de missió. Requereixen integració al controlador del joc.",
+    "source": "Guió de videojoc — Incendi d’habitatge (GUI.INES.001), apartats 6, 7 i 8; apartats 5 i 9 com a context.",
+    "timing": {
+        "afterDecision": "Després de triar, abans de continuar.",
+        "beforeStep": "En entrar al pas indicat, abans de triar.",
+        "final": "A l’informe final, després de D14."
+    },
+    "rules": {
+        "shuffleOptionsEachPlay": true,
+        "resetFlagsEachPlay": true,
+        "fireEachEventOnce": true,
+        "correctiveAction": "Després d’una resposta incorrecta no greu, executar la resposta correcta abans de continuar, conservant els flags d’error i les conseqüències; a D14, conservar el resultat final de l’opció escollida. El flag de l’acció correcta no és un encert: només isCorrect indica l’encert.",
+        "emptyNext": "Fi de la partida. mission_complete indica fi del servei; game_over indica error greu.",
+        "fatalPriority": "Mostrar la conseqüència immediata i tancar la partida abans de qualsevol transició."
+    },
+    "steps": [
+        {
+            "decisionNumber": 1,
+            "stepId": "step_arribada_vivenda",
+            "feedback": [
+                {
+                    "decisionId": "d1_parar_abans_volta",
+                    "text": "La volta a peu permet fer el reconeixement abans de comprometre els equips i els vehicles."
+                },
+                {
+                    "decisionId": "d1_parar_davant_portal",
+                    "text": "El vehicle queda exposat a la caiguda d'objectes."
+                },
+                {
+                    "decisionId": "d1_enviar_binomi_escala",
+                    "text": "Enviar un binomi abans del reconeixement deixa informació crítica sense valorar."
+                },
+                {
+                    "decisionId": "d1_esperar_autoescala",
+                    "text": "Esperar a la cabina retarda el reconeixement i el salvament."
+                }
+            ]
+        },
+        {
+            "decisionNumber": 2,
+            "stepId": "step_reconeixement_inicial",
+            "feedback": [
+                {
+                    "decisionId": "d2_reconeixement_complet",
+                    "text": "Cal valorar l'edifici, l'incendi, les persones i l'evolució possible."
+                },
+                {
+                    "decisionId": "d2_prioritzar_atac_rapid",
+                    "text": "Centrar-se només en el foc deixa sense valorar les víctimes."
+                },
+                {
+                    "decisionId": "d2_valorar_persones_nomes",
+                    "text": "Cal valorar també l'edifici i el comportament del foc des del principi."
+                },
+                {
+                    "decisionId": "d2_confiar_veins_sala",
+                    "text": "La informació dels veïns i la Sala no substitueix el reconeixement propi."
+                }
+            ]
+        },
+        {
+            "decisionNumber": 3,
+            "stepId": "step_emplacament_autobomba",
+            "feedback": [
+                {
+                    "decisionId": "d3_autobomba_20m",
+                    "text": "L'emplaçament ha de quedar fora de l'abast de caigudes i projeccions."
+                },
+                {
+                    "decisionId": "d3_autobomba_8_10m",
+                    "text": "Escurçar la instal·lació no justifica exposar el vehicle."
+                },
+                {
+                    "decisionId": "d3_autobomba_portal",
+                    "text": "Cal deixar espai per emplaçar l'autoescala."
+                },
+                {
+                    "decisionId": "d3_autobomba_darrere",
+                    "text": "L'emplaçament no ha de fer perdre el control visual de la façana."
+                }
+            ]
+        },
+        {
+            "decisionNumber": 4,
+            "stepId": "step_emplacament_autoescala",
+            "feedback": [
+                {
+                    "decisionId": "d4_aea_dues_facanes",
+                    "text": "L'AEA ha de poder arribar a les dues façanes i maniobrar amb la cistella."
+                },
+                {
+                    "decisionId": "d4_aea_primer_lloc",
+                    "text": "Cal comprovar l'abast abans d'emplaçar l'AEA."
+                },
+                {
+                    "decisionId": "d4_aea_sota_finestres",
+                    "text": "La cistella i la torreta no han de quedar exposades a la caiguda d'objectes."
+                },
+                {
+                    "decisionId": "d4_aea_costat_autobomba",
+                    "text": "La proximitat a l'autobomba no garanteix l'accés a les façanes."
+                }
+            ]
+        },
+        {
+            "decisionNumber": 5,
+            "stepId": "step_seguretat_inicial",
+            "feedback": [
+                {
+                    "decisionId": "d5_seguretat_completa",
+                    "text": "Cal controlar els accessos, els subministraments, el CACE i els equips de protecció abans de treballar."
+                },
+                {
+                    "decisionId": "d5_balisat_davant",
+                    "text": "També cal impedir l'accés per darrere."
+                },
+                {
+                    "decisionId": "d5_gas_companyia",
+                    "text": "No es pot ajornar el control dels subministraments."
+                },
+                {
+                    "decisionId": "d5_cace_segona_dotacio",
+                    "text": "El CACE nivell 0 ha de quedar confirmat des del principi."
+                }
+            ]
+        },
+        {
+            "decisionNumber": 6,
+            "stepId": "step_victima_finestra",
+            "feedback": [
+                {
+                    "decisionId": "d6_rescat_immediat_aea",
+                    "text": "La reacció immediata davant d'una víctima visible en perill vital imminent té prioritat sobre el PAI."
+                },
+                {
+                    "decisionId": "d6_acabar_pai_primer",
+                    "text": "El PAI no pot retardar el salvament immediat."
+                },
+                {
+                    "decisionId": "d6_rescat_escala_interior",
+                    "text": "La víctima és accessible des de fora amb l'AEA; entrar pel fum retarda el salvament."
+                },
+                {
+                    "decisionId": "d6_fer_esperar_victima",
+                    "text": "Una víctima en perill vital imminent no pot esperar que acabi la preparació."
+                }
+            ],
+            "closingMessage": "La reacció immediata passa per davant de tot, fins i tot del pla d'acció. Si una persona és visible des de fora, en perill de mort imminent i no pot esperar, se salva primer, i amb l'autoescala, perquè és accessible per fora. El pla d'acció es dona just després."
+        },
+        {
+            "decisionNumber": 7,
+            "stepId": "step_definir_pai",
+            "feedback": [
+                {
+                    "decisionId": "d7_pai_prioritats_correctes",
+                    "text": "El PAI ordena les prioritats començant pel salvament de les persones."
+                },
+                {
+                    "decisionId": "d7_extingir_primer",
+                    "text": "Posar l’extinció abans del salvament retarda la recerca."
+                },
+                {
+                    "decisionId": "d7_ventilar_primer",
+                    "text": "Ventilar abans de controlar el foc en pot augmentar la potència."
+                },
+                {
+                    "decisionId": "d7_propagacio_revisio_primer",
+                    "text": "La revisió de l’edifici no ha de retardar el salvament."
+                }
+            ]
+        },
+        {
+            "decisionNumber": 8,
+            "stepId": "step_valoracio_treball_interior",
+            "feedback": [
+                {
+                    "decisionId": "d8_millorar_entrada_refredar",
+                    "text": "Els senyals de perill obliguen a millorar les condicions i reforçar el control abans d'entrar."
+                },
+                {
+                    "decisionId": "d8_entrar_dos_binomis",
+                    "text": "Augmentar el nombre de binomis no elimina el perill de l'entrada."
+                },
+                {
+                    "decisionId": "d8_obrir_finestres_aea",
+                    "text": "Obrir les finestres sense controlar el foc pot intensificar-lo."
+                },
+                {
+                    "decisionId": "d8_atac_defensiu_esperar",
+                    "text": "Esperar passivament retarda la recerca interior."
+                }
+            ]
+        },
+        {
+            "decisionNumber": 9,
+            "stepId": "step_entrada_zona_calenta",
+            "feedback": [
+                {
+                    "decisionId": "d9_rpm_era_cace_radio",
+                    "text": "L'entrada requereix revisió mútua, aire suficient (ERA ≥ 270 bar segons el guió), identificadors, temporitzador i ràdio."
+                },
+                {
+                    "decisionId": "d9_ampolles_200_bar",
+                    "text": "El llindar de 200 bar és insuficient segons el guió."
+                },
+                {
+                    "decisionId": "d9_bomber_sol",
+                    "text": "Cap bomber pot entrar sol a la zona calenta."
+                },
+                {
+                    "decisionId": "d9_plaques_en_sortir",
+                    "text": "Els identificadors i el control del temps han de quedar registrats abans de l’entrada."
+                }
+            ]
+        },
+        {
+            "decisionNumber": 10,
+            "stepId": "step_recerca_salvament",
+            "feedback": [
+                {
+                    "decisionId": "d10_rescat_confinament",
+                    "text": "El guió prioritza el salvament de la víctima i el confinament dels veïns davant d'una escala amb fum [A VALIDAR]."
+                },
+                {
+                    "decisionId": "d10_evacuar_veins_escala",
+                    "text": "Fer baixar els veïns per una escala amb fum els exposa a la intoxicació."
+                },
+                {
+                    "decisionId": "d10_deixar_victima_dormitori",
+                    "text": "Deixar la víctima inconscient al dormitori retarda el salvament."
+                },
+                {
+                    "decisionId": "d10_separar_binomi",
+                    "text": "No es pot separar el binomi durant el treball a la zona calenta."
+                }
+            ],
+            "validation": "A VALIDAR amb el tutor"
+        },
+        {
+            "decisionNumber": 11,
+            "stepId": "step_control_extincio",
+            "feedback": [
+                {
+                    "decisionId": "d11_aigua_exterior_refredar",
+                    "text": "Cal reduir la potència, limitar la propagació i avançar controlant el foc."
+                },
+                {
+                    "decisionId": "d11_raig_ple_porta",
+                    "text": "Aquest atac no garanteix el control del foc i empitjora les condicions interiors."
+                },
+                {
+                    "decisionId": "d11_anar_directe_focus",
+                    "text": "Avançar sense controlar el foc que es troba pot comprometre la retirada."
+                },
+                {
+                    "decisionId": "d11_ignorar_facana",
+                    "text": "Cal limitar també la propagació exterior per façana."
+                }
+            ]
+        },
+        {
+            "decisionNumber": 12,
+            "stepId": "step_control_temps_treball",
+            "feedback": [
+                {
+                    "decisionId": "d12_relleu_avis_confirmacio",
+                    "text": "Cal coordinar el relleu, avisar el binomi que surt i obtenir-ne confirmació."
+                },
+                {
+                    "decisionId": "d12_deixar_acabar_tasca",
+                    "text": "Ajornar el relleu pot fer que el binomi arribi a la reserva."
+                },
+                {
+                    "decisionId": "d12_relleu_sense_comunicacio",
+                    "text": "Els equips han de coordinar el relleu abans de coincidir a dins."
+                },
+                {
+                    "decisionId": "d12_relleu_bomber_sol",
+                    "text": "El relleu no pot entrar amb un bomber sol."
+                }
+            ]
+        },
+        {
+            "decisionNumber": 13,
+            "stepId": "step_gasos_ventilacio",
+            "feedback": [
+                {
+                    "decisionId": "d13_ventilacio_controlada",
+                    "text": "El guió proposa una ventilació controlada cap a fora després de l’extinció [A VALIDAR amb MAN.INES.001]."
+                },
+                {
+                    "decisionId": "d13_deixar_fum_tancat",
+                    "text": "Sense ventilar no es pot verificar que el pis quedi net de fum."
+                },
+                {
+                    "decisionId": "d13_trencar_vidres",
+                    "text": "Trencar vidres sense control pot causar danys i desplaçar el fum."
+                },
+                {
+                    "decisionId": "d13_ventilar_per_escala",
+                    "text": "La sortida del fum no ha de comprometre l’escala ni els veïns confinats."
+                }
+            ],
+            "validation": "A VALIDAR amb MAN.INES.001"
+        },
+        {
+            "decisionNumber": 14,
+            "stepId": "step_finalitzacio_servei",
+            "feedback": [
+                {
+                    "decisionId": "d14_revisio_traspas_neteja",
+                    "text": "La finalització inclou revisió, traspàs, recollida i neteja dels equips."
+                },
+                {
+                    "decisionId": "d14_remullar_i_marxar",
+                    "text": "Remullar no substitueix la revisió completa dels punts calents."
+                },
+                {
+                    "decisionId": "d14_marxar_sense_traspas",
+                    "text": "Cal fer el traspàs abans de marxar."
+                },
+                {
+                    "decisionId": "d14_marxar_sense_neteja",
+                    "text": "La neteja dels equips forma part de la finalització."
+                }
+            ]
+        }
+    ],
+    "events": [
+        {
+            "eventId": "event_d1_parar_davant_portal_1",
+            "sourceDecisionId": "d1_parar_davant_portal",
+            "requiredFlag": "d1_vehicle_zona_caiguda",
+            "timing": "beforeStep",
+            "stepId": "step_valoracio_treball_interior",
+            "description": "Vehicle dins de la zona de caiguda d'objectes; cauen vidres sobre la cabina."
+        },
+        {
+            "eventId": "event_d1_enviar_binomi_escala_1",
+            "sourceDecisionId": "d1_enviar_binomi_escala",
+            "requiredFlag": "d1_binomi_sense_reconeixement",
+            "timing": "afterDecision",
+            "stepId": "step_arribada_vivenda",
+            "description": "Entren sense saber on és el foc ni les víctimes; es perd la visió de la façana A."
+        },
+        {
+            "eventId": "event_d1_enviar_binomi_escala_2",
+            "sourceDecisionId": "d1_enviar_binomi_escala",
+            "requiredFlag": "d1_binomi_sense_reconeixement",
+            "timing": "beforeStep",
+            "stepId": "step_victima_finestra",
+            "description": "La persona de la finestra es detecta tard."
+        },
+        {
+            "eventId": "event_d1_esperar_autoescala_1",
+            "sourceDecisionId": "d1_esperar_autoescala",
+            "requiredFlag": "d1_retard_reconeixement",
+            "timing": "beforeStep",
+            "stepId": "step_victima_finestra",
+            "description": "Es perden minuts; la persona de la finestra s'intoxica més."
+        },
+        {
+            "eventId": "event_d2_prioritzar_atac_rapid_1",
+            "sourceDecisionId": "d2_prioritzar_atac_rapid",
+            "requiredFlag": "d2_recerca_tardana",
+            "timing": "beforeStep",
+            "stepId": "step_recerca_salvament",
+            "description": "No es localitza la víctima interior; la recerca comença tard."
+        },
+        {
+            "eventId": "event_d2_valorar_persones_nomes_1",
+            "sourceDecisionId": "d2_valorar_persones_nomes",
+            "requiredFlag": "d2_perill_no_valorat",
+            "timing": "beforeStep",
+            "stepId": "step_valoracio_treball_interior",
+            "description": "No es valora el comportament del foc; els senyals de perill agafen per sorpresa."
+        },
+        {
+            "eventId": "event_d2_confiar_veins_sala_1",
+            "sourceDecisionId": "d2_confiar_veins_sala",
+            "requiredFlag": "d2_informacio_incompleta",
+            "timing": "afterDecision",
+            "stepId": "step_reconeixement_inicial",
+            "description": "Informació incompleta; es perden minuts i l'incendi creix."
+        },
+        {
+            "eventId": "event_d3_autobomba_8_10m_1",
+            "sourceDecisionId": "d3_autobomba_8_10m",
+            "requiredFlag": "d3_autobomba_massa_propera",
+            "timing": "beforeStep",
+            "stepId": "step_valoracio_treball_interior",
+            "description": "Deflagració o caiguda d'objectes sobre el vehicle."
+        },
+        {
+            "eventId": "event_d3_autobomba_portal_1",
+            "sourceDecisionId": "d3_autobomba_portal",
+            "requiredFlag": "d3_portal_obstruit",
+            "timing": "beforeStep",
+            "stepId": "step_emplacament_autoescala",
+            "description": "L'AEA no es pot emplaçar bé; s'ha de recol·locar."
+        },
+        {
+            "eventId": "event_d3_autobomba_darrere_1",
+            "sourceDecisionId": "d3_autobomba_darrere",
+            "requiredFlag": "d3_visio_facana_perduda",
+            "timing": "beforeStep",
+            "stepId": "step_control_extincio",
+            "description": "El CI perd la visió de la façana; no veu la propagació."
+        },
+        {
+            "eventId": "event_d4_aea_primer_lloc_1",
+            "sourceDecisionId": "d4_aea_primer_lloc",
+            "requiredFlag": "d4_aea_sense_abast",
+            "timing": "beforeStep",
+            "stepId": "step_victima_finestra",
+            "description": "No arriba a la finestra del 3r; cal reemplaçar-la."
+        },
+        {
+            "eventId": "event_d4_aea_sota_finestres_1",
+            "sourceDecisionId": "d4_aea_sota_finestres",
+            "requiredFlag": "d4_aea_exposada",
+            "timing": "beforeStep",
+            "stepId": "step_victima_finestra",
+            "description": "Cauen objectes sobre la cistella i la torreta."
+        },
+        {
+            "eventId": "event_d4_aea_costat_autobomba_1",
+            "sourceDecisionId": "d4_aea_costat_autobomba",
+            "requiredFlag": "d4_aea_una_facana",
+            "timing": "beforeStep",
+            "stepId": "step_control_extincio",
+            "description": "Només arriba a una façana; no pot atacar la segona."
+        },
+        {
+            "eventId": "event_d5_balisat_davant_1",
+            "sourceDecisionId": "d5_balisat_davant",
+            "requiredFlag": "d5_balisat_incomplet",
+            "timing": "beforeStep",
+            "stepId": "step_recerca_salvament",
+            "description": "Un veí entra per la porta del darrere i queda atrapat pel fum a l'escala."
+        },
+        {
+            "eventId": "event_d5_gas_companyia_1",
+            "sourceDecisionId": "d5_gas_companyia",
+            "requiredFlag": "d5_subministraments_no_tallats",
+            "timing": "beforeStep",
+            "stepId": "step_control_extincio",
+            "description": "Explosió de gas a l'interior durant l'extinció."
+        },
+        {
+            "eventId": "event_d5_cace_segona_dotacio_1",
+            "sourceDecisionId": "d5_cace_segona_dotacio",
+            "requiredFlag": "d5_cace_nivell0_no_confirmat",
+            "timing": "beforeStep",
+            "stepId": "step_control_temps_treball",
+            "description": "Ningú controla quant temps porten a dins els primers equips."
+        },
+        {
+            "eventId": "event_d6_acabar_pai_primer_1",
+            "sourceDecisionId": "d6_acabar_pai_primer",
+            "requiredFlag": "d6_victima_inconscient",
+            "timing": "afterDecision",
+            "stepId": "step_victima_finestra",
+            "description": "La víctima perd el coneixement a la finestra."
+        },
+        {
+            "eventId": "event_d6_rescat_escala_interior_1",
+            "sourceDecisionId": "d6_rescat_escala_interior",
+            "requiredFlag": "d6_rescat_interior_retardat",
+            "timing": "afterDecision",
+            "stepId": "step_victima_finestra",
+            "description": "El binomi entra al fum sense valoració ni control i triga més; la víctima empitjora."
+        },
+        {
+            "eventId": "event_d6_fer_esperar_victima_1",
+            "sourceDecisionId": "d6_fer_esperar_victima",
+            "requiredFlag": "d6_victima_cau_o_salta",
+            "timing": "afterDecision",
+            "stepId": "step_victima_finestra",
+            "description": "La víctima cau o salta."
+        },
+        {
+            "eventId": "event_d7_extingir_primer_1",
+            "sourceDecisionId": "d7_extingir_primer",
+            "requiredFlag": "d7_recerca_despres_extincio",
+            "timing": "beforeStep",
+            "stepId": "step_recerca_salvament",
+            "description": "La víctima interior perd temps de supervivència."
+        },
+        {
+            "eventId": "event_d7_ventilar_primer_1",
+            "sourceDecisionId": "d7_ventilar_primer",
+            "requiredFlag": "d7_ventilacio_prematura",
+            "timing": "beforeStep",
+            "stepId": "step_control_extincio",
+            "description": "L'incendi guanya potència."
+        },
+        {
+            "eventId": "event_d7_propagacio_revisio_primer_1",
+            "sourceDecisionId": "d7_propagacio_revisio_primer",
+            "requiredFlag": "d7_recerca_retardada",
+            "timing": "beforeStep",
+            "stepId": "step_recerca_salvament",
+            "description": "Es perd temps; la víctima i l'incendi empitjoren."
+        },
+        {
+            "eventId": "event_d8_entrar_dos_binomis_1",
+            "sourceDecisionId": "d8_entrar_dos_binomis",
+            "requiredFlag": "d8_combustio_sobtada_codi_vermell",
+            "timing": "afterDecision",
+            "stepId": "step_valoracio_treball_interior",
+            "description": "Combustió sòbita a l'entrada; codi vermell.",
+            "action": "codi_vermell"
+        },
+        {
+            "eventId": "event_d8_obrir_finestres_aea_1",
+            "sourceDecisionId": "d8_obrir_finestres_aea",
+            "requiredFlag": "d8_ventilacio_prematura",
+            "timing": "beforeStep",
+            "stepId": "step_control_extincio",
+            "description": "Entra aire: l'incendi guanya potència i surt per façana."
+        },
+        {
+            "eventId": "event_d8_atac_defensiu_esperar_1",
+            "sourceDecisionId": "d8_atac_defensiu_esperar",
+            "requiredFlag": "d8_recerca_no_iniciada",
+            "timing": "beforeStep",
+            "stepId": "step_recerca_salvament",
+            "description": "La víctima interior no es busca."
+        },
+        {
+            "eventId": "event_d9_ampolles_200_bar_1",
+            "sourceDecisionId": "d9_ampolles_200_bar",
+            "requiredFlag": "d9_ampolla_poc_plena",
+            "timing": "beforeStep",
+            "stepId": "step_recerca_salvament",
+            "description": "L'alarma de reserva salta enmig de la recerca; han de sortir."
+        },
+        {
+            "eventId": "event_d9_bomber_sol_1",
+            "sourceDecisionId": "d9_bomber_sol",
+            "requiredFlag": "d9_bomber_sol",
+            "timing": "afterDecision",
+            "stepId": "step_entrada_zona_calenta",
+            "description": "Error greu: s'acaba la partida.",
+            "endsGame": true
+        },
+        {
+            "eventId": "event_d9_plaques_en_sortir_1",
+            "sourceDecisionId": "d9_plaques_en_sortir",
+            "requiredFlag": "d9_plaques_no_registrades",
+            "timing": "beforeStep",
+            "stepId": "step_control_temps_treball",
+            "description": "Ningú detecta que un equip triga massa."
+        },
+        {
+            "eventId": "event_d10_evacuar_veins_escala_1",
+            "sourceDecisionId": "d10_evacuar_veins_escala",
+            "requiredFlag": "d10_veins_intoxicats",
+            "timing": "afterDecision",
+            "stepId": "step_recerca_salvament",
+            "description": "Veïns intoxicats a l'escala."
+        },
+        {
+            "eventId": "event_d10_deixar_victima_dormitori_1",
+            "sourceDecisionId": "d10_deixar_victima_dormitori",
+            "requiredFlag": "d10_victima_morta",
+            "timing": "afterDecision",
+            "stepId": "step_recerca_salvament",
+            "description": "La víctima mor."
+        },
+        {
+            "eventId": "event_d10_separar_binomi_1",
+            "sourceDecisionId": "d10_separar_binomi",
+            "requiredFlag": "d10_binomi_separat",
+            "timing": "afterDecision",
+            "stepId": "step_recerca_salvament",
+            "description": "Error greu: s'acaba la partida.",
+            "endsGame": true
+        },
+        {
+            "eventId": "event_d11_raig_ple_porta_1",
+            "sourceDecisionId": "d11_raig_ple_porta",
+            "requiredFlag": "d11_vapor_empitjora_condicions",
+            "timing": "afterDecision",
+            "stepId": "step_control_extincio",
+            "description": "El foc no es controla i el vapor empitjora les condicions a dins."
+        },
+        {
+            "eventId": "event_d11_anar_directe_focus_1",
+            "sourceDecisionId": "d11_anar_directe_focus",
+            "requiredFlag": "d11_reignicio_darrere_binomi",
+            "timing": "afterDecision",
+            "stepId": "step_control_extincio",
+            "description": "El foc es reactiva darrere del binomi i li talla la retirada."
+        },
+        {
+            "eventId": "event_d11_ignorar_facana_1",
+            "sourceDecisionId": "d11_ignorar_facana",
+            "requiredFlag": "d11_propagacio_pis_superior",
+            "timing": "afterDecision",
+            "stepId": "step_control_extincio",
+            "description": "L'incendi passa al pis de dalt per façana."
+        },
+        {
+            "eventId": "event_d12_deixar_acabar_tasca_1",
+            "sourceDecisionId": "d12_deixar_acabar_tasca",
+            "requiredFlag": "d12_alarma_reserva",
+            "timing": "afterDecision",
+            "stepId": "step_control_temps_treball",
+            "description": "Salta l'alarma de reserva; han de sortir sense relleu."
+        },
+        {
+            "eventId": "event_d12_relleu_sense_comunicacio_1",
+            "sourceDecisionId": "d12_relleu_sense_comunicacio",
+            "requiredFlag": "d12_equips_descoordinats",
+            "timing": "afterDecision",
+            "stepId": "step_control_temps_treball",
+            "description": "Dos equips al mateix lloc sense saber-ho; confusió a l’interior."
+        },
+        {
+            "eventId": "event_d12_relleu_bomber_sol_1",
+            "sourceDecisionId": "d12_relleu_bomber_sol",
+            "requiredFlag": "d12_bomber_sol",
+            "timing": "afterDecision",
+            "stepId": "step_control_temps_treball",
+            "description": "Error greu: s'acaba la partida.",
+            "endsGame": true
+        },
+        {
+            "eventId": "event_d13_deixar_fum_tancat_1",
+            "sourceDecisionId": "d13_deixar_fum_tancat",
+            "requiredFlag": "d13_sense_ventilacio",
+            "timing": "beforeStep",
+            "stepId": "step_finalitzacio_servei",
+            "description": "No es pot comprovar que l'estructura quedi neta de fum."
+        },
+        {
+            "eventId": "event_d13_trencar_vidres_1",
+            "sourceDecisionId": "d13_trencar_vidres",
+            "requiredFlag": "d13_danys_vidres_fum",
+            "timing": "afterDecision",
+            "stepId": "step_gasos_ventilacio",
+            "description": "Danys innecessaris i fum cap als pisos de dalt."
+        },
+        {
+            "eventId": "event_d13_ventilar_per_escala_1",
+            "sourceDecisionId": "d13_ventilar_per_escala",
+            "requiredFlag": "d13_fum_escala",
+            "timing": "afterDecision",
+            "stepId": "step_gasos_ventilacio",
+            "description": "El fum envaeix l'escala i els veïns confinats."
+        },
+        {
+            "eventId": "event_d14_remullar_i_marxar_1",
+            "sourceDecisionId": "d14_remullar_i_marxar",
+            "requiredFlag": "d14_reignicio",
+            "timing": "final",
+            "stepId": "step_finalitzacio_servei",
+            "description": "Reignició: tornen a trucar al cap de dues hores."
+        },
+        {
+            "eventId": "event_d14_marxar_sense_traspas_1",
+            "sourceDecisionId": "d14_marxar_sense_traspas",
+            "requiredFlag": "d14_sense_traspas",
+            "timing": "final",
+            "stepId": "step_finalitzacio_servei",
+            "description": "Ningú es fa càrrec de l'habitatge; queda obert i sense responsable."
+        },
+        {
+            "eventId": "event_d14_marxar_sense_neteja_1",
+            "sourceDecisionId": "d14_marxar_sense_neteja",
+            "requiredFlag": "d14_contaminacio",
+            "timing": "final",
+            "stepId": "step_finalitzacio_servei",
+            "description": "El personal i els equips tornen al parc contaminats."
+        }
+    ],
+    "conditionalEvents": [
+        {
+            "eventId": "event_d12_codi_vermell_control",
+            "stepId": "step_control_temps_treball",
+            "timing": "beforeStep",
+            "anyFlags": [
+                "d5_cace_nivell0_no_confirmat",
+                "d9_plaques_no_registrades"
+            ],
+            "elapsedMinutes": 25,
+            "description": "A 25 minuts el binomi no respon i ningú se n’adona. Cal una decisió extra de codi vermell.",
+            "requiredAction": "Avisar tot el dispositiu, aturar maniobres i fer entrar l’equip SOS.",
+            "blocking": true,
+            "resumeStepId": "step_control_temps_treball",
+            "note": "El guió no dona quatre opcions per a aquesta decisió extra; el controlador ha de presentar-la sense inventar distractors."
+        }
+    ],
+    "proposals": [
+        {
+            "id": "deteccio_victima_d5",
+            "validation": "A VALIDAR amb el tutor",
+            "startStepId": "step_seguretat_inicial",
+            "targetStepId": "step_victima_finestra",
+            "announce": false,
+            "timeoutSeconds": null,
+            "timeoutFlag": "d5_victima_finestra_no_detectada",
+            "timeoutConsequence": "La víctima perd el coneixement i la D6 comença amb ella en pitjor estat.",
+            "note": "No activar el temporitzador fins que el tutor en validi la durada; la víctima ha d’aparèixer visualment durant D5."
+        }
+    ],
+    "notes": [
+        "Els efectes són marques persistents; el controlador els ha d’interpretar i adaptar les situacions si una víctima ha mort o un equip no pot continuar.",
+        "L’ordre de les opcions al fitxer segueix el guió; barrejar-les a la interfície sense modificar les associacions entre identificador i trigger.",
+        "La D8 activa codi vermell però no és una fi automàtica segons la taula; D9, D10 i D12 sí que tenen una opció de fi immediata."
+    ]
+}
