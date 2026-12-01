@@ -35,6 +35,8 @@ public class BasicFPCC : MonoBehaviour
     public InputAction runAction = new InputAction("Run", InputActionType.Button, "<Keyboard>/leftShift");
     public InputAction crouchAction = new InputAction("Crouch", InputActionType.Button, "<Keyboard>/leftCtrl");
     public InputAction toggleCursorAction = new InputAction("ToggleCursor", InputActionType.Button, "<Keyboard>/backquote");
+    public InputAction CreateCheckpointAction = new InputAction("CreateCheckpoint", InputActionType.Button, "<Keyboard>/g");
+    public InputAction RespawnAction = new InputAction("Respawn", InputActionType.Button, "<Keyboard>/r");
 
     // Input Variables that can be assigned externally
     [HideInInspector] public float inputLookX = 0;
@@ -73,6 +75,16 @@ public class BasicFPCC : MonoBehaviour
     [Header("Debug Gizmos")]
     public bool showGizmos = false;
 
+    [Header("Checkpoint Variables")]
+    private CharacterController characterController;
+    [SerializeField] private TimerController timer;
+
+    private Vector3 checkpointPosition;
+    private Quaternion checkpointRotation;
+    private float checkpointTime;
+
+    private bool hasCheckpoint = false;
+
     // - private reference variables -
     private float defaultHeight = 0;
     private float cameraStartY = 0;
@@ -103,6 +115,8 @@ public class BasicFPCC : MonoBehaviour
         runAction = new InputAction("Run", InputActionType.Button);
         crouchAction = new InputAction("Crouch", InputActionType.Button);
         toggleCursorAction = new InputAction("ToggleCursor", InputActionType.Button);
+        CreateCheckpointAction = new InputAction("CreateCheckpoint", InputActionType.Button);
+        RespawnAction = new InputAction("Respawn", InputActionType.Button);
 
         EnsureDefaultBindings();
     }
@@ -145,6 +159,8 @@ public class BasicFPCC : MonoBehaviour
 
     void OnEnable()
     {
+        if (!useLocalInputs) return;
+
         EnsureDefaultBindings();
 
         lookAction.Enable();
@@ -152,15 +168,21 @@ public class BasicFPCC : MonoBehaviour
         runAction.Enable();
         crouchAction.Enable();
         toggleCursorAction.Enable();
+        CreateCheckpointAction.Enable();
+        RespawnAction.Enable();
     }
 
     void OnDisable()
     {
+        if (!useLocalInputs) return;
+
         lookAction.Disable();
         moveAction.Disable();
         runAction.Disable();
         crouchAction.Disable();
         toggleCursorAction.Disable();
+        CreateCheckpointAction.Disable();
+        RespawnAction.Disable();
     }
 
     void Start()
@@ -173,6 +195,16 @@ public class BasicFPCC : MonoBehaviour
         ProcessInputs();
         ProcessLook();
         ProcessMovement();
+
+        if (CreateCheckpointAction.WasPressedThisFrame())
+        {
+            CreateCheckpoint();
+        }
+
+        if (RespawnAction.WasPressedThisFrame())
+        {
+            Respawn();
+        }
     }
 
     void Initialize()
@@ -195,6 +227,13 @@ public class BasicFPCC : MonoBehaviour
         if (cameraTx) cameraStartY = cameraTx.localPosition.y;
         groundOffsetY = groundCheckY;
         ceilingOffsetY = ceilingCheckY;
+
+        //checkpoint
+        characterController = GetComponent<CharacterController>();
+
+        // Guardamos la posición inicial del jugador
+        checkpointPosition = transform.position;
+        checkpointRotation = transform.rotation;
 
         RefreshCursor();
     }
@@ -370,6 +409,40 @@ public class BasicFPCC : MonoBehaviour
             Debug.DrawRay(calc, fauxGravity, Color.green);
         }
 #endif
+    }
+
+    void CreateCheckpoint()
+    {
+        checkpointPosition = transform.position;
+        checkpointRotation = transform.rotation;
+
+        checkpointTime = timer.GetCurrentTime();
+
+        hasCheckpoint = true;
+
+        Debug.Log("Checkpoint creado");
+    }
+
+    void Respawn()
+    {
+        if (!hasCheckpoint)
+        {
+            Debug.Log("No hay ningún checkpoint creado");
+            return;
+        }
+
+        characterController.enabled = false;
+
+        transform.SetPositionAndRotation(
+            checkpointPosition,
+            checkpointRotation
+        );
+
+        characterController.enabled = true;
+
+        timer.SetCurrentTime(checkpointTime);
+
+        Debug.Log("Volviendo al checkpoint");
     }
 
     public void SetLockCursor(bool doLock)
