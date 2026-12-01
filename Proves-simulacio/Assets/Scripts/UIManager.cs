@@ -8,9 +8,9 @@ public class UIManager : MonoBehaviour
         Instance = this;
     }
 
-    public void SetCursorState(bool looked, bool visible)
+    public void SetCursorState(bool locked, bool visible)
     {
-        Cursor.lockState = looked ? CursorLockMode.Locked : CursorLockMode.None;
+        Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
         Cursor.visible = visible;
     }
 }

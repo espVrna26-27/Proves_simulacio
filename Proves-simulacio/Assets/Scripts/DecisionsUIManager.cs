@@ -109,6 +109,8 @@ public class DecisionsUIManager : MonoBehaviour
 
     public void MostrarPaso(string stepId)
     {
+        PlayerController.Instance.moveAction.Disable();
+        PlayerController.Instance.lookAction.Disable();
         if (string.IsNullOrEmpty(stepId) || !mapaPasos.ContainsKey(stepId))
         {
             FinalizarMision();
@@ -178,6 +180,10 @@ public class DecisionsUIManager : MonoBehaviour
 
         pasoSiguienteId = decision.next;
         DecisionActualId = decision.decisionId;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = false;
+        PlayerController.Instance.lookAction.Enable();
+        PlayerController.Instance.moveAction.Enable();
         panelDecisiones.SetActive(false);
         columnaObjetivo.SetActive(true);
     }
