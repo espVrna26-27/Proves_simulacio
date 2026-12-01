@@ -48,15 +48,14 @@ public class DecisionsUIManager : MonoBehaviour
     [Header("Archivo JSON")]
     public TextAsset archivoJson;
 
-    [Header("Panel de Decisiones")]
-    [Tooltip("El GameObject padre que contiene el título, la descripción y los botones")]
+    [Header("Decisions Panel")]
     public GameObject panelDecisiones;
     public TextMeshProUGUI titleText;
     public TextMeshProUGUI descriptionText;
     public Button[] decisionButtons;
 
-    [Header("HUD de Objetivo Activo")]
-    [Tooltip("Texto en pantalla donde se mostrará la decisión elegida como objetivo")]
+    [Header("Objective HUD")]
+    public GameObject columnaObjetivo;
     public TextMeshProUGUI tituloObjectivoActual;
     public TextMeshProUGUI textoObjetivoActual;
 
@@ -66,7 +65,13 @@ public class DecisionsUIManager : MonoBehaviour
     private Dictionary<string, bool> flagsEstado = new Dictionary<string, bool>();
     private StepData pasoActual;
     private string pasoSiguienteId;
+    public string DecisionActualId { get; private set; }
 
+    public static DecisionsUIManager Instance { get; private set; }
+    void Awake()
+    {
+        Instance = this;
+    }
     void Start()
     {
         if (archivoJson != null)
@@ -110,9 +115,15 @@ public class DecisionsUIManager : MonoBehaviour
             return;
         }
 
+        columnaObjetivo.SetActive(false);
+
+        if (UIManager.Instance != null)
+        {
+            UIManager.Instance.SetCursorState(false, true);
+        }
+
         pasoActual = mapaPasos[stepId];
 
-        // Activar el panel y rellenar textos
         panelDecisiones.SetActive(true);
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
@@ -147,7 +158,6 @@ public class DecisionsUIManager : MonoBehaviour
     private void SeleccionarDecision(DecisionData decision)
     {
         Debug.Log("Botón pulsado: " + decision.decisionId);
-        // 1. Guardar los flags de esta decisión
         if (decision.effects != null)
         {
             foreach (EffectData efecto in decision.effects)
@@ -156,7 +166,6 @@ public class DecisionsUIManager : MonoBehaviour
             }
         }
 
-        // 2. Poner el título del paso y la decisión escogida como objetivo actual en el HUD
         if (tituloObjectivoActual != null && pasoActual != null)
         {
             tituloObjectivoActual.text = pasoActual.objectiveTitle;
@@ -167,14 +176,15 @@ public class DecisionsUIManager : MonoBehaviour
             textoObjetivoActual.text = decision.decisionDisplayedText;
         }
 
-        // 3. Guardar cuál será el próximo paso y desactivar el panel
         pasoSiguienteId = decision.next;
+        DecisionActualId = decision.decisionId;
         panelDecisiones.SetActive(false);
+        columnaObjetivo.SetActive(true);
     }
 
-    // Llama a este método desde tus triggers/eventos cuando el jugador complete el objetivo en el mapa
     public void AvanzarAlSiguientePaso()
     {
+        DecisionActualId = "";
         MostrarPaso(pasoSiguienteId);
     }
 
