@@ -23,6 +23,7 @@ public class DialogueManager : MonoBehaviour
 
     private Queue<DialogueLine> linesQueue = new Queue<DialogueLine>();
     private bool isDialogueActive = false;
+    public bool IsDialogueActive => isDialogueActive;
     private bool isTyping = false;
     private string currentFullText = "";
     private Coroutine typingCoroutine;
@@ -31,10 +32,21 @@ public class DialogueManager : MonoBehaviour
 
     void Awake()
     {
-        if (Instance == null) Instance = this;
-        else Destroy(gameObject);
+        if (dialoguePanel == null)
+        {
+            Debug.LogWarning("DialogueManager requires a dialogue panel.", this);
+            enabled = false;
+            return;
+        }
 
-        if (dialoguePanel != null) dialoguePanel.SetActive(false);
+        if (Instance != null && Instance != this)
+        {
+            Destroy(this);
+            return;
+        }
+
+        Instance = this;
+        dialoguePanel.SetActive(false);
     }
 
     // CONECTA ESTE MÉTODO AL EVENTO "Talk" EN EL COMPONENTE PlayerInput DEL JUGADOR

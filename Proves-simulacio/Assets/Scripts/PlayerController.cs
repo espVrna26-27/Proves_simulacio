@@ -38,6 +38,10 @@ public class PlayerController : MonoBehaviour
     public InputAction toggleCursorAction = new InputAction("ToggleCursor", InputActionType.Button, "<Keyboard>/backquote");
     public InputAction CreateCheckpointAction = new InputAction("CreateCheckpoint", InputActionType.Button, "<Keyboard>/g");
     public InputAction RespawnAction = new InputAction("Respawn", InputActionType.Button, "<Keyboard>/r");
+    [SerializeField] private InputActionAsset playerActions;
+    private InputAction talkAction;
+    private int talkConsumedFrame = -1;
+    public bool TalkConsumedThisFrame => talkConsumedFrame == Time.frameCount;
 
     // Input Variables that can be assigned externally
     [HideInInspector] public float inputLookX = 0;
@@ -164,6 +168,17 @@ public class PlayerController : MonoBehaviour
 
     void OnEnable()
     {
+        if (playerActions != null)
+        {
+            talkAction = playerActions.FindAction("Player/Talk", false);
+            if (talkAction != null)
+            {
+                talkAction.performed += OnTalk;
+                talkAction.Enable();
+            }
+            else Debug.LogError("Player/Talk action not found in player actions.", this);
+        }
+
         if (!useLocalInputs) return;
 
         EnsureDefaultBindings();
@@ -179,6 +194,13 @@ public class PlayerController : MonoBehaviour
 
     void OnDisable()
     {
+        if (talkAction != null)
+        {
+            talkAction.performed -= OnTalk;
+            talkAction.Disable();
+            talkAction = null;
+        }
+
         if (!useLocalInputs) return;
 
         lookAction.Disable();
@@ -212,6 +234,24 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    private void OnTalk(InputAction.CallbackContext context)
+    {
+        if (DecisionsUIManager.Instance != null &&
+            DecisionsUIManager.Instance.panelDecisiones.activeInHierarchy) return;
+
+        DialogueManager dialogue = DialogueManager.Instance;
+        if (dialogue != null && dialogue.IsDialogueActive)
+        {
+            talkConsumedFrame = Time.frameCount;
+            dialogue.OnTalkInput(context);
+        }
+        else if (DialogueTrigger.TriggerActualCercano != null)
+        {
+            talkConsumedFrame = Time.frameCount;
+            DialogueTrigger.TriggerActualCercano.IniciarConversacion();
+        }
+    }
+
     void Initialize()
     {
         if (!cameraTx) { Debug.LogError("* " + gameObject.name + ": BasicFPCC has NO CAMERA ASSIGNED in the Inspector *"); }
@@ -240,7 +280,9 @@ public class PlayerController : MonoBehaviour
         checkpointPosition = transform.position;
         checkpointRotation = transform.rotation;
 
-        RefreshCursor();
+        if (DecisionsUIManager.Instance == null ||
+            !DecisionsUIManager.Instance.panelDecisiones.activeInHierarchy)
+            RefreshCursor();
     }
 
     void ProcessInputs()

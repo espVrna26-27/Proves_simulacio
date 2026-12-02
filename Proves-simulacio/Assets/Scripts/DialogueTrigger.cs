@@ -1,11 +1,21 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[System.Serializable]
+public class DecisionDialogue
+{
+    public string decisionId;
+    public DialogueData conversacion;
+}
+
 public class DialogueTrigger : MonoBehaviour
 {
     [Header("Configuración del Diálogo")]
     public DialogueData conversacion;
     public bool abrirDecisionAlTerminar = true;
+    public bool avanzarPasoAlTerminar = false;
+    [Tooltip("Si hay opciones, se usa el dialogo de la decision activa.")]
+    public DecisionDialogue[] dialogosPorDecision;
 
     [Header("Modo de Activación")]
     public bool activarAlEntrarEnTrigger = false;
@@ -43,6 +53,14 @@ public class DialogueTrigger : MonoBehaviour
         }
     }
 
+    private void OnTriggerStay(Collider other)
+    {
+        if (TriggerActualCercano == null && other.CompareTag("Player") && IsActivable())
+        {
+            OnTriggerEnter(other);
+        }
+    }
+
     private void OnTriggerExit(Collider other)
     {
         if (!other.CompareTag("Player")) return;
@@ -61,26 +79,26 @@ public class DialogueTrigger : MonoBehaviour
 
         if (!IsActivable()) return;
 
+        DialogueData dialogo = ObtenerConversacion();
+        if (dialogo == null || dialogo.lines == null || dialogo.lines.Count == 0 || DialogueManager.Instance == null) return;
+
         yaUsado = true;
         TriggerActualCercano = null;
         if (indicadorVisual != null) indicadorVisual.SetActive(false);
 
-        if (abrirDecisionAlTerminar)
+        DialogueManager.Instance.StartDialogue(dialogo, () =>
         {
-            DialogueManager.Instance.StartDialogue(conversacion, () =>
-            {
-                DecisionsUIManager.Instance.AbrirDecisionPendiente();
-            });
-        }
-        else
-        {
-            DialogueManager.Instance.StartDialogue(conversacion);
-        }
+            if (DecisionsUIManager.Instance == null) return;
+            if (avanzarPasoAlTerminar) DecisionsUIManager.Instance.AvanzarAlSiguientePaso();
+            if (abrirDecisionAlTerminar) DecisionsUIManager.Instance.AbrirDecisionPendiente();
+        });
     }
 
     private bool IsActivable()
     {
         if (yaUsado) return false;
+
+        if (dialogosPorDecision != null && dialogosPorDecision.Length > 0 && ObtenerConversacion() == null) return false;
 
         // Si no tiene restricción de paso, siempre se puede activar
         if (string.IsNullOrEmpty(stepIdRequerido)) return true;
@@ -91,4 +109,19 @@ public class DialogueTrigger : MonoBehaviour
         return !string.IsNullOrEmpty(pasoActivo) &&
                pasoActivo.Trim() == stepIdRequerido.Trim();
     }
+    private DialogueData ObtenerConversacion()
+    {
+        if (dialogosPorDecision == null || dialogosPorDecision.Length == 0) return conversacion;
+        if (DecisionsUIManager.Instance == null) return null;
+
+        string decision = DecisionsUIManager.Instance.DecisionActualId;
+        foreach (DecisionDialogue opcion in dialogosPorDecision)
+        {
+            if (opcion != null && !string.IsNullOrEmpty(decision) &&
+                string.Equals(opcion.decisionId?.Trim(), decision.Trim(), System.StringComparison.Ordinal))
+                return opcion.conversacion;
+        }
+        return null;
+    }
+
 }
