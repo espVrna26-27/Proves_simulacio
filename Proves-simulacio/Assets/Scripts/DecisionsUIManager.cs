@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
+
 [System.Serializable]
 public class MissionData
 {
@@ -12,6 +13,7 @@ public class MissionData
     public string entry;
     public List<StepData> steps;
 }
+
 
 [System.Serializable]
 public class StepData
@@ -24,17 +26,19 @@ public class StepData
     public List<DecisionData> decisions;
 }
 
+
 [System.Serializable]
 public class DecisionData
 {
     public string decisionId;
-    public string decisionDescrition;
+    public string decisionDescription;
     public string decisionDisplayedText;
     public string triggeredBy;
     public bool isCorrect;
     public List<EffectData> effects;
     public string next;
 }
+
 
 [System.Serializable]
 public class EffectData
@@ -43,10 +47,12 @@ public class EffectData
     public bool value;
 }
 
+
 public class DecisionsUIManager : MonoBehaviour
 {
     [Header("Archivo JSON")]
     public TextAsset archivoJson;
+
 
     [Header("Decisions Panel")]
     public GameObject panelDecisiones;
@@ -54,10 +60,12 @@ public class DecisionsUIManager : MonoBehaviour
     public TextMeshProUGUI descriptionText;
     public Button[] decisionButtons;
 
+
     [Header("Objective HUD")]
     public GameObject columnaObjetivo;
     public TextMeshProUGUI tituloObjectivoActual;
     public TextMeshProUGUI textoObjetivoActual;
+
 
     // Estado interno
     private MissionData misionActual;
@@ -66,6 +74,7 @@ public class DecisionsUIManager : MonoBehaviour
     private StepData pasoActual;
     private string pasoSiguienteId;
     public string DecisionActualId { get; private set; }
+    public string StepActualId { get; private set; }
 
     public static DecisionsUIManager Instance { get; private set; }
     void Awake()
@@ -84,11 +93,13 @@ public class DecisionsUIManager : MonoBehaviour
         }
     }
 
+
     public void IniciarMision(string jsonText)
     {
         misionActual = JsonUtility.FromJson<MissionData>(jsonText);
         mapaPasos.Clear();
         flagsEstado.Clear();
+
 
         foreach (StepData step in misionActual.steps)
         {
@@ -98,39 +109,54 @@ public class DecisionsUIManager : MonoBehaviour
             }
         }
 
+
         if (tituloObjectivoActual != null)
             tituloObjectivoActual.text = "";
+
 
         if (textoObjetivoActual != null)
             textoObjetivoActual.text = "";
 
+
         MostrarPaso(misionActual.entry);
     }
 
+
     public void MostrarPaso(string stepId)
     {
-        PlayerController.Instance.moveAction.Disable();
-        PlayerController.Instance.lookAction.Disable();
+        
+
+
         if (string.IsNullOrEmpty(stepId) || !mapaPasos.ContainsKey(stepId))
         {
             FinalizarMision();
             return;
         }
 
+        StepActualId = stepId;
+
         columnaObjetivo.SetActive(false);
+
 
         if (UIManager.Instance != null)
         {
             UIManager.Instance.SetCursorState(false, true);
         }
 
+
         pasoActual = mapaPasos[stepId];
+
 
         panelDecisiones.SetActive(true);
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+        PlayerController.Instance.moveAction.Disable();
+        PlayerController.Instance.lookAction.Disable();
+        PlayerController.Instance.CreateCheckpointAction.Disable();
+        PlayerController.Instance.RespawnAction.Disable();
         titleText.text = pasoActual.objectiveTitle;
         descriptionText.text = pasoActual.objectiveDescription;
+
 
         for (int i = 0; i < decisionButtons.Length; i++)
         {
@@ -139,13 +165,16 @@ public class DecisionsUIManager : MonoBehaviour
                 DecisionData decision = pasoActual.decisions[i];
                 Button btn = decisionButtons[i];
 
+
                 btn.gameObject.SetActive(true);
+
 
                 TextMeshProUGUI textoBoton = btn.GetComponentInChildren<TextMeshProUGUI>();
                 if (textoBoton != null)
                 {
-                    textoBoton.text = decision.decisionDescrition;
+                    textoBoton.text = decision.decisionDescription;
                 }
+
 
                 btn.onClick.RemoveAllListeners();
                 btn.onClick.AddListener(() => SeleccionarDecision(decision));
@@ -156,6 +185,7 @@ public class DecisionsUIManager : MonoBehaviour
             }
         }
     }
+
 
     private void SeleccionarDecision(DecisionData decision)
     {
@@ -168,15 +198,18 @@ public class DecisionsUIManager : MonoBehaviour
             }
         }
 
+
         if (tituloObjectivoActual != null && pasoActual != null)
         {
             tituloObjectivoActual.text = pasoActual.objectiveTitle;
         }
 
+
         if (textoObjetivoActual != null)
         {
             textoObjetivoActual.text = decision.decisionDisplayedText;
         }
+
 
         pasoSiguienteId = decision.next;
         DecisionActualId = decision.decisionId;
@@ -184,24 +217,39 @@ public class DecisionsUIManager : MonoBehaviour
         Cursor.visible = false;
         PlayerController.Instance.lookAction.Enable();
         PlayerController.Instance.moveAction.Enable();
+        PlayerController.Instance.CreateCheckpointAction.Enable();
+        PlayerController.Instance.RespawnAction.Enable();
         panelDecisiones.SetActive(false);
         columnaObjetivo.SetActive(true);
     }
 
     public void AvanzarAlSiguientePaso()
     {
+        StepActualId = pasoSiguienteId;
         DecisionActualId = "";
+
+        if (textoObjetivoActual != null)
+        {
+            textoObjetivoActual.text = "Parla amb el responsable per continuar";
+        }
+    }
+
+    public void AbrirDecisionPendiente()
+    {
         MostrarPaso(pasoSiguienteId);
     }
+
 
     private void FinalizarMision()
     {
         panelDecisiones.SetActive(false);
 
+
         if (tituloObjectivoActual != null)
         {
             tituloObjectivoActual.text = misionActual.title;
         }
+
 
         if (textoObjetivoActual != null)
         {

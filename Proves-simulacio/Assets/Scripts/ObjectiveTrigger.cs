@@ -2,8 +2,11 @@ using UnityEngine;
 
 public class ObjectiveTrigger : MonoBehaviour
 {
-    [Tooltip("Déjalo vacío si este objeto está dentro de un ObjectiveGroup")]
+    [Tooltip("Déjalo vacío si este objeto pertenece a un ObjectiveGroup o a un ObjectiveOrderGroup")]
     public string decisionIdObjetivo;
+
+    [Tooltip("Márcalo si este objeto se reutiliza en secuencias de orden (no se desactivará al tocarlo)")]
+    public bool esParteDeOrden = false;
 
     private ObjectiveGroup grupoPadre;
 
@@ -16,6 +19,12 @@ public class ObjectiveTrigger : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
         if (DecisionsUIManager.Instance == null) return;
+
+        if (esParteDeOrden && ObjectiveOrderGroup.Instance != null)
+        {
+            ObjectiveOrderGroup.Instance.NotificarToque(this);
+            return;
+        }
 
         if (grupoPadre != null)
         {

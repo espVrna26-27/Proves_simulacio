@@ -18,7 +18,7 @@
             "decisions": [
                 {
                     "decisionId": "d1_parar_abans_volta",
-                    "decisionDescrition": "Paro abans d'arribar a l'edifici i dono una volta a peu per veure-ho tot",
+                    "decisionDescription": "Paro abans d'arribar a l'edifici i dono una volta a peu per veure-ho tot",
                     "decisionDisplayedText": "Aturo el vehicle abans de l'edifici i faig una volta a peu per veure totes les façanes.",
                     "triggeredBy": "trigger_d1_parar_abans_volta",
                     "isCorrect": true,
@@ -32,7 +32,7 @@
                 },
                 {
                     "decisionId": "d1_parar_davant_portal",
-                    "decisionDescrition": "Paro davant del portal: les mangueres seran curtes i guanyo temps",
+                    "decisionDescription": "Paro davant del portal: les mangueres seran curtes i guanyo temps",
                     "decisionDisplayedText": "Aturo el vehicle davant del portal per escurçar les mànegues i guanyar temps.",
                     "triggeredBy": "trigger_d1_parar_davant_portal",
                     "isCorrect": false,
@@ -50,7 +50,7 @@
                 },
                 {
                     "decisionId": "d1_enviar_binomi_escala",
-                    "decisionDescrition": "Paro a prop i envio un binomi a l'escala mentre jo miro la façana",
+                    "decisionDescription": "Paro a prop i envio un binomi a l'escala mentre jo miro la façana",
                     "decisionDisplayedText": "Aturo el vehicle a prop i envio un binomi a l'escala mentre observo la façana.",
                     "triggeredBy": "trigger_d1_enviar_binomi_escala",
                     "isCorrect": false,
@@ -68,7 +68,7 @@
                 },
                 {
                     "decisionId": "d1_esperar_autoescala",
-                    "decisionDescrition": "Paro a distància i espero l'autoescala a la cabina, parlant amb la Sala",
+                    "decisionDescription": "Paro a distància i espero l'autoescala a la cabina, parlant amb la Sala",
                     "decisionDisplayedText": "Aturo el vehicle a distància i espero l'autoescala a la cabina mentre parlo amb la Sala.",
                     "triggeredBy": "trigger_d1_esperar_autoescala",
                     "isCorrect": false,
@@ -100,7 +100,7 @@
             "decisions": [
                 {
                     "decisionId": "d2_reconeixement_complet",
-                    "decisionDescrition": "Com és l'edifici, on crema i com, on pot haver-hi gent i cap on pot anar la cosa",
+                    "decisionDescription": "Com és l'edifici, on crema i com, on pot haver-hi gent i cap on pot anar la cosa",
                     "decisionDisplayedText": "Reviso l'edifici, on i com crema el foc, on hi pot haver gent i cap on es pot estendre.",
                     "triggeredBy": "trigger_d2_reconeixement_complet",
                     "isCorrect": true,
@@ -114,7 +114,7 @@
                 },
                 {
                     "decisionId": "d2_prioritzar_atac_rapid",
-                    "decisionDescrition": "On crema i per on puc atacar més ràpid; la resta ho miraré des de dins",
+                    "decisionDescription": "On crema i per on puc atacar més ràpid; la resta ho miraré des de dins",
                     "decisionDisplayedText": "Localitzo el foc i la via d'atac més ràpida; completo la resta del reconeixement des de dins.",
                     "triggeredBy": "trigger_d2_prioritzar_atac_rapid",
                     "isCorrect": false,
@@ -132,7 +132,7 @@
                 },
                 {
                     "decisionId": "d2_valorar_persones_nomes",
-                    "decisionDescrition": "Quanta gent hi ha i on; l'edifici i el foc els valoraré quan arribi l'AEA",
+                    "decisionDescription": "Quanta gent hi ha i on; l'edifici i el foc els valoraré quan arribi l'AEA",
                     "decisionDisplayedText": "Localitzo les persones i quantes n'hi ha; valoro l'edifici i el foc quan arribi l'autoescala.",
                     "triggeredBy": "trigger_d2_valorar_persones_nomes",
                     "isCorrect": false,
@@ -150,7 +150,7 @@
                 },
                 {
                     "decisionId": "d2_confiar_veins_sala",
-                    "decisionDescrition": "El que em diuen els veïns i la Sala, que coneixen millor l'edifici",
+                    "decisionDescription": "El que em diuen els veïns i la Sala, que coneixen millor l'edifici",
                     "decisionDisplayedText": "Recullo la informació dels veïns i de la Sala per fer-me una idea del foc i de l'edifici.",
                     "triggeredBy": "trigger_d2_confiar_veins_sala",
                     "isCorrect": false,
@@ -182,7 +182,7 @@
             "decisions": [
                 {
                     "decisionId": "d3_autobomba_20m",
-                    "decisionDescrition": "A uns 20 m, fora de l'abast del que pugui caure o sortir per finestres i portal",
+                    "decisionDescription": "A uns 20 m, fora de l'abast del que pugui caure o sortir per finestres i portal",
                     "decisionDisplayedText": "A uns 20 metres del portal, fora de l'abast del que pugui sortir o caure de l'edifici.",
                     "triggeredBy": "trigger_d3_autobomba_20m",
                     "isCorrect": true,
@@ -196,7 +196,7 @@
                 },
                 {
                     "decisionId": "d3_autobomba_8_10m",
-                    "decisionDescrition": "A 8 o 10 m del portal, prou a prop per no allargar la instal·lació",
+                    "decisionDescription": "A 8 o 10 m del portal, prou a prop per no allargar la instal·lació",
                     "decisionDisplayedText": "A uns 8 o 10 metres del portal, per tenir les mànegues més a prop del punt d'accés.",
                     "triggeredBy": "trigger_d3_autobomba_8_10m",
                     "isCorrect": false,
@@ -214,7 +214,7 @@
                 },
                 {
                     "decisionId": "d3_autobomba_portal",
-                    "decisionDescrition": "Davant del portal, que és on el carrer és més ample",
+                    "decisionDescription": "Davant del portal, que és on el carrer és més ample",
                     "decisionDisplayedText": "Davant del portal, aprofitant el tram més ample del carrer per instal·lar les mànegues.",
                     "triggeredBy": "trigger_d3_autobomba_portal",
                     "isCorrect": false,
@@ -232,7 +232,7 @@
                 },
                 {
                     "decisionId": "d3_autobomba_darrere",
-                    "decisionDescrition": "Al carrer del darrere, al costat de l'hidrant, per tenir aigua assegurada",
+                    "decisionDescription": "Al carrer del darrere, al costat de l'hidrant, per tenir aigua assegurada",
                     "decisionDisplayedText": "Al carrer del darrere, al costat de l'hidrant, per assegurar el subministrament d'aigua.",
                     "triggeredBy": "trigger_d3_autobomba_darrere",
                     "isCorrect": false,
@@ -264,7 +264,7 @@
             "decisions": [
                 {
                     "decisionId": "d4_aea_dues_facanes",
-                    "decisionDescrition": "En un punt des d'on arribi a les dues façanes afectades, amb lloc per baixar la cistella",
+                    "decisionDescription": "En un punt des d'on arribi a les dues façanes afectades, amb lloc per baixar la cistella",
                     "decisionDisplayedText": "En un punt que permeti arribar a les dues façanes afectades i baixar la cistella.",
                     "triggeredBy": "trigger_d4_aea_dues_facanes",
                     "isCorrect": true,
@@ -278,7 +278,7 @@
                 },
                 {
                     "decisionId": "d4_aea_primer_lloc",
-                    "decisionDescrition": "Al primer lloc lliure del carrer; l'escala té prou abast per arribar-hi",
+                    "decisionDescription": "Al primer lloc lliure del carrer; l'escala té prou abast per arribar-hi",
                     "decisionDisplayedText": "Al primer espai lliure del carrer, aprofitant l'abast de l'escala per arribar al pis.",
                     "triggeredBy": "trigger_d4_aea_primer_lloc",
                     "isCorrect": false,
@@ -296,7 +296,7 @@
                 },
                 {
                     "decisionId": "d4_aea_sota_finestres",
-                    "decisionDescrition": "Just a sota de les finestres del pis afectat, perquè el recorregut de la cistella sigui el més curt",
+                    "decisionDescription": "Just a sota de les finestres del pis afectat, perquè el recorregut de la cistella sigui el més curt",
                     "decisionDisplayedText": "Sota les finestres del pis afectat, per reduir el recorregut de pujada de la cistella.",
                     "triggeredBy": "trigger_d4_aea_sota_finestres",
                     "isCorrect": false,
@@ -314,7 +314,7 @@
                 },
                 {
                     "decisionId": "d4_aea_costat_autobomba",
-                    "decisionDescrition": "Al costat de l'autobomba, per compartir aigua i tenir-ho tot controlat",
+                    "decisionDescription": "Al costat de l'autobomba, per compartir aigua i tenir-ho tot controlat",
                     "decisionDisplayedText": "Al costat de l'autobomba, per compartir l'aigua i concentrar-hi les maniobres.",
                     "triggeredBy": "trigger_d4_aea_costat_autobomba",
                     "isCorrect": false,
@@ -346,7 +346,7 @@
             "decisions": [
                 {
                     "decisionId": "d5_seguretat_completa",
-                    "decisionDescrition": "Ningú passa per davant ni per darrere (ho pot tancar la policia); gas i llum tallats; CACE nivell 0 confirmat; tothom amb EPI i els que entren, amb equip d'aire",
+                    "decisionDescription": "Ningú passa per davant ni per darrere (ho pot tancar la policia); gas i llum tallats; CACE nivell 0 confirmat; tothom amb EPI i els que entren, amb equip d'aire",
                     "decisionDisplayedText": "Tanco els accessos de davant i darrere, tallo gas i llum, confirmo el CACE 0 i exigeixo EPI a tothom i aire als que entren.",
                     "triggeredBy": "trigger_d5_seguretat_completa",
                     "isCorrect": true,
@@ -360,7 +360,7 @@
                 },
                 {
                     "decisionId": "d5_balisat_davant",
-                    "decisionDescrition": "Ningú passa per davant, que és on treballem; gas i llum tallats; CACE nivell 0 confirmat; tothom amb EPI i els que entren, amb equip d'aire",
+                    "decisionDescription": "Ningú passa per davant, que és on treballem; gas i llum tallats; CACE nivell 0 confirmat; tothom amb EPI i els que entren, amb equip d'aire",
                     "decisionDisplayedText": "Tanco els accessos de davant, tallo gas i llum, confirmo el CACE 0 i exigeixo EPI a tothom i aire als que entren.",
                     "triggeredBy": "trigger_d5_balisat_davant",
                     "isCorrect": false,
@@ -378,7 +378,7 @@
                 },
                 {
                     "decisionId": "d5_gas_companyia",
-                    "decisionDescrition": "Ningú passa per davant ni per darrere; CACE nivell 0 confirmat; tothom amb EPI i els que entren, amb equip d'aire; el gas el tallarà la companyia",
+                    "decisionDescription": "Ningú passa per davant ni per darrere; CACE nivell 0 confirmat; tothom amb EPI i els que entren, amb equip d'aire; el gas el tallarà la companyia",
                     "decisionDisplayedText": "Tanco els accessos de davant i darrere, deixo el tall del gas a la companyia, confirmo el CACE 0 i exigeixo EPI a tothom i aire als que entren.",
                     "triggeredBy": "trigger_d5_gas_companyia",
                     "isCorrect": false,
@@ -396,7 +396,7 @@
                 },
                 {
                     "decisionId": "d5_cace_segona_dotacio",
-                    "decisionDescrition": "Ningú passa per davant ni per darrere; gas i llum tallats; tothom amb EPI i els que entren, amb equip d'aire; el CACE, amb la 2a dotació",
+                    "decisionDescription": "Ningú passa per davant ni per darrere; gas i llum tallats; tothom amb EPI i els que entren, amb equip d'aire; el CACE, amb la 2a dotació",
                     "decisionDisplayedText": "Tanco els accessos de davant i darrere, tallo gas i llum, deixo el CACE per a la segona dotació i exigeixo EPI a tothom i aire als que entren.",
                     "triggeredBy": "trigger_d5_cace_segona_dotacio",
                     "isCorrect": false,
@@ -428,7 +428,7 @@
             "decisions": [
                 {
                     "decisionId": "d6_rescat_immediat_aea",
-                    "decisionDescrition": "Ho aturo tot: la baixo ara amb l'autoescala i el pla d'acció el dono just després",
+                    "decisionDescription": "Ho aturo tot: la baixo ara amb l'autoescala i el pla d'acció el dono just després",
                     "decisionDisplayedText": "Aturo la preparació, faig baixar la persona amb l'autoescala i comunico el pla d'acció després.",
                     "triggeredBy": "trigger_d6_rescat_immediat_aea",
                     "isCorrect": true,
@@ -442,7 +442,7 @@
                 },
                 {
                     "decisionId": "d6_acabar_pai_primer",
-                    "decisionDescrition": "Acabo de donar el pla d'acció a l'equip, que són dos minuts, i després la baixo",
+                    "decisionDescription": "Acabo de donar el pla d'acció a l'equip, que són dos minuts, i després la baixo",
                     "decisionDisplayedText": "Acabo de comunicar el pla d'acció a l'equip en dos minuts i faig baixar la persona després.",
                     "triggeredBy": "trigger_d6_acabar_pai_primer",
                     "isCorrect": false,
@@ -460,7 +460,7 @@
                 },
                 {
                     "decisionId": "d6_rescat_escala_interior",
-                    "decisionDescrition": "Envio un binomi per l'escala interior a buscar-la: hi arribaran abans",
+                    "decisionDescription": "Envio un binomi per l'escala interior a buscar-la: hi arribaran abans",
                     "decisionDisplayedText": "Envio un binomi a buscar la persona per l'escala interior per arribar-hi més de pressa.",
                     "triggeredBy": "trigger_d6_rescat_escala_interior",
                     "isCorrect": false,
@@ -478,7 +478,7 @@
                 },
                 {
                     "decisionId": "d6_fer_esperar_victima",
-                    "decisionDescrition": "Li crido que es tapi la boca i esperi; la baixarem quan acabem la preparació",
+                    "decisionDescription": "Li crido que es tapi la boca i esperi; la baixarem quan acabem la preparació",
                     "decisionDisplayedText": "Dic a la persona que es tapi la boca i esperi mentre acabem de preparar el rescat.",
                     "triggeredBy": "trigger_d6_fer_esperar_victima",
                     "isCorrect": false,
@@ -510,7 +510,7 @@
             "decisions": [
                 {
                     "decisionId": "d7_pai_prioritats_correctes",
-                    "decisionDescrition": "Trobar i treure la gent, baixar la força del foc, que no s'escampi, apagar, treure el fum i revisar persones i edifici",
+                    "decisionDescription": "Trobar i treure la gent, baixar la força del foc, que no s'escampi, apagar, treure el fum i revisar persones i edifici",
                     "decisionDisplayedText": "Buscar i treure persones, reduir la força del foc, frenar-ne l'expansió, apagar-lo, treure el fum i revisar persones i edifici.",
                     "triggeredBy": "trigger_d7_pai_prioritats_correctes",
                     "isCorrect": true,
@@ -524,7 +524,7 @@
                 },
                 {
                     "decisionId": "d7_extingir_primer",
-                    "decisionDescrition": "Apagar el foc, trobar i treure la gent, que no s'escampi, treure el fum i revisar persones i edifici",
+                    "decisionDescription": "Apagar el foc, trobar i treure la gent, que no s'escampi, treure el fum i revisar persones i edifici",
                     "decisionDisplayedText": "Apagar el foc, buscar i treure persones, frenar-ne l'expansió, treure el fum i revisar persones i edifici.",
                     "triggeredBy": "trigger_d7_extingir_primer",
                     "isCorrect": false,
@@ -542,7 +542,7 @@
                 },
                 {
                     "decisionId": "d7_ventilar_primer",
-                    "decisionDescrition": "Treure el fum per veure-hi, trobar i treure la gent, baixar la força del foc, apagar i revisar",
+                    "decisionDescription": "Treure el fum per veure-hi, trobar i treure la gent, baixar la força del foc, apagar i revisar",
                     "decisionDisplayedText": "Treure el fum per veure-hi, buscar i treure persones, reduir la força del foc, apagar-lo i fer la revisió.",
                     "triggeredBy": "trigger_d7_ventilar_primer",
                     "isCorrect": false,
@@ -560,7 +560,7 @@
                 },
                 {
                     "decisionId": "d7_propagacio_revisio_primer",
-                    "decisionDescrition": "Que no s'escampi, revisar l'edifici, trobar i treure la gent, apagar i treure el fum",
+                    "decisionDescription": "Que no s'escampi, revisar l'edifici, trobar i treure la gent, apagar i treure el fum",
                     "decisionDisplayedText": "Frenar l'expansió del foc, revisar l'edifici, buscar i treure persones, apagar el foc i treure el fum.",
                     "triggeredBy": "trigger_d7_propagacio_revisio_primer",
                     "isCorrect": false,
@@ -592,7 +592,7 @@
             "decisions": [
                 {
                     "decisionId": "d8_millorar_entrada_refredar",
-                    "decisionDescrition": "Busco una entrada amb millors condicions, refredo des de fora abans d'entrar i reforço el control d'equips",
+                    "decisionDescription": "Busco una entrada amb millors condicions, refredo des de fora abans d'entrar i reforço el control d'equips",
                     "decisionDisplayedText": "Busco un accés en millors condicions, refredo des de fora i reforço el control dels equips abans d'entrar.",
                     "triggeredBy": "trigger_d8_millorar_entrada_refredar",
                     "isCorrect": true,
@@ -606,7 +606,7 @@
                 },
                 {
                     "decisionId": "d8_entrar_dos_binomis",
-                    "decisionDescrition": "Entro igualment, però amb dos binomis en comptes d'un per anar més segurs",
+                    "decisionDescription": "Entro igualment, però amb dos binomis en comptes d'un per anar més segurs",
                     "decisionDisplayedText": "Mantinc el mateix accés i faig entrar dos binomis en lloc d'un per reforçar la seguretat de l'entrada.",
                     "triggeredBy": "trigger_d8_entrar_dos_binomis",
                     "isCorrect": false,
@@ -624,7 +624,7 @@
                 },
                 {
                     "decisionId": "d8_obrir_finestres_aea",
-                    "decisionDescrition": "Faig obrir les finestres del pis des de l'autoescala perquè el fum surti abans d'entrar",
+                    "decisionDescription": "Faig obrir les finestres del pis des de l'autoescala perquè el fum surti abans d'entrar",
                     "decisionDisplayedText": "Faig obrir les finestres del pis amb l'autoescala per deixar sortir el fum abans de fer l'entrada.",
                     "triggeredBy": "trigger_d8_obrir_finestres_aea",
                     "isCorrect": false,
@@ -642,7 +642,7 @@
                 },
                 {
                     "decisionId": "d8_atac_defensiu_esperar",
-                    "decisionDescrition": "Passo a atac defensiu des de fora fins que les condicions millorin soles",
+                    "decisionDescription": "Passo a atac defensiu des de fora fins que les condicions millorin soles",
                     "decisionDisplayedText": "Mantinc l'atac defensiu des de fora i ajorno l'entrada fins que les condicions de dins millorin per si soles.",
                     "triggeredBy": "trigger_d8_atac_defensiu_esperar",
                     "isCorrect": false,
@@ -674,7 +674,7 @@
             "decisions": [
                 {
                     "decisionId": "d9_rpm_era_cace_radio",
-                    "decisionDescrition": "Ens revisem l'un a l'altre, ampolles plenes, plaques a la taula, rellotge en marxa i prova de ràdio",
+                    "decisionDescription": "Ens revisem l'un a l'altre, ampolles plenes, plaques a la taula, rellotge en marxa i prova de ràdio",
                     "decisionDisplayedText": "Ens revisem mútuament, comprovem que les ampolles són plenes, deixem les plaques, activem el rellotge i provem la ràdio.",
                     "triggeredBy": "trigger_d9_rpm_era_cace_radio",
                     "isCorrect": true,
@@ -688,7 +688,7 @@
                 },
                 {
                     "decisionId": "d9_ampolles_200_bar",
-                    "decisionDescrition": "Ens revisem l'un a l'altre, ampolles per sobre de 200 bar, plaques a la taula, rellotge i ràdio",
+                    "decisionDescription": "Ens revisem l'un a l'altre, ampolles per sobre de 200 bar, plaques a la taula, rellotge i ràdio",
                     "decisionDisplayedText": "Ens revisem mútuament, comprovem que superem els 200 bar, deixem les plaques, activem el rellotge i provem la ràdio.",
                     "triggeredBy": "trigger_d9_ampolles_200_bar",
                     "isCorrect": false,
@@ -706,7 +706,7 @@
                 },
                 {
                     "decisionId": "d9_bomber_sol",
-                    "decisionDescrition": "Entra un bomber amb la llança i el company l'alimenta des del replà amb la mànega",
+                    "decisionDescription": "Entra un bomber amb la llança i el company l'alimenta des del replà amb la mànega",
                     "decisionDisplayedText": "Organitzem l'entrada amb un bomber que porta la llança a dins i el company que li dona mànega des del replà.",
                     "triggeredBy": "trigger_d9_bomber_sol",
                     "isCorrect": false,
@@ -724,7 +724,7 @@
                 },
                 {
                     "decisionId": "d9_plaques_en_sortir",
-                    "decisionDescrition": "Ens revisem l'un a l'altre, ampolles plenes i ràdio; les plaques les posarem en sortir",
+                    "decisionDescription": "Ens revisem l'un a l'altre, ampolles plenes i ràdio; les plaques les posarem en sortir",
                     "decisionDisplayedText": "Ens revisem mútuament, comprovem que les ampolles són plenes i provem la ràdio; deixem les plaques a la sortida.",
                     "triggeredBy": "trigger_d9_plaques_en_sortir",
                     "isCorrect": false,
@@ -756,7 +756,7 @@
             "decisions": [
                 {
                     "decisionId": "d10_rescat_confinament",
-                    "decisionDescrition": "Trec la víctima ara i dic als veïns del 4t que es quedin a casa amb la porta tancada",
+                    "decisionDescription": "Trec la víctima ara i dic als veïns del 4t que es quedin a casa amb la porta tancada",
                     "decisionDisplayedText": "Trec la víctima de seguida i demano als veïns del quart que es quedin a casa amb la porta tancada.",
                     "triggeredBy": "trigger_d10_rescat_confinament",
                     "isCorrect": true,
@@ -770,7 +770,7 @@
                 },
                 {
                     "decisionId": "d10_evacuar_veins_escala",
-                    "decisionDescrition": "Trec la víctima ara i faig baixar els veïns del 4t per l'escala, acompanyats",
+                    "decisionDescription": "Trec la víctima ara i faig baixar els veïns del 4t per l'escala, acompanyats",
                     "decisionDisplayedText": "Trec la víctima de seguida i organitzo la baixada dels veïns del quart per l'escala amb acompanyament.",
                     "triggeredBy": "trigger_d10_evacuar_veins_escala",
                     "isCorrect": false,
@@ -788,7 +788,7 @@
                 },
                 {
                     "decisionId": "d10_deixar_victima_dormitori",
-                    "decisionDescrition": "Tanco bé la porta del dormitori per protegir-la i continuo cap al foc",
+                    "decisionDescription": "Tanco bé la porta del dormitori per protegir-la i continuo cap al foc",
                     "decisionDisplayedText": "Tanco la porta del dormitori per protegir la víctima del fum i continuo amb les tasques cap al foc.",
                     "triggeredBy": "trigger_d10_deixar_victima_dormitori",
                     "isCorrect": false,
@@ -806,7 +806,7 @@
                 },
                 {
                     "decisionId": "d10_separar_binomi",
-                    "decisionDescrition": "Un de nosaltres baixa la víctima i l'altre continua revisant el pis",
+                    "decisionDescription": "Un de nosaltres baixa la víctima i l'altre continua revisant el pis",
                     "decisionDisplayedText": "Organitzo el binomi perquè un bomber tregui la víctima mentre l'altre continua revisant el pis.",
                     "triggeredBy": "trigger_d10_separar_binomi",
                     "isCorrect": false,
@@ -838,7 +838,7 @@
             "decisions": [
                 {
                     "decisionId": "d11_aigua_exterior_refredar",
-                    "decisionDescrition": "Primer aigua des de fora per baixar el foc i protegir la façana; a dins, avanço refredant el que trobo",
+                    "decisionDescription": "Primer aigua des de fora per baixar el foc i protegir la façana; a dins, avanço refredant el que trobo",
                     "decisionDisplayedText": "Redueixo el foc amb aigua des de fora per protegir la façana i avanço per dins refredant al meu pas.",
                     "triggeredBy": "trigger_d11_aigua_exterior_refredar",
                     "isCorrect": true,
@@ -852,7 +852,7 @@
                 },
                 {
                     "decisionId": "d11_raig_ple_porta",
-                    "decisionDescrition": "Ataco des de la porta del pis amb raig ple fins que deixi de veure flama",
+                    "decisionDescription": "Ataco des de la porta del pis amb raig ple fins que deixi de veure flama",
                     "decisionDisplayedText": "Ataco el foc des de la porta del pis amb raig ple fins que deixi de veure flames a l'interior.",
                     "triggeredBy": "trigger_d11_raig_ple_porta",
                     "isCorrect": false,
@@ -870,7 +870,7 @@
                 },
                 {
                     "decisionId": "d11_anar_directe_focus",
-                    "decisionDescrition": "Vaig directe al menjador, on és el focus, i després repasso la resta",
+                    "decisionDescription": "Vaig directe al menjador, on és el focus, i després repasso la resta",
                     "decisionDisplayedText": "Avanço directament fins al focus del foc al menjador i, un cop allà, repasso la resta del recorregut.",
                     "triggeredBy": "trigger_d11_anar_directe_focus",
                     "isCorrect": false,
@@ -888,7 +888,7 @@
                 },
                 {
                     "decisionId": "d11_ignorar_facana",
-                    "decisionDescrition": "Tot l'esforç a dins; la façana la mirarà l'autoescala quan acabi el rescat",
+                    "decisionDescription": "Tot l'esforç a dins; la façana la mirarà l'autoescala quan acabi el rescat",
                     "decisionDisplayedText": "Concentro l'atac a l'interior del pis i deixo la revisió de la façana a l'autoescala quan acabi el rescat.",
                     "triggeredBy": "trigger_d11_ignorar_facana",
                     "isCorrect": false,
@@ -920,7 +920,7 @@
             "decisions": [
                 {
                     "decisionId": "d12_relleu_avis_confirmacio",
-                    "decisionDescrition": "Faig entrar el relleu i aviso el binomi que en surt, i espero que em confirmi",
+                    "decisionDescription": "Faig entrar el relleu i aviso el binomi que en surt, i espero que em confirmi",
                     "decisionDisplayedText": "Faig entrar el relleu, aviso el binomi que ha de sortir i espero que em confirmi l'avís.",
                     "triggeredBy": "trigger_d12_relleu_avis_confirmacio",
                     "isCorrect": true,
@@ -934,7 +934,7 @@
                 },
                 {
                     "decisionId": "d12_deixar_acabar_tasca",
-                    "decisionDescrition": "Els deixo acabar la tasca: si van bé, és millor no canviar ningú ara",
+                    "decisionDescription": "Els deixo acabar la tasca: si van bé, és millor no canviar ningú ara",
                     "decisionDisplayedText": "Deixo que el binomi acabi la feina, si tot va bé, per no interrompre la maniobra en curs.",
                     "triggeredBy": "trigger_d12_deixar_acabar_tasca",
                     "isCorrect": false,
@@ -952,7 +952,7 @@
                 },
                 {
                     "decisionId": "d12_relleu_sense_comunicacio",
-                    "decisionDescrition": "Faig entrar el relleu; ja els trobarà a dins i es coordinaran",
+                    "decisionDescription": "Faig entrar el relleu; ja els trobarà a dins i es coordinaran",
                     "decisionDisplayedText": "Faig entrar el relleu perquè trobi el binomi a l'interior i es coordinin entre ells.",
                     "triggeredBy": "trigger_d12_relleu_sense_comunicacio",
                     "isCorrect": false,
@@ -970,7 +970,7 @@
                 },
                 {
                     "decisionId": "d12_relleu_bomber_sol",
-                    "decisionDescrition": "Faig entrar de pressa el primer bomber que estigui equipat",
+                    "decisionDescription": "Faig entrar de pressa el primer bomber que estigui equipat",
                     "decisionDisplayedText": "Faig entrar el primer bomber que tingui l'equip a punt per avançar el relleu del binomi.",
                     "triggeredBy": "trigger_d12_relleu_bomber_sol",
                     "isCorrect": false,
@@ -1002,7 +1002,7 @@
             "decisions": [
                 {
                     "decisionId": "d13_ventilacio_controlada",
-                    "decisionDescrition": "Un cop apagat, obro de manera controlada perquè el fum surti cap a fora",
+                    "decisionDescription": "Un cop apagat, obro de manera controlada perquè el fum surti cap a fora",
                     "decisionDisplayedText": "Obro les sortides de manera controlada, un cop apagat el foc, per dirigir el fum cap a fora.",
                     "triggeredBy": "trigger_d13_ventilacio_controlada",
                     "isCorrect": true,
@@ -1016,7 +1016,7 @@
                 },
                 {
                     "decisionId": "d13_deixar_fum_tancat",
-                    "decisionDescrition": "Ho deixo tancat; el fum ja marxarà sol amb el temps",
+                    "decisionDescription": "Ho deixo tancat; el fum ja marxarà sol amb el temps",
                     "decisionDisplayedText": "Mantinc les sortides del pis tancades i dono temps perquè el fum es vagi dissipant tot sol.",
                     "triggeredBy": "trigger_d13_deixar_fum_tancat",
                     "isCorrect": false,
@@ -1034,7 +1034,7 @@
                 },
                 {
                     "decisionId": "d13_trencar_vidres",
-                    "decisionDescrition": "Trenco els vidres dels pisos afectats per accelerar la sortida del fum",
+                    "decisionDescription": "Trenco els vidres dels pisos afectats per accelerar la sortida del fum",
                     "decisionDisplayedText": "Trenco els vidres dels pisos afectats per facilitar la sortida del fum i accelerar la ventilació.",
                     "triggeredBy": "trigger_d13_trencar_vidres",
                     "isCorrect": false,
@@ -1052,7 +1052,7 @@
                 },
                 {
                     "decisionId": "d13_ventilar_per_escala",
-                    "decisionDescrition": "Obro la porta de l'escala per fer corrent amb el portal",
+                    "decisionDescription": "Obro la porta de l'escala per fer corrent amb el portal",
                     "decisionDisplayedText": "Obro la porta de l'escala i el portal per crear un corrent que faci sortir el fum.",
                     "triggeredBy": "trigger_d13_ventilar_per_escala",
                     "isCorrect": false,
@@ -1084,7 +1084,7 @@
             "decisions": [
                 {
                     "decisionId": "d14_revisio_traspas_neteja",
-                    "decisionDescrition": "Repasso punts calents, pis sense fum i totes les estances; faig el traspàs, recullo i netejo equips",
+                    "decisionDescription": "Repasso punts calents, pis sense fum i totes les estances; faig el traspàs, recullo i netejo equips",
                     "decisionDisplayedText": "Reviso totes les estances, els punts calents i que no hi quedi fum; faig el traspàs, recullo i netejo els equips.",
                     "triggeredBy": "trigger_d14_revisio_traspas_neteja",
                     "isCorrect": true,
@@ -1102,7 +1102,7 @@
                 },
                 {
                     "decisionId": "d14_remullar_i_marxar",
-                    "decisionDescrition": "Remullo bé les zones cremades, recullo material i deixo l'habitatge a la policia",
+                    "decisionDescription": "Remullo bé les zones cremades, recullo material i deixo l'habitatge a la policia",
                     "decisionDisplayedText": "Remullo les zones que han cremat, recullo el material que hem fet servir i deixo l'habitatge a càrrec de la policia.",
                     "triggeredBy": "trigger_d14_remullar_i_marxar",
                     "isCorrect": false,
@@ -1120,7 +1120,7 @@
                 },
                 {
                     "decisionId": "d14_marxar_sense_traspas",
-                    "decisionDescrition": "Repasso punts calents i totes les estances, recullo material i tornem al parc",
+                    "decisionDescription": "Repasso punts calents i totes les estances, recullo material i tornem al parc",
                     "decisionDisplayedText": "Reviso totes les estances i els punts calents, recullo el material que hem fet servir i tornem al parc.",
                     "triggeredBy": "trigger_d14_marxar_sense_traspas",
                     "isCorrect": false,
@@ -1138,7 +1138,7 @@
                 },
                 {
                     "decisionId": "d14_marxar_sense_neteja",
-                    "decisionDescrition": "Repasso tot, faig el traspàs a la propietària, recullo material i tornem al parc",
+                    "decisionDescription": "Repasso tot, faig el traspàs a la propietària, recullo material i tornem al parc",
                     "decisionDisplayedText": "Reviso tot l'habitatge, faig el traspàs a la propietària, recullo el material que hem fet servir i tornem al parc.",
                     "triggeredBy": "trigger_d14_marxar_sense_neteja",
                     "isCorrect": false,
