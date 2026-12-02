@@ -485,6 +485,17 @@
                 },
                 {
                     "name": "",
+                    "id": "928bd29a-77ab-49b1-ae88-27a15bfd420c",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "Talk",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "1cf881b9-50e3-40be-8b02-113c05f95ccd",
                     "path": "<Mouse>/leftButton",
                     "interactions": "",

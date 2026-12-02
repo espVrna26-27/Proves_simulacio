@@ -17,6 +17,7 @@ public class DialogueManager : MonoBehaviour
     public GameObject dialoguePanel;
     public TextMeshProUGUI speakerNameText;
     public TextMeshProUGUI dialogueBodyText;
+    public GameObject talkPrompt;
 
     [Header("Configuración")]
     public float typingSpeed = 0.03f;
@@ -47,6 +48,18 @@ public class DialogueManager : MonoBehaviour
 
         Instance = this;
         dialoguePanel.SetActive(false);
+    }
+
+    void Update()
+    {
+        if (talkPrompt == null) return;
+
+        DialogueTrigger trigger = DialogueTrigger.TriggerActualCercano;
+        bool decisionOpen = DecisionsUIManager.Instance != null &&
+                            DecisionsUIManager.Instance.panelDecisiones != null &&
+                            DecisionsUIManager.Instance.panelDecisiones.activeInHierarchy;
+        bool showPrompt = !isDialogueActive && !decisionOpen && trigger != null && trigger.CanTalk();
+        if (talkPrompt.activeSelf != showPrompt) talkPrompt.SetActive(showPrompt);
     }
 
     // CONECTA ESTE MÉTODO AL EVENTO "Talk" EN EL COMPONENTE PlayerInput DEL JUGADOR

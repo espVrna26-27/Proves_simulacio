@@ -94,6 +94,18 @@ public class DialogueTrigger : MonoBehaviour
         });
     }
 
+    public bool CanTalk()
+    {
+        if (!isActiveAndEnabled || activarAlEntrarEnTrigger || !IsActivable()) return false;
+        DialogueData dialogue = ObtenerConversacion();
+        return dialogue != null && dialogue.lines != null && dialogue.lines.Count > 0;
+    }
+
+    private void OnDisable()
+    {
+        if (TriggerActualCercano == this) TriggerActualCercano = null;
+    }
+
     private bool IsActivable()
     {
         if (yaUsado) return false;
