@@ -10,7 +10,7 @@ public class ObjectiveGroup : MonoBehaviour
     private int puntosCompletados;
     private string textoBaseObjetivo;
 
-    void Start()
+    void Awake()
     {
         ObjectiveTrigger[] puntosHijos = GetComponentsInChildren<ObjectiveTrigger>(true);
         puntosTotales = puntosHijos.Length;
@@ -45,6 +45,49 @@ public class ObjectiveGroup : MonoBehaviour
         {
             DecisionsUIManager.Instance.AvanzarAlSiguientePaso();
             gameObject.SetActive(false);
+        }
+    }
+
+    public int GetPuntosCompletados()
+    {
+        return puntosCompletados;
+    }
+
+    public string GetTextoBaseObjetivo()
+    {
+        // Si ya tenemos guardado el texto original, lo devolvemos.
+        if (!string.IsNullOrEmpty(textoBaseObjetivo))
+        {
+            return textoBaseObjetivo;
+        }
+
+        // Si todavía no hemos tocado ningún punto,
+        // guardamos el texto que aparece actualmente en el HUD.
+        if (DecisionsUIManager.Instance != null &&
+            DecisionsUIManager.Instance.textoObjetivoActual != null)
+        {
+            return DecisionsUIManager.Instance.textoObjetivoActual.text;
+        }
+
+        return "";
+    }
+
+    public void RestoreProgress(int completed, string baseText)
+    {
+        puntosCompletados = completed;
+        textoBaseObjetivo = baseText;
+
+        if (mostrarProgresoEnHUD && IsActiveDecision() && DecisionsUIManager.Instance != null &&
+            DecisionsUIManager.Instance.textoObjetivoActual != null)
+        {
+            if (puntosCompletados == 0)
+            {
+                DecisionsUIManager.Instance.textoObjetivoActual.text = textoBaseObjetivo;
+            }
+            else
+            {
+                DecisionsUIManager.Instance.textoObjetivoActual.text = $"{textoBaseObjetivo} ({puntosCompletados}/{puntosTotales})";
+            }
         }
     }
 }

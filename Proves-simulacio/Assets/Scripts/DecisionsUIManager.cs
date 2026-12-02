@@ -111,6 +111,9 @@ public class DecisionsUIManager : MonoBehaviour
     {
         PlayerController.Instance.moveAction.Disable();
         PlayerController.Instance.lookAction.Disable();
+        PlayerController.Instance.CreateCheckpointAction.Disable();
+        PlayerController.Instance.RespawnAction.Disable();
+
         if (string.IsNullOrEmpty(stepId) || !mapaPasos.ContainsKey(stepId))
         {
             FinalizarMision();
@@ -184,6 +187,8 @@ public class DecisionsUIManager : MonoBehaviour
         Cursor.visible = false;
         PlayerController.Instance.lookAction.Enable();
         PlayerController.Instance.moveAction.Enable();
+        PlayerController.Instance.CreateCheckpointAction.Enable();
+        PlayerController.Instance.RespawnAction.Enable();
         panelDecisiones.SetActive(false);
         columnaObjetivo.SetActive(true);
     }
@@ -207,5 +212,89 @@ public class DecisionsUIManager : MonoBehaviour
         {
             textoObjetivoActual.text = "Missió completada";
         }
+    }
+
+    public MissionCheckpointState CaptureCheckpointState()
+    {
+        if (misionActual == null || pasoActual == null)
+            return null;
+
+        MissionCheckpointState state = new MissionCheckpointState();
+
+        state.missionData = misionActual;
+        state.missionId = misionActual.missionId;
+        state.stepId = pasoActual.stepId;
+        state.nextStepId = pasoSiguienteId;
+        state.decisionId = DecisionActualId;
+
+        state.flags = new Dictionary<string, bool>(flagsEstado);
+
+        state.objectiveTitle = tituloObjectivoActual.text;
+        state.objectiveDescription = textoObjetivoActual.text;
+
+        return state;
+    }
+
+    public void RestoreCheckpointState(MissionCheckpointState state)
+    {
+        if (state == null) return;
+
+        if (state.missionData == null)
+        {
+            Debug.LogError("No hay datos de misión guardados.");
+            return;
+        }
+
+        // Recuperamos la misión original
+        misionActual = state.missionData;
+
+        // Reconstruimos el diccionario de pasos
+        mapaPasos.Clear();
+
+        foreach (StepData step in misionActual.steps)
+        {
+            if (!mapaPasos.ContainsKey(step.stepId))
+            {
+                mapaPasos.Add(step.stepId, step);
+            }
+        }
+
+        // Recuperamos el paso anterior
+        if (!mapaPasos.TryGetValue(state.stepId, out pasoActual))
+        {
+            Debug.LogError("No se encuentra el paso del checkpoint.");
+            return;
+        }
+
+        pasoSiguienteId = state.nextStepId;
+        DecisionActualId = state.decisionId;
+
+        // Recuperamos los flags
+        flagsEstado.Clear();
+
+        if (state.flags != null)
+        {
+            foreach (var flag in state.flags)
+            {
+                flagsEstado.Add(flag.Key, flag.Value);
+            }
+        }
+
+        // Recuperamos el HUD
+        tituloObjectivoActual.text = state.objectiveTitle;
+        textoObjetivoActual.text = state.objectiveDescription;
+
+        panelDecisiones.SetActive(false);
+        columnaObjetivo.SetActive(true);
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = false;
+
+        PlayerController.Instance.lookAction.Enable();
+        PlayerController.Instance.moveAction.Enable();
+        PlayerController.Instance.CreateCheckpointAction.Enable();
+        PlayerController.Instance.RespawnAction.Enable();
+
+        Debug.Log("Misión y paso del checkpoint restaurados: " + state.missionId + " / " + state.stepId);
     }
 }
