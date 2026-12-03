@@ -40,6 +40,7 @@ public class PlayerController : MonoBehaviour
     public InputAction RespawnAction = new InputAction("Respawn", InputActionType.Button, "<Keyboard>/r");
     [SerializeField] private InputActionAsset playerActions;
     private InputAction talkAction;
+    private InputAction continueDialogueAction;
     private int talkConsumedFrame = -1;
     public bool TalkConsumedThisFrame => talkConsumedFrame == Time.frameCount;
 
@@ -181,6 +182,14 @@ public class PlayerController : MonoBehaviour
                 talkAction.Enable();
             }
             else Debug.LogError("Player/Talk action not found in player actions.", this);
+
+            continueDialogueAction = playerActions.FindAction("Player/ContinueDialogue", false);
+            if (continueDialogueAction != null)
+            {
+                continueDialogueAction.performed += OnContinueDialogue;
+                continueDialogueAction.Enable();
+            }
+            else Debug.LogError("Player/ContinueDialogue action not found in player actions.", this);
         }
 
         if (!useLocalInputs) return;
@@ -198,6 +207,13 @@ public class PlayerController : MonoBehaviour
 
     void OnDisable()
     {
+        if (continueDialogueAction != null)
+        {
+            continueDialogueAction.performed -= OnContinueDialogue;
+            continueDialogueAction.Disable();
+            continueDialogueAction = null;
+        }
+
         if (talkAction != null)
         {
             talkAction.performed -= OnTalk;
@@ -244,16 +260,22 @@ public class PlayerController : MonoBehaviour
             DecisionsUIManager.Instance.panelDecisiones.activeInHierarchy) return;
 
         DialogueManager dialogue = DialogueManager.Instance;
-        if (dialogue != null && dialogue.IsDialogueActive)
-        {
-            talkConsumedFrame = Time.frameCount;
-            dialogue.OnTalkInput(context);
-        }
-        else if (DialogueTrigger.TriggerActualCercano != null)
+        if (dialogue != null && dialogue.IsDialogueActive) return;
+
+        if (DialogueTrigger.TriggerActualCercano != null)
         {
             talkConsumedFrame = Time.frameCount;
             DialogueTrigger.TriggerActualCercano.IniciarConversacion();
         }
+    }
+
+    private void OnContinueDialogue(InputAction.CallbackContext context)
+    {
+        DialogueManager dialogue = DialogueManager.Instance;
+        if (dialogue == null || !dialogue.IsDialogueActive) return;
+
+        talkConsumedFrame = Time.frameCount;
+        dialogue.OnDialogueContinue(context);
     }
 
     void Initialize()
