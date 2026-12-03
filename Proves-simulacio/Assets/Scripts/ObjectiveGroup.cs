@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class ObjectiveGroup : MonoBehaviour
+public class ObjectiveGroup : MonoBehaviour // Representa un grupo de objetivos que deben completarse para avanzar en la misión
 {
     [Header("Configuración del Objetivo")]
     public string decisionIdObjetivo;
@@ -22,26 +22,24 @@ public class ObjectiveGroup : MonoBehaviour
         if (DecisionsUIManager.Instance == null) return false;
 
         string decisionActiva = DecisionsUIManager.Instance.DecisionActualId;
-        return !string.IsNullOrEmpty(decisionActiva) &&
-               decisionActiva.Trim() == decisionIdObjetivo.Trim();
+        return !string.IsNullOrEmpty(decisionActiva) && decisionActiva.Trim() == decisionIdObjetivo.Trim();
     }
 
     public void RegistrarPuntoCompletado()
     {
-        if (puntosCompletados == 0 && DecisionsUIManager.Instance.textoObjetivoActual != null)
+        if (puntosCompletados == 0 && DecisionsUIManager.Instance.textoObjetivoActual != null) // Guardamos el texto original del objetivo la primera vez que se completa un punto
         {
             textoBaseObjetivo = DecisionsUIManager.Instance.textoObjetivoActual.text;
         }
 
         puntosCompletados++;
 
-        if (mostrarProgresoEnHUD && DecisionsUIManager.Instance.textoObjetivoActual != null)
+        if (mostrarProgresoEnHUD && DecisionsUIManager.Instance.textoObjetivoActual != null) // Actualizamos el texto del objetivo en el HUD para reflejar el progreso
         {
-            DecisionsUIManager.Instance.textoObjetivoActual.text =
-                $"{textoBaseObjetivo} ({puntosCompletados}/{puntosTotales})";
+            DecisionsUIManager.Instance.textoObjetivoActual.text = $"{textoBaseObjetivo} ({puntosCompletados}/{puntosTotales})";
         }
 
-        if (puntosCompletados >= puntosTotales)
+        if (puntosCompletados >= puntosTotales) // Si se han completado todos los puntos, avanzamos al siguiente paso de la misión
         {
             DecisionsUIManager.Instance.AvanzarAlSiguientePaso();
             gameObject.SetActive(false);
@@ -55,8 +53,7 @@ public class ObjectiveGroup : MonoBehaviour
 
     public string GetTextoBaseObjetivo()
     {
-        // Si ya tenemos guardado el texto original, lo devolvemos.
-        if (!string.IsNullOrEmpty(textoBaseObjetivo))
+        if (!string.IsNullOrEmpty(textoBaseObjetivo)) // Si ya tenemos guardado el texto original, lo devolvemos.
         {
             return textoBaseObjetivo;
         }
@@ -69,7 +66,7 @@ public class ObjectiveGroup : MonoBehaviour
             return DecisionsUIManager.Instance.textoObjetivoActual.text;
         }
 
-        return "";
+        return ""; // Si no hay texto en el HUD, devolvemos una cadena vacía.
     }
 
     public void RestoreProgress(int completed, string baseText)
@@ -78,13 +75,13 @@ public class ObjectiveGroup : MonoBehaviour
         textoBaseObjetivo = baseText;
 
         if (mostrarProgresoEnHUD && IsActiveDecision() && DecisionsUIManager.Instance != null &&
-            DecisionsUIManager.Instance.textoObjetivoActual != null)
+            DecisionsUIManager.Instance.textoObjetivoActual != null) // Actualizamos el texto del objetivo en el HUD para reflejar el progreso restaurado
         {
-            if (puntosCompletados == 0)
+            if (puntosCompletados == 0) // Si no hay puntos completados, mostramos solo el texto base
             {
                 DecisionsUIManager.Instance.textoObjetivoActual.text = textoBaseObjetivo;
             }
-            else
+            else // Si hay puntos completados, mostramos el texto base junto con el progreso
             {
                 DecisionsUIManager.Instance.textoObjetivoActual.text = $"{textoBaseObjetivo} ({puntosCompletados}/{puntosTotales})";
             }
