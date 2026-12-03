@@ -124,9 +124,6 @@ public class DecisionsUIManager : MonoBehaviour
 
     public void MostrarPaso(string stepId)
     {
-        
-
-
         if (string.IsNullOrEmpty(stepId) || !mapaPasos.ContainsKey(stepId))
         {
             FinalizarMision();
