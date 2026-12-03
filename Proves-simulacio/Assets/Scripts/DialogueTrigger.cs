@@ -29,6 +29,15 @@ public class DialogueTrigger : MonoBehaviour
     public static DialogueTrigger TriggerActualCercano { get; private set; }
 
     private bool yaUsado = false;
+    private ObjectiveMarker marcador;
+
+    void Update()
+    {
+        bool activo = !string.IsNullOrEmpty(stepIdRequerido) && ObjectiveMarker.CanShow() &&
+                      IsActivable() && ObtenerConversacion() != null;
+        if (activo && marcador == null) marcador = new ObjectiveMarker(transform);
+        if (marcador != null) marcador.SetVisible(activo);
+    }
 
     void Start()
     {
@@ -104,6 +113,8 @@ public class DialogueTrigger : MonoBehaviour
     private void OnDisable()
     {
         if (TriggerActualCercano == this) TriggerActualCercano = null;
+        if (marcador != null) marcador.Destroy();
+        marcador = null;
     }
 
     private bool IsActivable()

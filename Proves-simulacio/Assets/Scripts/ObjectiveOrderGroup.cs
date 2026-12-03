@@ -71,6 +71,19 @@ public class ObjectiveOrderGroup : MonoBehaviour
         }
     }
 
+    public bool EsObjetivoActual(ObjectiveTrigger objetivo)
+    {
+        if (DecisionsUIManager.Instance == null) return false;
+        string decision = DecisionsUIManager.Instance.DecisionActualId;
+        if (string.IsNullOrEmpty(decision)) return false;
+        decision = decision.Trim();
+        SecuenciaDecision secuencia = BuscarSecuencia(decision);
+        int indice = decision == decisionRastreada ? indiceActual : 0;
+        return secuencia != null && secuencia.ordenDeObjetos != null &&
+               indice >= 0 && indice < secuencia.ordenDeObjetos.Count &&
+               secuencia.ordenDeObjetos[indice] == objetivo;
+    }
+
     private SecuenciaDecision BuscarSecuencia(string id)
     {
         foreach (SecuenciaDecision sec in secuenciasPorDecision)
