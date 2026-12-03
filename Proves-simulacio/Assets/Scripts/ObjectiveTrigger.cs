@@ -8,6 +8,9 @@ public class ObjectiveTrigger : MonoBehaviour
     [Tooltip("Márcalo si este objeto se reutiliza en secuencias de orden (no se desactivará al tocarlo)")]
     public bool esParteDeOrden = false;
 
+    [Tooltip("Mantiene el objeto visible al completar el objetivo.")]
+    public bool conservarAlCompletar = false;
+
     private ObjectiveGroup grupoPadre;
     private ObjectiveMarker marcador;
 
@@ -66,7 +69,7 @@ public class ObjectiveTrigger : MonoBehaviour
             return;
         }
 
-        gameObject.SetActive(false);
+        if (!conservarAlCompletar) gameObject.SetActive(false);
         DecisionsUIManager.Instance.AvanzarAlSiguientePaso();
     }
 }

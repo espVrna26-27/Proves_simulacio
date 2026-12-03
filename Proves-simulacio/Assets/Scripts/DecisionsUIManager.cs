@@ -71,6 +71,7 @@ public class DecisionsUIManager : MonoBehaviour
     private MissionData misionActual;
     private Dictionary<string, StepData> mapaPasos = new Dictionary<string, StepData>();
     private Dictionary<string, bool> flagsEstado = new Dictionary<string, bool>();
+    private Dictionary<string, string> decisionesPorPaso = new Dictionary<string, string>();
     private StepData pasoActual;
     private string pasoSiguienteId;
     public string DecisionActualId { get; private set; }
@@ -99,6 +100,7 @@ public class DecisionsUIManager : MonoBehaviour
         misionActual = JsonUtility.FromJson<MissionData>(jsonText);
         mapaPasos.Clear();
         flagsEstado.Clear();
+        decisionesPorPaso.Clear();
 
 
         foreach (StepData step in misionActual.steps)
@@ -210,6 +212,8 @@ public class DecisionsUIManager : MonoBehaviour
 
         pasoSiguienteId = decision.next;
         DecisionActualId = decision.decisionId;
+        decisionesPorPaso[pasoActual.stepId] = decision.decisionId;
+        ActualizarObjetivosDeDecision(pasoActual, DecisionActualId);
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = false;
         PlayerController.Instance.lookAction.Enable();
@@ -220,12 +224,59 @@ public class DecisionsUIManager : MonoBehaviour
         columnaObjetivo.SetActive(true);
     }
 
+    public string ObtenerDecisionDePaso(string stepId)
+    {
+        if (string.IsNullOrEmpty(stepId)) return null;
+        return decisionesPorPaso.TryGetValue(stepId, out string decision) ? decision : null;
+    }
+
+    private void ActualizarObjetivosDeDecision(StepData paso, string decisionSeleccionada)
+    {
+        if (paso == null || paso.decisions == null) return;
+
+        HashSet<string> decisionesDelPaso = new HashSet<string>();
+        foreach (DecisionData decision in paso.decisions)
+        {
+            if (!string.IsNullOrWhiteSpace(decision.decisionId))
+                decisionesDelPaso.Add(decision.decisionId.Trim());
+        }
+
+        ObjectiveTrigger[] puntos = FindObjectsByType<ObjectiveTrigger>(FindObjectsInactive.Include);
+        ObjectiveGroup[] grupos = FindObjectsByType<ObjectiveGroup>(FindObjectsInactive.Include);
+
+        foreach (ObjectiveGroup grupo in grupos)
+        {
+            string id = grupo.decisionIdObjetivo?.Trim();
+            if (!string.IsNullOrEmpty(id) && decisionesDelPaso.Contains(id))
+                grupo.gameObject.SetActive(id == decisionSeleccionada.Trim());
+        }
+
+        foreach (ObjectiveTrigger punto in puntos)
+        {
+            if (punto.esParteDeOrden || punto.GetComponentInParent<ObjectiveGroup>(true) != null) continue;
+            string id = punto.decisionIdObjetivo?.Trim();
+            if (!string.IsNullOrEmpty(id) && decisionesDelPaso.Contains(id))
+                punto.gameObject.SetActive(id == decisionSeleccionada.Trim());
+        }
+    }
     public void AvanzarAlSiguientePaso()
     {
         StepActualId = pasoSiguienteId;
         DecisionActualId = "";
 
-        if (textoObjetivoActual != null)
+        if (StepActualId == "step_reconeixement_inicial")
+        {
+            if (textoObjetivoActual != null)
+                textoObjetivoActual.text = "Parla amb el ve\u00ed per continuar";
+        }
+        else if (StepActualId == "step_emplacament_autobomba")
+        {
+            if (tituloObjectivoActual != null && mapaPasos.TryGetValue(StepActualId, out StepData siguientePaso))
+                tituloObjectivoActual.text = siguientePaso.objectiveTitle;
+            if (textoObjetivoActual != null)
+                textoObjetivoActual.text = "Col\u00b7loca l'autobomba per poder usar l'hidrant";
+        }
+        else if (textoObjetivoActual != null)
         {
             textoObjetivoActual.text = "Parla amb el responsable per continuar";
         }
@@ -264,10 +315,12 @@ public class DecisionsUIManager : MonoBehaviour
         state.missionData = misionActual;
         state.missionId = misionActual.missionId;
         state.stepId = pasoActual.stepId;
+        state.currentStepId = StepActualId;
         state.nextStepId = pasoSiguienteId;
         state.decisionId = DecisionActualId;
 
         state.flags = new Dictionary<string, bool>(flagsEstado);
+        state.decisionsByStep = new Dictionary<string, string>(decisionesPorPaso);
 
         state.objectiveTitle = tituloObjectivoActual.text;
         state.objectiveDescription = textoObjetivoActual.text;
@@ -308,6 +361,10 @@ public class DecisionsUIManager : MonoBehaviour
 
         pasoSiguienteId = state.nextStepId;
         DecisionActualId = state.decisionId;
+        StepActualId = string.IsNullOrEmpty(state.currentStepId) ? state.stepId : state.currentStepId;
+        decisionesPorPaso = state.decisionsByStep != null
+            ? new Dictionary<string, string>(state.decisionsByStep)
+            : new Dictionary<string, string>();
 
         // Recuperamos los flags
         flagsEstado.Clear();
