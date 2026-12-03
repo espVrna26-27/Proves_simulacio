@@ -3,7 +3,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-
 [System.Serializable]
 public class MissionData
 {
@@ -13,7 +12,6 @@ public class MissionData
     public string entry;
     public List<StepData> steps;
 }
-
 
 [System.Serializable]
 public class StepData
@@ -25,7 +23,6 @@ public class StepData
     public List<string> activate;
     public List<DecisionData> decisions;
 }
-
 
 [System.Serializable]
 public class DecisionData
@@ -39,7 +36,6 @@ public class DecisionData
     public string next;
 }
 
-
 [System.Serializable]
 public class EffectData
 {
@@ -47,12 +43,10 @@ public class EffectData
     public bool value;
 }
 
-
 public class DecisionsUIManager : MonoBehaviour
 {
     [Header("Archivo JSON")]
     public TextAsset archivoJson;
-
 
     [Header("Decisions Panel")]
     public GameObject panelDecisiones;
@@ -60,12 +54,10 @@ public class DecisionsUIManager : MonoBehaviour
     public TextMeshProUGUI descriptionText;
     public Button[] decisionButtons;
 
-
     [Header("Objective HUD")]
     public GameObject columnaObjetivo;
     public TextMeshProUGUI tituloObjectivoActual;
     public TextMeshProUGUI textoObjetivoActual;
-
 
     // Estado interno
     private MissionData misionActual;
@@ -77,10 +69,12 @@ public class DecisionsUIManager : MonoBehaviour
     public string StepActualId { get; private set; }
 
     public static DecisionsUIManager Instance { get; private set; }
+
     void Awake()
     {
         Instance = this;
     }
+
     void Start()
     {
         if (archivoJson != null)
@@ -93,13 +87,11 @@ public class DecisionsUIManager : MonoBehaviour
         }
     }
 
-
     public void IniciarMision(string jsonText)
     {
         misionActual = JsonUtility.FromJson<MissionData>(jsonText);
         mapaPasos.Clear();
         flagsEstado.Clear();
-
 
         foreach (StepData step in misionActual.steps)
         {
@@ -109,24 +101,17 @@ public class DecisionsUIManager : MonoBehaviour
             }
         }
 
-
         if (tituloObjectivoActual != null)
             tituloObjectivoActual.text = "";
-
 
         if (textoObjetivoActual != null)
             textoObjetivoActual.text = "";
 
-
         MostrarPaso(misionActual.entry);
     }
 
-
     public void MostrarPaso(string stepId)
     {
-        
-
-
         if (string.IsNullOrEmpty(stepId) || !mapaPasos.ContainsKey(stepId))
         {
             FinalizarMision();
@@ -137,15 +122,12 @@ public class DecisionsUIManager : MonoBehaviour
 
         columnaObjetivo.SetActive(false);
 
-
         if (UIManager.Instance != null)
         {
             UIManager.Instance.SetCursorState(false, true);
         }
 
-
         pasoActual = mapaPasos[stepId];
-
 
         panelDecisiones.SetActive(true);
         Cursor.lockState = CursorLockMode.None;
@@ -157,7 +139,6 @@ public class DecisionsUIManager : MonoBehaviour
         titleText.text = pasoActual.objectiveTitle;
         descriptionText.text = pasoActual.objectiveDescription;
 
-
         for (int i = 0; i < decisionButtons.Length; i++)
         {
             if (i < pasoActual.decisions.Count)
@@ -165,16 +146,13 @@ public class DecisionsUIManager : MonoBehaviour
                 DecisionData decision = pasoActual.decisions[i];
                 Button btn = decisionButtons[i];
 
-
                 btn.gameObject.SetActive(true);
-
 
                 TextMeshProUGUI textoBoton = btn.GetComponentInChildren<TextMeshProUGUI>();
                 if (textoBoton != null)
                 {
                     textoBoton.text = decision.decisionDescription;
                 }
-
 
                 btn.onClick.RemoveAllListeners();
                 btn.onClick.AddListener(() => SeleccionarDecision(decision));
@@ -185,7 +163,6 @@ public class DecisionsUIManager : MonoBehaviour
             }
         }
     }
-
 
     private void SeleccionarDecision(DecisionData decision)
     {
@@ -198,18 +175,15 @@ public class DecisionsUIManager : MonoBehaviour
             }
         }
 
-
         if (tituloObjectivoActual != null && pasoActual != null)
         {
             tituloObjectivoActual.text = pasoActual.objectiveTitle;
         }
 
-
         if (textoObjetivoActual != null)
         {
             textoObjetivoActual.text = decision.decisionDisplayedText;
         }
-
 
         pasoSiguienteId = decision.next;
         DecisionActualId = decision.decisionId;
@@ -238,7 +212,6 @@ public class DecisionsUIManager : MonoBehaviour
     {
         MostrarPaso(pasoSiguienteId);
     }
-
 
     private void FinalizarMision()
     {
@@ -269,6 +242,7 @@ public class DecisionsUIManager : MonoBehaviour
         state.stepId = pasoActual.stepId;
         state.nextStepId = pasoSiguienteId;
         state.decisionId = DecisionActualId;
+        state.activeStepId = StepActualId;
 
         state.flags = new Dictionary<string, bool>(flagsEstado);
 
@@ -310,6 +284,7 @@ public class DecisionsUIManager : MonoBehaviour
         }
 
         pasoSiguienteId = state.nextStepId;
+        StepActualId = state.activeStepId;
         DecisionActualId = state.decisionId;
 
         // Recuperamos los flags

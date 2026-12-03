@@ -132,6 +132,7 @@ public class DialogueTrigger : MonoBehaviour
         return !string.IsNullOrEmpty(pasoActivo) &&
                pasoActivo.Trim() == stepIdRequerido.Trim();
     }
+
     private DialogueData ObtenerConversacion()
     {
         if (dialogosPorDecision == null || dialogosPorDecision.Length == 0) return conversacion;
@@ -146,5 +147,4 @@ public class DialogueTrigger : MonoBehaviour
         }
         return null;
     }
-
 }

@@ -3,15 +3,15 @@
   "WorkspaceRootPath": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|c:\\users\\hwl\\downloads\\espvrna\\proves-simulacio\\assets\\scripts\\dialoguemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\dialoguemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\assets\\scripts\\decisionsuimanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\decisionsuimanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|c:\\users\\hwl\\downloads\\espvrna\\proves-simulacio\\assets\\scripts\\dialoguetrigger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|c:\\users\\hwl\\downloads\\espvrna\\proves-simulacio\\assets\\scripts\\dialoguemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\dialoguemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\assets\\scripts\\dialoguetrigger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\dialoguetrigger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -61,7 +61,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 7,
           "Children": [
             {
               "$type": "Document",
@@ -73,8 +73,7 @@
               "RelativeToolTip": "Assets\\Scripts\\DialogueTrigger.cs",
               "ViewState": "AgIAAE8AAAAAAAAAAAAiwD0AAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T09:36:22.77Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-02T09:36:22.77Z"
             },
             {
               "$type": "Document",
@@ -86,12 +85,11 @@
               "RelativeToolTip": "Assets\\Scripts\\DialogueData.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T09:33:47.473Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-02T09:33:47.473Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "DialogueManager.cs",
               "DocumentMoniker": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\DialogueManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\DialogueManager.cs",
@@ -124,8 +122,7 @@
               "RelativeToolTip": "..\\..\\prototip3DEspVRna-main\\prototip3DEspVRna-main\\Assets\\Scripts\\PlayerInputs.cs",
               "ViewState": "AgIAABgAAAAAAAAAAAAAACUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T08:56:11.23Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-01T08:56:11.23Z"
             },
             {
               "$type": "Document",
@@ -153,7 +150,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "DecisionsUIManager.cs",
               "DocumentMoniker": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\DecisionsUIManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\DecisionsUIManager.cs",
@@ -174,8 +171,7 @@
               "RelativeToolTip": "Assets\\Scripts\\PuertaInteractuable.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T09:13:06.529Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-26T09:13:06.529Z"
             },
             {
               "$type": "Document",

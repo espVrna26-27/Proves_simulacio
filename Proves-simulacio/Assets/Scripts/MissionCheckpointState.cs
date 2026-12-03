@@ -9,6 +9,7 @@ public class MissionCheckpointState // Guarda una copia del estado de la misión
     public string stepId;
     public string nextStepId;
     public string decisionId;
+    public string activeStepId;
 
     public Dictionary<string, bool> flags;
 

@@ -495,6 +495,12 @@ public class PlayerController : MonoBehaviour
 
         DecisionsUIManager.Instance.RestoreCheckpointState(missionCheckpoint);
 
+Debug.Log("Decisión después del respawn: " +
+                DecisionsUIManager.Instance.DecisionActualId);
+
+Debug.Log("Paso después del respawn: " +
+                  DecisionsUIManager.Instance.StepActualId);
+
         RestoreObjectivesState();
 
         Debug.Log("Volviendo al checkpoint");

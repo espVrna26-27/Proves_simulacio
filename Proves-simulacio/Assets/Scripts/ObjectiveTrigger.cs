@@ -70,6 +70,7 @@ public class ObjectiveTrigger : MonoBehaviour
         DecisionsUIManager.Instance.AvanzarAlSiguientePaso();
     }
 }
+
 // Indicador flotante: no modifica los materiales de los objetos de la escena.
 public sealed class ObjectiveMarker
 {
@@ -84,6 +85,7 @@ public sealed class ObjectiveMarker
             decisiones.panelDecisiones.activeInHierarchy) return false;
         return DialogueManager.Instance == null || !DialogueManager.Instance.IsDialogueActive;
     }
+
     public void SetVisible(bool visible)
     {
         if (!visible)
