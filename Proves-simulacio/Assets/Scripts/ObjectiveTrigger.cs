@@ -2,10 +2,38 @@ using UnityEngine;
 
 public class ObjectiveTrigger : MonoBehaviour
 {
-    [Tooltip("Déjalo vacío si este objeto está dentro de un ObjectiveGroup")]
+    [Tooltip("Déjalo vacío si este objeto pertenece a un ObjectiveGroup o a un ObjectiveOrderGroup")]
     public string decisionIdObjetivo;
 
+    [Tooltip("Márcalo si este objeto se reutiliza en secuencias de orden (no se desactivará al tocarlo)")]
+    public bool esParteDeOrden = false;
+
     private ObjectiveGroup grupoPadre;
+    private ObjectiveMarker marcador;
+
+    void Update()
+    {
+        bool activo = false;
+        if (ObjectiveMarker.CanShow() && DecisionsUIManager.Instance != null)
+        {
+            string decision = DecisionsUIManager.Instance.DecisionActualId;
+            if (esParteDeOrden && ObjectiveOrderGroup.Instance != null)
+                activo = ObjectiveOrderGroup.Instance.EsObjetivoActual(this);
+            else if (grupoPadre != null)
+                activo = grupoPadre.IsActiveDecision();
+            else
+                activo = !string.IsNullOrEmpty(decision) && !string.IsNullOrEmpty(decisionIdObjetivo) &&
+                         decision.Trim() == decisionIdObjetivo.Trim();
+        }
+        if (activo && marcador == null) marcador = new ObjectiveMarker(transform);
+        if (marcador != null) marcador.SetVisible(activo);
+    }
+
+    void OnDisable()
+    {
+        if (marcador != null) marcador.Destroy();
+        marcador = null;
+    }
 
     void Awake()
     {
@@ -16,6 +44,12 @@ public class ObjectiveTrigger : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
         if (DecisionsUIManager.Instance == null) return;
+
+        if (esParteDeOrden && ObjectiveOrderGroup.Instance != null)
+        {
+            ObjectiveOrderGroup.Instance.NotificarToque(this);
+            return;
+        }
 
         if (grupoPadre != null)
         {
@@ -34,5 +68,59 @@ public class ObjectiveTrigger : MonoBehaviour
 
         gameObject.SetActive(false);
         DecisionsUIManager.Instance.AvanzarAlSiguientePaso();
+    }
+}
+// Indicador flotante: no modifica los materiales de los objetos de la escena.
+public sealed class ObjectiveMarker
+{
+    private readonly Transform objetivo;
+    private GameObject indicador;
+    private static Material material;
+    public ObjectiveMarker(Transform objetivo) { this.objetivo = objetivo; }
+    public static bool CanShow()
+    {
+        DecisionsUIManager decisiones = DecisionsUIManager.Instance;
+        if (decisiones != null && decisiones.panelDecisiones != null &&
+            decisiones.panelDecisiones.activeInHierarchy) return false;
+        return DialogueManager.Instance == null || !DialogueManager.Instance.IsDialogueActive;
+    }
+    public void SetVisible(bool visible)
+    {
+        if (!visible)
+        {
+            if (indicador != null) indicador.SetActive(false);
+            return;
+        }
+        if (indicador == null)
+        {
+            indicador = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            indicador.name = "Indicador objectiu";
+            Collider collider = indicador.GetComponent<Collider>();
+            collider.enabled = false;
+            UnityEngine.Object.Destroy(collider);
+            if (material == null)
+            {
+                Shader shader = Shader.Find("Universal Render Pipeline/Unlit");
+                if (shader == null) shader = Shader.Find("Unlit/Color");
+                if (shader != null)
+                {
+                    material = new Material(shader);
+                    if (material.HasProperty("_BaseColor")) material.SetColor("_BaseColor", new Color(1f, 0.75f, 0.05f));
+                    if (material.HasProperty("_Color")) material.SetColor("_Color", new Color(1f, 0.75f, 0.05f));
+                }
+            }
+            if (material != null) indicador.GetComponent<Renderer>().sharedMaterial = material;
+            indicador.transform.localScale = Vector3.one * 0.4f;
+        }
+        Collider targetCollider = objetivo.GetComponent<Collider>();
+        Vector3 position = objetivo.position;
+        if (targetCollider != null && targetCollider.enabled)
+            position = targetCollider.bounds.center + Vector3.up * targetCollider.bounds.extents.y;
+        indicador.transform.position = position + Vector3.up * 0.45f;
+        indicador.SetActive(true);
+    }
+    public void Destroy()
+    {
+        if (indicador != null) UnityEngine.Object.Destroy(indicador);
     }
 }

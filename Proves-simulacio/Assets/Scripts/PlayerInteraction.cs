@@ -51,7 +51,9 @@ public class PlayerInteraction : MonoBehaviour
 
     void Update()
     {
-        if (interactAction.WasPressedThisFrame())
+        if (interactAction.WasPressedThisFrame() &&
+            (PlayerController.Instance == null || !PlayerController.Instance.TalkConsumedThisFrame) &&
+            (DialogueManager.Instance == null || !DialogueManager.Instance.IsDialogueActive))
         {
             TryInteract();
         }
