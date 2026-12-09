@@ -6,15 +6,29 @@ public class ObjectiveGroup : MonoBehaviour // Representa un grupo de objetivos 
     public string decisionIdObjetivo;
     public bool mostrarProgresoEnHUD = true;
 
+    [Tooltip("Triggers que forman este grupo, aunque no sean hijos del objeto.")]
+    public ObjectiveTrigger[] puntos;
+
     private int puntosTotales;
     private int puntosCompletados;
     private string textoBaseObjetivo;
 
     void Awake()
     {
-        ObjectiveTrigger[] puntosHijos = GetComponentsInChildren<ObjectiveTrigger>(true);
-        puntosTotales = puntosHijos.Length;
+        puntosTotales = ObtenerPuntos().Length;
         puntosCompletados = 0;
+    }
+
+    public ObjectiveTrigger[] ObtenerPuntos()
+    {
+        return puntos != null && puntos.Length > 0 ? puntos : GetComponentsInChildren<ObjectiveTrigger>(true);
+    }
+
+    public void SetActivo(bool activo)
+    {
+        gameObject.SetActive(activo);
+        foreach (ObjectiveTrigger punto in ObtenerPuntos())
+            if (punto != null) punto.gameObject.SetActive(activo);
     }
 
     public bool IsActiveDecision()

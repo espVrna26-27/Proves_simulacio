@@ -538,8 +538,7 @@ public class PlayerController : MonoBehaviour
             groupState.puntosCompletados = grupo.GetPuntosCompletados();
             groupState.textoBaseObjetivo = grupo.GetTextoBaseObjetivo();
 
-            ObjectiveTrigger[] puntos =
-                grupo.GetComponentsInChildren<ObjectiveTrigger>(true);
+            ObjectiveTrigger[] puntos = grupo.ObtenerPuntos();
 
             foreach (ObjectiveTrigger punto in puntos)
             {
@@ -557,7 +556,7 @@ public class PlayerController : MonoBehaviour
 
         foreach (ObjectiveTrigger punto in todosLosPuntos)
         {
-            if (punto.GetComponentInParent<ObjectiveGroup>() != null)
+            if (punto.grupoPadre != null || punto.GetComponentInParent<ObjectiveGroup>(true) != null)
                 continue;
 
             puntosIndividualesCheckpoint.Add(
@@ -786,8 +785,4 @@ public class PlayerController_Setup : MonoBehaviour
         playerController.playerGFX = gfx.transform;
     }
 #endif
-    private void DisableInputs(bool disable)
-    {
-        //_playerInputs.enabled = !disable;
-    }
 }   

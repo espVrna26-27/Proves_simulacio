@@ -10,8 +10,10 @@ public class ObjectiveTrigger : MonoBehaviour
 
     [Tooltip("Mantiene el objeto visible al completar el objetivo.")]
     public bool conservarAlCompletar = false;
+    public string pasoParaAbrirDecision;
 
-    private ObjectiveGroup grupoPadre;
+    [Tooltip("Grupo al que pertenece este trigger, si necesita varios puntos.")]
+    public ObjectiveGroup grupoPadre;
     private ObjectiveMarker marcador;
 
     void Update()
@@ -28,6 +30,9 @@ public class ObjectiveTrigger : MonoBehaviour
                 activo = !string.IsNullOrEmpty(decision) && !string.IsNullOrEmpty(decisionIdObjetivo) &&
                          decision.Trim() == decisionIdObjetivo.Trim();
         }
+        if (!activo && !string.IsNullOrEmpty(pasoParaAbrirDecision) &&
+            DecisionsUIManager.Instance != null && DecisionsUIManager.Instance.StepActualId == pasoParaAbrirDecision &&
+            string.IsNullOrEmpty(DecisionsUIManager.Instance.DecisionActualId) && ObjectiveMarker.CanShow()) activo = true;
         if (activo && marcador == null) marcador = new ObjectiveMarker(transform);
         if (marcador != null) marcador.SetVisible(activo);
     }
@@ -40,13 +45,37 @@ public class ObjectiveTrigger : MonoBehaviour
 
     void Awake()
     {
-        grupoPadre = GetComponentInParent<ObjectiveGroup>();
+        if (grupoPadre == null) grupoPadre = GetComponentInParent<ObjectiveGroup>();
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        if (AbrirDecisionAlTocar(other)) return;
+
+        // El vehiculo puede cambiar de objetivo mientras el jugador ya esta dentro.
+        // Los demas objetivos conservan su comportamiento de entrada unica.
+        if (!string.IsNullOrEmpty(pasoParaAbrirDecision) &&
+            DecisionsUIManager.Instance != null &&
+            !DecisionsUIManager.Instance.panelDecisiones.activeInHierarchy &&
+            (DialogueManager.Instance == null || !DialogueManager.Instance.IsDialogueActive))
+            OnTriggerEnter(other);
+    }
+
+    private bool AbrirDecisionAlTocar(Collider other)
+    {
+        DecisionsUIManager manager = DecisionsUIManager.Instance;
+        if (!other.CompareTag("Player") || manager == null || string.IsNullOrEmpty(pasoParaAbrirDecision) ||
+            manager.StepActualId != pasoParaAbrirDecision || !string.IsNullOrEmpty(manager.DecisionActualId) ||
+            manager.panelDecisiones.activeInHierarchy ||
+            (DialogueManager.Instance != null && DialogueManager.Instance.IsDialogueActive)) return false;
+        manager.AbrirDecisionPendiente();
+        return true;
     }
 
     private void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag("Player")) return;
-        if (DecisionsUIManager.Instance == null) return;
+        if (DecisionsUIManager.Instance == null || AbrirDecisionAlTocar(other)) return;
 
         if (esParteDeOrden && ObjectiveOrderGroup.Instance != null)
         {
@@ -113,7 +142,7 @@ public sealed class ObjectiveMarker
                 }
             }
             if (material != null) indicador.GetComponent<Renderer>().sharedMaterial = material;
-            indicador.transform.localScale = Vector3.one * 0.4f;
+            indicador.transform.localScale = Vector3.one * 0.65f;
         }
         Collider targetCollider = objetivo.GetComponent<Collider>();
         Vector3 position = objetivo.position;
