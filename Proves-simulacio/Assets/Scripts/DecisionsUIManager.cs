@@ -217,7 +217,6 @@ public class DecisionsUIManager : MonoBehaviour
     {
         panelDecisiones.SetActive(false);
 
-
         if (tituloObjectivoActual != null)
         {
             tituloObjectivoActual.text = misionActual.title;
