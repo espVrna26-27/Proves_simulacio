@@ -80,6 +80,11 @@ public class DecisionsUIManager : MonoBehaviour
     public static DecisionsUIManager Instance { get; private set; }
     void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
         Instance = this;
     }
     void Start()
