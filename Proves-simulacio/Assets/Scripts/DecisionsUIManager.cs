@@ -103,6 +103,12 @@ public class DecisionsUIManager : MonoBehaviour
     public OpenableElement ventanaVecino;
     [Tooltip("Bombero junto al que se comunican las ordenes de seguridad.")]
     public Transform bomberoSeguridad;
+    [Header("Criteris de seguretat")]
+    public ObjectiveGroup grupoSeguridad;
+    public ObjectiveTrigger accesoSeguridadDelante;
+    public ObjectiveTrigger accesoSeguridadDetras;
+    public ObjectiveTrigger ordenSuministros;
+    public GameObject bomberoSuministros;
     [Tooltip("Vecino con quien se habla tras completar el primer paso.")]
     public DialogueTrigger vecinoConversacion;
     private string ubicacionAutobombaAplicada;
@@ -200,6 +206,13 @@ public class DecisionsUIManager : MonoBehaviour
             bomberoSeguridad.gameObject.SetActive(pasoInicialCompletado);
         if (vecinoConversacion != null && vecinoConversacion.gameObject.activeSelf != pasoInicialCompletado)
             vecinoConversacion.gameObject.SetActive(pasoInicialCompletado);
+
+        if (bomberoSuministros != null)
+        {
+            bool mostrarBombero = StepActualId == "step_seguretat_inicial" &&
+                                  !string.IsNullOrEmpty(DecisionActualId) && DecisionActualId != "d5_gas_companyia";
+            if (bomberoSuministros.activeSelf != mostrarBombero) bomberoSuministros.SetActive(mostrarBombero);
+        }
 
         if (vecinoDecisionSeis != null)
         {
@@ -415,6 +428,10 @@ public class DecisionsUIManager : MonoBehaviour
         if (vecinoConversacion != null) vecinoConversacion.RestaurarUsado(false);
         DialogueTrigger bombero = bomberoSeguridad != null ? bomberoSeguridad.GetComponent<DialogueTrigger>() : null;
         if (bombero != null) bombero.RestaurarUsado(false);
+        if (grupoSeguridad != null) grupoSeguridad.SetActivo(false);
+        if (bomberoSuministros != null) bomberoSuministros.SetActive(false);
+        if (ordenSuministros != null && ordenSuministros.TryGetComponent(out DialogueTrigger dialogoSuministros))
+            dialogoSuministros.RestaurarUsado(false);
         if (objetivoCompartido != null) objetivoCompartido.gameObject.SetActive(false);
 
 
@@ -533,6 +550,7 @@ public class DecisionsUIManager : MonoBehaviour
         // Prepara el vehiculo antes de colocar y activar el siguiente punto de contacto.
         ActualizarElementosEscena();
         ActualizarObjetivosDeDecision(pasoActual, DecisionActualId);
+        if (pasoActual.stepId == "step_seguretat_inicial") PrepararObjetivosSeguridad(DecisionActualId);
         if (ObjectiveOrderGroup.Instance != null)
         {
             if (pasoActual.stepId == "step_definir_pai")
@@ -543,7 +561,7 @@ public class DecisionsUIManager : MonoBehaviour
         if (objetivoCompartido != null)
         {
             objetivoCompartido.gameObject.SetActive(false);
-            if (decision.teObjectiu)
+            if (decision.teObjectiu && pasoActual.stepId != "step_seguretat_inicial")
             {
                 objetivoCompartido.decisionIdObjetivo = decision.decisionId;
                 objetivoCompartido.transform.localPosition = PosicionTrigger(pasoActual, decision);
@@ -566,6 +584,19 @@ public class DecisionsUIManager : MonoBehaviour
     {
         if (string.IsNullOrEmpty(stepId)) return null;
         return decisionesPorPaso.TryGetValue(stepId, out string decision) ? decision : null;
+    }
+
+    private void PrepararObjetivosSeguridad(string decision)
+    {
+        if (grupoSeguridad == null || accesoSeguridadDelante == null || accesoSeguridadDetras == null || ordenSuministros == null) return;
+        bool cerrarDetras = decision != "d5_balisat_davant";
+        bool cortarSuministros = decision != "d5_gas_companyia";
+        var objetivos = new List<ObjectiveTrigger> { accesoSeguridadDelante };
+        if (cerrarDetras) objetivos.Add(accesoSeguridadDetras);
+        if (cortarSuministros) objetivos.Add(ordenSuministros);
+        grupoSeguridad.PrepararDecision(decision, objetivos.ToArray());
+        if (bomberoSuministros != null) bomberoSuministros.SetActive(cortarSuministros);
+        if (ordenSuministros.TryGetComponent(out DialogueTrigger dialogo)) dialogo.RestaurarUsado(false);
     }
 
     // La puerta se mueve junto con el prefab, sin usar el volumen completo del camion.
@@ -827,6 +858,9 @@ public class DecisionsUIManager : MonoBehaviour
         textoObjetivoActual.text = state.objectiveDescription;
         if (ObjectiveOrderGroup.Instance != null)
             ObjectiveOrderGroup.Instance.PrepararSecuencia(state.ordenDecisionId, state.ordenCompletados, state.ordenTextoBase);
+        if (StepActualId == "step_seguretat_inicial" && !string.IsNullOrEmpty(DecisionActualId))
+            PrepararObjetivosSeguridad(DecisionActualId);
+        else if (grupoSeguridad != null) grupoSeguridad.SetActivo(false);
         if (vecinoConversacion != null) vecinoConversacion.RestaurarUsado(state.vecinoConversacionUsado);
         DialogueTrigger bombero = bomberoSeguridad != null ? bomberoSeguridad.GetComponent<DialogueTrigger>() : null;
         if (bombero != null) bombero.RestaurarUsado(state.bomberoConversacionUsado);

@@ -24,6 +24,20 @@ public class ObjectiveGroup : MonoBehaviour // Representa un grupo de objetivos 
         return puntos != null && puntos.Length > 0 ? puntos : GetComponentsInChildren<ObjectiveTrigger>(true);
     }
 
+    public void PrepararDecision(string decisionId, ObjectiveTrigger[] objetivos)
+    {
+        foreach (ObjectiveTrigger punto in ObtenerPuntos())
+            punto.gameObject.SetActive(false);
+        decisionIdObjetivo = decisionId;
+        puntos = objetivos;
+        puntosTotales = objetivos.Length;
+        puntosCompletados = 0;
+        textoBaseObjetivo = "";
+        gameObject.SetActive(true);
+        foreach (ObjectiveTrigger punto in puntos)
+            if (punto != null) punto.gameObject.SetActive(true);
+    }
+
     public void SetActivo(bool activo)
     {
         gameObject.SetActive(activo);
@@ -56,7 +70,7 @@ public class ObjectiveGroup : MonoBehaviour // Representa un grupo de objetivos 
         if (puntosCompletados >= puntosTotales) // Si se han completado todos los puntos, avanzamos al siguiente paso de la misión
         {
             DecisionsUIManager.Instance.AvanzarAlSiguientePaso();
-            gameObject.SetActive(false);
+            SetActivo(false);
         }
     }
 

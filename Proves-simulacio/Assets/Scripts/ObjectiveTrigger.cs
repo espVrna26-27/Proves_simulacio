@@ -14,6 +14,8 @@ public class ObjectiveTrigger : MonoBehaviour
 
     [Tooltip("Grupo al que pertenece este trigger, si necesita varios puntos.")]
     public ObjectiveGroup grupoPadre;
+    [Tooltip("Este objetivo se completa al terminar una conversacion.")]
+    public bool requiereDialogo;
     private ObjectiveMarker marcador;
 
     void Update()
@@ -50,6 +52,7 @@ public class ObjectiveTrigger : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
+        if (requiereDialogo) return;
         if (esParteDeOrden && other.CompareTag("Player") && ObjectiveOrderGroup.Instance != null)
         {
             ObjectiveOrderGroup.Instance.NotificarToque(this);
@@ -79,6 +82,7 @@ public class ObjectiveTrigger : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        if (requiereDialogo) return;
         if (!other.CompareTag("Player")) return;
         if (DecisionsUIManager.Instance == null || AbrirDecisionAlTocar(other)) return;
 
@@ -105,6 +109,12 @@ public class ObjectiveTrigger : MonoBehaviour
 
         if (!conservarAlCompletar) gameObject.SetActive(false);
         DecisionsUIManager.Instance.AvanzarAlSiguientePaso();
+    }
+    public void CompletarDialogo()
+    {
+        if (!requiereDialogo || !gameObject.activeInHierarchy || grupoPadre == null || !grupoPadre.IsActiveDecision()) return;
+        gameObject.SetActive(false);
+        grupoPadre.RegistrarPuntoCompletado();
     }
 }
 // Indicador flotante: no modifica los materiales de los objetos de la escena.
