@@ -232,8 +232,8 @@
                 },
                 {
                     "decisionId": "d3_autobomba_darrere",
-                    "decisionDescription": "Al carrer del darrere, al costat de l'hidrant, per tenir aigua assegurada",
-                    "decisionDisplayedText": "Al carrer del darrere, al costat de l'hidrant, per assegurar el subministrament d'aigua.",
+                    "decisionDescription": "Al costat de l'hidrant, en un extrem del carrer, per tenir aigua assegurada",
+                    "decisionDisplayedText": "Al costat de l'hidrant, en un extrem del carrer, per assegurar el subministrament d'aigua.",
                     "triggeredBy": "trigger_d3_autobomba_darrere",
                     "isCorrect": false,
                     "effects": [
@@ -281,7 +281,7 @@
                 {
                     "decisionId": "d4_aea_primer_lloc",
                     "teObjectiu": true,
-                    "posicioObjectiu": {"x": 18, "y": -6.38474, "z": -17},
+                    "posicioObjectiu": {"x": 12.5926, "y": -6.38474, "z": 2.17209},
                     "decisionDescription": "Al primer lloc lliure del carrer; l'escala té prou abast per arribar-hi",
                     "decisionDisplayedText": "Al primer espai lliure del carrer, aprofitant l'abast de l'escala per arribar al pis.",
                     "triggeredBy": "trigger_d4_aea_primer_lloc",
@@ -301,7 +301,7 @@
                 {
                     "decisionId": "d4_aea_sota_finestres",
                     "teObjectiu": true,
-                    "posicioObjectiu": {"x": 7, "y": -6.38474, "z": -17},
+                    "posicioObjectiu": {"x": 6.0926, "y": -6.38474, "z": -10.41791},
                     "decisionDescription": "Just a sota de les finestres del pis afectat, perquè el recorregut de la cistella sigui el més curt",
                     "decisionDisplayedText": "Sota les finestres del pis afectat, per reduir el recorregut de pujada de la cistella.",
                     "triggeredBy": "trigger_d4_aea_sota_finestres",
@@ -321,7 +321,7 @@
                 {
                     "decisionId": "d4_aea_costat_autobomba",
                     "teObjectiu": true,
-                    "posicioObjectiu": {"x": 30, "y": -6.38474, "z": -20},
+                    "posicioObjectiu": {"x": 9.9726, "y": -6.38474, "z": -20.82791},
                     "decisionDescription": "Al costat de l'autobomba, per compartir aigua i tenir-ho tot controlat",
                     "decisionDisplayedText": "Al costat de l'autobomba, per compartir l'aigua i concentrar-hi les maniobres.",
                     "triggeredBy": "trigger_d4_aea_costat_autobomba",

@@ -28,11 +28,17 @@ public sealed class OpenableElement : MonoBehaviour, IInteractable
         movement = null;
     }
 
+    public bool IsOpen => open;
+
     public void Interact() { Toggle(); }
 
-    public void Toggle()
+    public void Toggle() { SetOpen(!open); }
+
+    // Permite que un evento de la mision abra o cierre el elemento sin invertir su estado.
+    public void SetOpen(bool abierto)
     {
-        open = !open;
+        if (open == abierto) return;
+        open = abierto;
         if (movement != null) StopCoroutine(movement);
         movement = StartCoroutine(MoveToTarget());
     }

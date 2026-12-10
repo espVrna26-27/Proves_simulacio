@@ -99,6 +99,8 @@ public class DecisionsUIManager : MonoBehaviour
     private Vector3 extensionAutobomba;
     [Tooltip("Personaje visible durante la decision de la victima.")]
     public GameObject vecinoDecisionSeis;
+    [Tooltip("Finestra on apareix la persona del tercer pis.")]
+    public OpenableElement ventanaVecino;
     [Tooltip("Bombero junto al que se comunican las ordenes de seguridad.")]
     public Transform bomberoSeguridad;
     [Tooltip("Vecino con quien se habla tras completar el primer paso.")]
@@ -201,7 +203,8 @@ public class DecisionsUIManager : MonoBehaviour
 
         if (vecinoDecisionSeis != null)
         {
-            bool mostrarVecino = StepActualId == "step_victima_finestra";
+            bool mostrarVecino = StepActualId == "step_seguretat_inicial" ||
+                                 StepActualId == "step_victima_finestra";
             if (vecinoDecisionSeis.activeSelf != mostrarVecino) vecinoDecisionSeis.SetActive(mostrarVecino);
         }
 
@@ -213,7 +216,17 @@ public class DecisionsUIManager : MonoBehaviour
 
         bool mostrarAutoescala = ubicacion != null;
         if (mostrarAutoescala && llegadaAutoescala == null)
+        {
             autoescala.transform.localPosition = ubicacion.posicioObjectiu;
+            if (decision == "d4_aea_costat_autobomba" && autobomba != null && autobomba.activeInHierarchy)
+            {
+                // Se coloca en la misma calzada, delante del vehiculo elegido en el paso 3.
+                Vector3 posicion = autoescala.transform.position;
+                posicion.x = autobomba.transform.position.x;
+                posicion.z = autobomba.transform.position.z + 10f;
+                autoescala.transform.position = posicion;
+            }
+        }
         if (autoescala.activeSelf != mostrarAutoescala) autoescala.SetActive(mostrarAutoescala);
         if (!mostrarAutoescala || modeloAutoescala == null) return;
         if (llegadaAutoescala != null) return;
@@ -226,6 +239,16 @@ public class DecisionsUIManager : MonoBehaviour
         if (autoescalaPlegada.gameObject.activeSelf == rescate) autoescalaPlegada.gameObject.SetActive(!rescate);
         if (autoescalaExtendida.gameObject.activeSelf != rescate) autoescalaExtendida.gameObject.SetActive(rescate);
         if (rescate && vecinoDecisionSeis != null) AjustarEscaleraAlVecino();
+    }
+
+    // Se llama al cambiar de paso o restaurar un checkpoint; no se consulta cada frame.
+    private void ActualizarVentanaVecino()
+    {
+        if (ventanaVecino == null || misionActual == null || misionActual.steps == null) return;
+        int pasoActualIndice = misionActual.steps.FindIndex(p => p.stepId == StepActualId);
+        int pasoSeguridadIndice = misionActual.steps.FindIndex(p => p.stepId == "step_seguretat_inicial");
+        if (pasoActualIndice < 0 || pasoSeguridadIndice < 0) return;
+        ventanaVecino.SetOpen(pasoActualIndice >= pasoSeguridadIndice);
     }
 
     private void IniciarLlegadaAutoescala()
@@ -437,7 +460,8 @@ public class DecisionsUIManager : MonoBehaviour
 
 
         pasoActual = mapaPasos[stepId];
-
+        ActualizarVentanaVecino();
+        ActualizarElementosEscena();
 
         panelDecisiones.SetActive(true);
         Cursor.lockState = CursorLockMode.None;
@@ -656,6 +680,7 @@ public class DecisionsUIManager : MonoBehaviour
     {
         StepActualId = pasoSiguienteId;
         DecisionActualId = "";
+        ActualizarVentanaVecino();
         ActualizarElementosEscena();
 
         if (StepActualId == "step_reconeixement_inicial")
@@ -772,6 +797,7 @@ public class DecisionsUIManager : MonoBehaviour
         pasoSiguienteId = state.nextStepId;
         DecisionActualId = state.decisionId;
         StepActualId = string.IsNullOrEmpty(state.currentStepId) ? state.stepId : state.currentStepId;
+        ActualizarVentanaVecino();
         decisionesPorPaso = state.decisionsByStep != null
             ? new Dictionary<string, string>(state.decisionsByStep)
             : new Dictionary<string, string>();
