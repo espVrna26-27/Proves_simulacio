@@ -6,15 +6,43 @@ public class ObjectiveGroup : MonoBehaviour // Representa un grupo de objetivos 
     public string decisionIdObjetivo;
     public bool mostrarProgresoEnHUD = true;
 
+    [Tooltip("Triggers que forman este grupo, aunque no sean hijos del objeto.")]
+    public ObjectiveTrigger[] puntos;
+
     private int puntosTotales;
     private int puntosCompletados;
     private string textoBaseObjetivo;
 
     void Awake()
     {
-        ObjectiveTrigger[] puntosHijos = GetComponentsInChildren<ObjectiveTrigger>(true);
-        puntosTotales = puntosHijos.Length;
+        puntosTotales = ObtenerPuntos().Length;
         puntosCompletados = 0;
+    }
+
+    public ObjectiveTrigger[] ObtenerPuntos()
+    {
+        return puntos != null && puntos.Length > 0 ? puntos : GetComponentsInChildren<ObjectiveTrigger>(true);
+    }
+
+    public void PrepararDecision(string decisionId, ObjectiveTrigger[] objetivos)
+    {
+        foreach (ObjectiveTrigger punto in ObtenerPuntos())
+            punto.gameObject.SetActive(false);
+        decisionIdObjetivo = decisionId;
+        puntos = objetivos;
+        puntosTotales = objetivos.Length;
+        puntosCompletados = 0;
+        textoBaseObjetivo = "";
+        gameObject.SetActive(true);
+        foreach (ObjectiveTrigger punto in puntos)
+            if (punto != null) punto.gameObject.SetActive(true);
+    }
+
+    public void SetActivo(bool activo)
+    {
+        gameObject.SetActive(activo);
+        foreach (ObjectiveTrigger punto in ObtenerPuntos())
+            if (punto != null) punto.gameObject.SetActive(activo);
     }
 
     public bool IsActiveDecision()
@@ -42,7 +70,7 @@ public class ObjectiveGroup : MonoBehaviour // Representa un grupo de objetivos 
         if (puntosCompletados >= puntosTotales) // Si se han completado todos los puntos, avanzamos al siguiente paso de la misión
         {
             DecisionsUIManager.Instance.AvanzarAlSiguientePaso();
-            gameObject.SetActive(false);
+            SetActivo(false);
         }
     }
 

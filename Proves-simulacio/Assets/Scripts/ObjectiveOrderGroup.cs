@@ -4,95 +4,116 @@ using UnityEngine;
 [System.Serializable]
 public class SecuenciaDecision
 {
-    [Tooltip("Debe coincidir exactamente con el decisionId del JSON")]
+    [Tooltip("Identificador de la decision a la que corresponde el orden.")]
     public string decisionId;
-
-    [Tooltip("Arrastra los ObjectiveTrigger de la escena en el orden exacto")]
+    [Tooltip("Puntos de la secuencia, en el orden en que deben completarse.")]
     public List<ObjectiveTrigger> ordenDeObjetos;
 }
 
 public class ObjectiveOrderGroup : MonoBehaviour
 {
     public static ObjectiveOrderGroup Instance { get; private set; }
-
-    [Header("Configuración de las 4 opciones")]
     public List<SecuenciaDecision> secuenciasPorDecision;
     public bool mostrarProgresoEnHUD = true;
 
     private string decisionRastreada = "";
     private SecuenciaDecision secuenciaActiva;
-    private int indiceActual = 0;
+    private int indiceActual;
     private string textoBaseObjetivo = "";
 
-    void Awake()
+    public string DecisionRastreada => decisionRastreada;
+    public int PuntosCompletados => indiceActual;
+    public string TextoBaseObjetivo => textoBaseObjetivo;
+
+    private void Awake()
     {
         Instance = this;
+        ResetearSecuencia();
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
+    }
+
+    public void PrepararSecuencia(string decisionId, int completados = 0, string textoBase = null)
+    {
+        ResetearSecuencia();
+        if (string.IsNullOrEmpty(decisionId)) return;
+        SecuenciaDecision secuencia = BuscarSecuencia(decisionId.Trim());
+        if (secuencia == null || secuencia.ordenDeObjetos == null || secuencia.ordenDeObjetos.Count == 0) return;
+        decisionRastreada = decisionId.Trim();
+        secuenciaActiva = secuencia;
+        indiceActual = Mathf.Clamp(completados, 0, secuencia.ordenDeObjetos.Count - 1);
+        textoBaseObjetivo = textoBase ?? (DecisionsUIManager.Instance != null &&
+            DecisionsUIManager.Instance.textoObjetivoActual != null
+                ? DecisionsUIManager.Instance.textoObjetivoActual.text : "");
+        for (int i = indiceActual; i < secuencia.ordenDeObjetos.Count; i++)
+        {
+            ObjectiveTrigger punto = secuencia.ordenDeObjetos[i];
+            if (punto != null) punto.gameObject.SetActive(true);
+        }
+        ActualizarHUD();
+    }
+
+    public void ResetearSecuencia()
+    {
+        if (secuenciasPorDecision != null)
+            foreach (SecuenciaDecision secuencia in secuenciasPorDecision)
+                if (secuencia != null && secuencia.ordenDeObjetos != null)
+                    foreach (ObjectiveTrigger punto in secuencia.ordenDeObjetos)
+                        if (punto != null) punto.gameObject.SetActive(false);
+        decisionRastreada = "";
+        secuenciaActiva = null;
+        indiceActual = 0;
+        textoBaseObjetivo = "";
     }
 
     public void NotificarToque(ObjectiveTrigger triggerTocado)
     {
-        if (DecisionsUIManager.Instance == null) return;
+        DecisionsUIManager manager = DecisionsUIManager.Instance;
+        if (manager == null || secuenciaActiva == null ||
+            manager.DecisionActualId != decisionRastreada ||
+            (manager.panelDecisiones != null && manager.panelDecisiones.activeInHierarchy) ||
+            (DialogueManager.Instance != null && DialogueManager.Instance.IsDialogueActive)) return;
+        if (indiceActual >= secuenciaActiva.ordenDeObjetos.Count ||
+            triggerTocado != secuenciaActiva.ordenDeObjetos[indiceActual]) return;
 
-        string decisionActual = DecisionsUIManager.Instance.DecisionActualId;
-        if (string.IsNullOrEmpty(decisionActual)) return;
-
-        if (decisionActual.Trim() != decisionRastreada)
+        triggerTocado.gameObject.SetActive(false);
+        indiceActual++;
+        if (indiceActual >= secuenciaActiva.ordenDeObjetos.Count)
         {
-            decisionRastreada = decisionActual.Trim();
-            indiceActual = 0;
-            secuenciaActiva = BuscarSecuencia(decisionRastreada);
-
-            if (DecisionsUIManager.Instance.textoObjetivoActual != null)
-            {
-                textoBaseObjetivo = DecisionsUIManager.Instance.textoObjetivoActual.text;
-            }
+            ResetearSecuencia();
+            manager.AvanzarAlSiguientePaso();
+            return;
         }
-
-        if (secuenciaActiva == null || secuenciaActiva.ordenDeObjetos.Count == 0) return;
-
-        ObjectiveTrigger objetivoEsperado = secuenciaActiva.ordenDeObjetos[indiceActual];
-
-        if (triggerTocado == objetivoEsperado)
-        {
-            indiceActual++;
-
-            if (mostrarProgresoEnHUD && DecisionsUIManager.Instance.textoObjetivoActual != null)
-            {
-                DecisionsUIManager.Instance.textoObjetivoActual.text =
-                    $"{textoBaseObjetivo} ({indiceActual}/{secuenciaActiva.ordenDeObjetos.Count})";
-            }
-
-            if (indiceActual >= secuenciaActiva.ordenDeObjetos.Count)
-            {
-                secuenciaActiva = null;
-                decisionRastreada = "";
-                DecisionsUIManager.Instance.AvanzarAlSiguientePaso();
-            }
-        }
+        ActualizarHUD();
     }
 
     public bool EsObjetivoActual(ObjectiveTrigger objetivo)
     {
-        if (DecisionsUIManager.Instance == null) return false;
-        string decision = DecisionsUIManager.Instance.DecisionActualId;
-        if (string.IsNullOrEmpty(decision)) return false;
-        decision = decision.Trim();
-        SecuenciaDecision secuencia = BuscarSecuencia(decision);
-        int indice = decision == decisionRastreada ? indiceActual : 0;
-        return secuencia != null && secuencia.ordenDeObjetos != null &&
-               indice >= 0 && indice < secuencia.ordenDeObjetos.Count &&
-               secuencia.ordenDeObjetos[indice] == objetivo;
+        return secuenciaActiva != null && DecisionsUIManager.Instance != null &&
+               DecisionsUIManager.Instance.DecisionActualId == decisionRastreada &&
+               indiceActual >= 0 && indiceActual < secuenciaActiva.ordenDeObjetos.Count &&
+               secuenciaActiva.ordenDeObjetos[indiceActual] == objetivo;
+    }
+
+    private void ActualizarHUD()
+    {
+        if (!mostrarProgresoEnHUD || DecisionsUIManager.Instance == null ||
+            DecisionsUIManager.Instance.textoObjetivoActual == null || secuenciaActiva == null) return;
+        ObjectiveTrigger siguiente = secuenciaActiva.ordenDeObjetos[indiceActual];
+        string nombre = siguiente != null ? siguiente.gameObject.name : "";
+        DecisionsUIManager.Instance.textoObjetivoActual.text =
+            $"{textoBaseObjetivo}\n({indiceActual + 1}/{secuenciaActiva.ordenDeObjetos.Count}) {nombre}";
     }
 
     private SecuenciaDecision BuscarSecuencia(string id)
     {
-        foreach (SecuenciaDecision sec in secuenciasPorDecision)
-        {
-            if (!string.IsNullOrEmpty(sec.decisionId) && sec.decisionId.Trim() == id)
-            {
-                return sec;
-            }
-        }
+        if (secuenciasPorDecision == null) return null;
+        foreach (SecuenciaDecision secuencia in secuenciasPorDecision)
+            if (secuencia != null && !string.IsNullOrEmpty(secuencia.decisionId) &&
+                secuencia.decisionId.Trim() == id) return secuencia;
         return null;
     }
 }

@@ -7,11 +7,18 @@ public class MissionCheckpointState // Guarda una copia del estado de la misión
 
     public string missionId;
     public string stepId;
+    public string currentStepId;
     public string nextStepId;
     public string decisionId;
 
     public Dictionary<string, bool> flags;
+    public Dictionary<string, string> decisionsByStep;
 
     public string objectiveTitle;
     public string objectiveDescription;
+    public string ordenDecisionId;
+    public int ordenCompletados;
+    public string ordenTextoBase;
+    public bool vecinoConversacionUsado;
+    public bool bomberoConversacionUsado;
 }
