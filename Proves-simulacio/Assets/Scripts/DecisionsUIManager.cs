@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -84,6 +85,12 @@ public class DecisionsUIManager : MonoBehaviour
     private Quaternion rotacionOriginalEscalera;
     private Vector3 escalaOriginalEscalera;
     private bool modeloAutoescalaPreparado;
+    [Header("Arribada de l'autoescala")]
+    [Tooltip("Durada de l'arribada en segons.")]
+    [SerializeField] private float duracionLlegadaAutoescala = 3f;
+    [Tooltip("Distancia inicial al llarg del carrer.")]
+    [SerializeField] private float distanciaLlegadaAutoescala = 15f;
+    private Coroutine llegadaAutoescala;
     private bool limitesAutoescalaPreparados;
     private bool limitesAutobombaPreparados;
     private Vector3 centroAutoescalaRelativo;
@@ -94,6 +101,8 @@ public class DecisionsUIManager : MonoBehaviour
     public GameObject vecinoDecisionSeis;
     [Tooltip("Bombero junto al que se comunican las ordenes de seguridad.")]
     public Transform bomberoSeguridad;
+    [Tooltip("Vecino con quien se habla tras completar el primer paso.")]
+    public DialogueTrigger vecinoConversacion;
     private string ubicacionAutobombaAplicada;
     private Renderer cabinaAutobomba;
     private Renderer distintivoPuertaAutobomba;
@@ -182,6 +191,14 @@ public class DecisionsUIManager : MonoBehaviour
 
     private void ActualizarElementosEscena()
     {
+        bool pasoInicialCompletado = !string.IsNullOrEmpty(StepActualId) &&
+            StepActualId != "step_arribada_vivenda" &&
+            !string.IsNullOrEmpty(ObtenerDecisionDePaso("step_arribada_vivenda"));
+        if (bomberoSeguridad != null && bomberoSeguridad.gameObject.activeSelf != pasoInicialCompletado)
+            bomberoSeguridad.gameObject.SetActive(pasoInicialCompletado);
+        if (vecinoConversacion != null && vecinoConversacion.gameObject.activeSelf != pasoInicialCompletado)
+            vecinoConversacion.gameObject.SetActive(pasoInicialCompletado);
+
         if (vecinoDecisionSeis != null)
         {
             bool mostrarVecino = StepActualId == "step_victima_finestra";
@@ -195,9 +212,11 @@ public class DecisionsUIManager : MonoBehaviour
             ubicacion = paso.decisions.Find(d => d.decisionId == decision && d.teObjectiu);
 
         bool mostrarAutoescala = ubicacion != null;
-        if (mostrarAutoescala) autoescala.transform.localPosition = ubicacion.posicioObjectiu;
+        if (mostrarAutoescala && llegadaAutoescala == null)
+            autoescala.transform.localPosition = ubicacion.posicioObjectiu;
         if (autoescala.activeSelf != mostrarAutoescala) autoescala.SetActive(mostrarAutoescala);
         if (!mostrarAutoescala || modeloAutoescala == null) return;
+        if (llegadaAutoescala != null) return;
 
         if (!modeloAutoescalaPreparado) PrepararModeloAutoescala();
         if (!modeloAutoescalaPreparado) return;
@@ -207,6 +226,60 @@ public class DecisionsUIManager : MonoBehaviour
         if (autoescalaPlegada.gameObject.activeSelf == rescate) autoescalaPlegada.gameObject.SetActive(!rescate);
         if (autoescalaExtendida.gameObject.activeSelf != rescate) autoescalaExtendida.gameObject.SetActive(rescate);
         if (rescate && vecinoDecisionSeis != null) AjustarEscaleraAlVecino();
+    }
+
+    private void IniciarLlegadaAutoescala()
+    {
+        if (autoescala == null || !autoescala.activeInHierarchy) return;
+        CancelarLlegadaAutoescala();
+        Vector3 destino = autoescala.transform.position;
+        // Entra por el lado del destino que queda mas alejado de la autobomba.
+        float sentido = autobomba != null && destino.z <= autobomba.transform.position.z ? -1f : 1f;
+        Vector3 inicio = destino + Vector3.forward * (sentido * Mathf.Max(0f, distanciaLlegadaAutoescala));
+        Collider objetivo = objetivoCompartido != null ? objetivoCompartido.GetComponent<Collider>() : null;
+        if (objetivo != null) objetivo.enabled = false;
+        if (objetivoCompartido != null) objetivoCompartido.enabled = false;
+        autoescala.transform.position = inicio;
+        llegadaAutoescala = StartCoroutine(MoverAutoescala(inicio, destino));
+    }
+
+    private IEnumerator MoverAutoescala(Vector3 inicio, Vector3 destino)
+    {
+        float duracion = Mathf.Max(0.01f, duracionLlegadaAutoescala);
+        float tiempo = 0f;
+        while (tiempo < duracion)
+        {
+            yield return null;
+            tiempo += Time.deltaTime;
+            float progreso = Mathf.Clamp01(tiempo / duracion);
+            // Una pequena desaceleracion al llegar al punto elegido.
+            float suave = progreso * (2f - progreso);
+            autoescala.transform.position = Vector3.Lerp(inicio, destino, suave);
+        }
+        autoescala.transform.position = destino;
+        llegadaAutoescala = null;
+        RestaurarObjetivoLlegada();
+    }
+
+    private void CancelarLlegadaAutoescala()
+    {
+        if (llegadaAutoescala == null) return;
+        StopCoroutine(llegadaAutoescala);
+        llegadaAutoescala = null;
+        RestaurarObjetivoLlegada();
+    }
+
+    private void RestaurarObjetivoLlegada()
+    {
+        if (objetivoCompartido == null) return;
+        Collider objetivo = objetivoCompartido.GetComponent<Collider>();
+        if (objetivo != null) objetivo.enabled = true;
+        objetivoCompartido.enabled = true;
+    }
+
+    private void OnDisable()
+    {
+        CancelarLlegadaAutoescala();
     }
 
     private void PrepararModeloAutoescala()
@@ -310,10 +383,15 @@ public class DecisionsUIManager : MonoBehaviour
 
     public void IniciarMision(string jsonText)
     {
+        CancelarLlegadaAutoescala();
         misionActual = JsonUtility.FromJson<MissionData>(jsonText);
         mapaPasos.Clear();
         flagsEstado.Clear();
         decisionesPorPaso.Clear();
+        if (ObjectiveOrderGroup.Instance != null) ObjectiveOrderGroup.Instance.ResetearSecuencia();
+        if (vecinoConversacion != null) vecinoConversacion.RestaurarUsado(false);
+        DialogueTrigger bombero = bomberoSeguridad != null ? bomberoSeguridad.GetComponent<DialogueTrigger>() : null;
+        if (bombero != null) bombero.RestaurarUsado(false);
         if (objetivoCompartido != null) objetivoCompartido.gameObject.SetActive(false);
 
 
@@ -335,6 +413,7 @@ public class DecisionsUIManager : MonoBehaviour
 
 
         MostrarPaso(misionActual.entry);
+        ActualizarElementosEscena();
     }
 
 
@@ -430,6 +509,13 @@ public class DecisionsUIManager : MonoBehaviour
         // Prepara el vehiculo antes de colocar y activar el siguiente punto de contacto.
         ActualizarElementosEscena();
         ActualizarObjetivosDeDecision(pasoActual, DecisionActualId);
+        if (ObjectiveOrderGroup.Instance != null)
+        {
+            if (pasoActual.stepId == "step_definir_pai")
+                ObjectiveOrderGroup.Instance.PrepararSecuencia(DecisionActualId);
+            else
+                ObjectiveOrderGroup.Instance.ResetearSecuencia();
+        }
         if (objetivoCompartido != null)
         {
             objetivoCompartido.gameObject.SetActive(false);
@@ -440,6 +526,8 @@ public class DecisionsUIManager : MonoBehaviour
                 objetivoCompartido.gameObject.SetActive(true);
             }
         }
+        if (pasoActual.stepId == "step_emplacament_autoescala" && decision.teObjectiu)
+            IniciarLlegadaAutoescala();
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = false;
         PlayerController.Instance.lookAction.Enable();
@@ -473,7 +561,8 @@ public class DecisionsUIManager : MonoBehaviour
         }
         if (cabinaAutobomba == null) return false;
         Bounds cabina = cabinaAutobomba.bounds;
-        posicion = new Vector3(cabina.max.x + 1.25f, autobomba.transform.position.y,
+        // El lateral izquierdo del modelo corresponde a la puerta del conductor.
+        posicion = new Vector3(cabina.min.x - 0.7f, autobomba.transform.position.y,
             distintivoPuertaAutobomba != null ? distintivoPuertaAutobomba.bounds.center.z : cabina.center.z);
         return true;
     }
@@ -567,6 +656,7 @@ public class DecisionsUIManager : MonoBehaviour
     {
         StepActualId = pasoSiguienteId;
         DecisionActualId = "";
+        ActualizarElementosEscena();
 
         if (StepActualId == "step_reconeixement_inicial")
         {
@@ -581,7 +671,8 @@ public class DecisionsUIManager : MonoBehaviour
                 textoObjetivoActual.text = "Col\u00b7loca l'autobomba per poder usar l'hidrant";
         }
         else if (StepActualId == "step_emplacament_autoescala" ||
-                 StepActualId == "step_seguretat_inicial" || StepActualId == "step_victima_finestra")
+                 StepActualId == "step_seguretat_inicial" || StepActualId == "step_victima_finestra" ||
+                 StepActualId == "step_definir_pai")
         {
             AbrirDecisionPendiente();
         }
@@ -633,6 +724,15 @@ public class DecisionsUIManager : MonoBehaviour
 
         state.objectiveTitle = tituloObjectivoActual.text;
         state.objectiveDescription = textoObjetivoActual.text;
+        if (ObjectiveOrderGroup.Instance != null)
+        {
+            state.ordenDecisionId = ObjectiveOrderGroup.Instance.DecisionRastreada;
+            state.ordenCompletados = ObjectiveOrderGroup.Instance.PuntosCompletados;
+            state.ordenTextoBase = ObjectiveOrderGroup.Instance.TextoBaseObjetivo;
+        }
+        state.vecinoConversacionUsado = vecinoConversacion != null && vecinoConversacion.YaUsado;
+        DialogueTrigger bombero = bomberoSeguridad != null ? bomberoSeguridad.GetComponent<DialogueTrigger>() : null;
+        state.bomberoConversacionUsado = bombero != null && bombero.YaUsado;
 
         return state;
     }
@@ -640,6 +740,7 @@ public class DecisionsUIManager : MonoBehaviour
     public void RestoreCheckpointState(MissionCheckpointState state)
     {
         if (state == null) return;
+        CancelarLlegadaAutoescala();
 
         if (state.missionData == null)
         {
@@ -698,6 +799,12 @@ public class DecisionsUIManager : MonoBehaviour
         // Recuperamos el HUD
         tituloObjectivoActual.text = state.objectiveTitle;
         textoObjetivoActual.text = state.objectiveDescription;
+        if (ObjectiveOrderGroup.Instance != null)
+            ObjectiveOrderGroup.Instance.PrepararSecuencia(state.ordenDecisionId, state.ordenCompletados, state.ordenTextoBase);
+        if (vecinoConversacion != null) vecinoConversacion.RestaurarUsado(state.vecinoConversacionUsado);
+        DialogueTrigger bombero = bomberoSeguridad != null ? bomberoSeguridad.GetComponent<DialogueTrigger>() : null;
+        if (bombero != null) bombero.RestaurarUsado(state.bomberoConversacionUsado);
+        ActualizarElementosEscena();
 
         panelDecisiones.SetActive(false);
         columnaObjetivo.SetActive(true);

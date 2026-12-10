@@ -265,7 +265,7 @@
                 {
                     "decisionId": "d4_aea_dues_facanes",
                     "teObjectiu": true,
-                    "posicioObjectiu": {"x": 24, "y": -6.38474, "z": -17},
+                    "posicioObjectiu": {"x": 12.5926, "y": -6.38474, "z": 13.47209},
                     "decisionDescription": "En un punt des d'on arribi a les dues façanes afectades, amb lloc per baixar la cistella",
                     "decisionDisplayedText": "En un punt que permeti arribar a les dues façanes afectades i baixar la cistella.",
                     "triggeredBy": "trigger_d4_aea_dues_facanes",

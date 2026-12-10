@@ -16,4 +16,9 @@ public class MissionCheckpointState // Guarda una copia del estado de la misión
 
     public string objectiveTitle;
     public string objectiveDescription;
+    public string ordenDecisionId;
+    public int ordenCompletados;
+    public string ordenTextoBase;
+    public bool vecinoConversacionUsado;
+    public bool bomberoConversacionUsado;
 }

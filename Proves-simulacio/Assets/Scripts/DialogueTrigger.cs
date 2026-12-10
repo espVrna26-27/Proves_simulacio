@@ -29,6 +29,14 @@ public class DialogueTrigger : MonoBehaviour
     public static DialogueTrigger TriggerActualCercano { get; private set; }
 
     private bool yaUsado = false;
+    public bool YaUsado => yaUsado;
+
+    public void RestaurarUsado(bool usado)
+    {
+        yaUsado = usado;
+        if (usado && TriggerActualCercano == this) TriggerActualCercano = null;
+        if (indicadorVisual != null) indicadorVisual.SetActive(false);
+    }
     private ObjectiveMarker marcador;
 
     void Update()

@@ -50,6 +50,11 @@ public class ObjectiveTrigger : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
+        if (esParteDeOrden && other.CompareTag("Player") && ObjectiveOrderGroup.Instance != null)
+        {
+            ObjectiveOrderGroup.Instance.NotificarToque(this);
+            return;
+        }
         if (AbrirDecisionAlTocar(other)) return;
 
         // El vehiculo puede cambiar de objetivo mientras el jugador ya esta dentro.
