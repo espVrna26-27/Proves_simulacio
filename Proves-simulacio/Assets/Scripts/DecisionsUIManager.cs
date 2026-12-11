@@ -78,6 +78,10 @@ public class DecisionsUIManager : MonoBehaviour
     private Renderer cestaExtendida;
     private Quaternion rotacionOriginalEscalera;
     private Vector3 escalaOriginalEscalera;
+    private Quaternion rotacionOriginalCesta;
+    private Vector3 escalaOriginalCesta;
+    [Tooltip("Espai lliure entre la cistella i la facana, en metres.")]
+    [SerializeField] private float margenCestaVentana = 0.6f;
     private bool modeloAutoescalaPreparado;
     [Header("Arribada de l'autoescala")]
     [Tooltip("Durada de l'arribada en segons.")]
@@ -460,10 +464,28 @@ public class DecisionsUIManager : MonoBehaviour
         Vector3 centro = cabinaNormal.bounds.center;
         modelo.position += new Vector3(autoescala.transform.position.x - centro.x, 0f,
                                        autoescala.transform.position.z - centro.z);
+        // Desplaza las dos versiones del vehiculo para que el apoyo de la escalera
+        // quede dentro de su anchura, manteniendo la plataforma en su sitio.
+        Transform plataforma = escaleraExtendida.parent;
+        Bounds cabina = cabinaNormal.bounds;
+        float margenApoyo = Mathf.Min(0.75f, cabina.extents.x * 0.8f);
+        float minimo = cabina.min.x + margenApoyo;
+        float maximo = cabina.max.x - margenApoyo;
+        float desplazamiento = escaleraExtendida.position.x - Mathf.Clamp(escaleraExtendida.position.x, minimo, maximo);
+        if (Mathf.Abs(desplazamiento) > 0.001f)
+        {
+            Vector3 apoyo = plataforma.position;
+            Vector3 ajuste = Vector3.right * desplazamiento;
+            autoescalaPlegada.position += ajuste;
+            autoescalaExtendida.position += ajuste;
+            plataforma.position = apoyo;
+        }
         Transform piston = modelo.Find("cabina/trailer/base rotatoria/sop piston");
         if (piston != null) piston.gameObject.SetActive(false);
         rotacionOriginalEscalera = escaleraExtendida.localRotation;
         escalaOriginalEscalera = escaleraExtendida.localScale;
+        rotacionOriginalCesta = cesta.localRotation;
+        escalaOriginalCesta = cesta.localScale;
         if (TryObtenerLimites(autoescalaPlegada, out Bounds limites))
         {
             centroAutoescalaRelativo = limites.center - autoescala.transform.position;
@@ -512,14 +534,46 @@ public class DecisionsUIManager : MonoBehaviour
 
     private void AjustarEscaleraAlVecino()
     {
+        Transform cesta = cestaExtendida.transform;
         escaleraExtendida.localRotation = rotacionOriginalEscalera;
         escaleraExtendida.localScale = escalaOriginalEscalera;
+        cesta.localRotation = rotacionOriginalCesta;
+        cesta.localScale = escalaOriginalCesta;
+
+        float paredX = ventanaVecino != null ? ventanaVecino.transform.position.x : vecinoDecisionSeis.transform.position.x;
+        float ventanaZ = ventanaVecino != null ? ventanaVecino.transform.position.z : vecinoDecisionSeis.transform.position.z;
         Vector3 origen = escaleraExtendida.position;
-        Vector3 direccionActual = cestaExtendida.bounds.center - origen;
-        Vector3 direccionObjetivo = vecinoDecisionSeis.transform.position - origen;
-        if (direccionActual.sqrMagnitude < 0.0001f || direccionObjetivo.sqrMagnitude < 0.0001f) return;
-        escaleraExtendida.rotation = Quaternion.FromToRotation(direccionActual, direccionObjetivo) * escaleraExtendida.rotation;
-        escaleraExtendida.localScale = escalaOriginalEscalera * (direccionObjetivo.magnitude / direccionActual.magnitude);
+        Vector3 direccionActual = cesta.position - origen;
+        if (direccionActual.sqrMagnitude < 0.0001f) return;
+
+        // Orienta la cesta hacia la ventana manteniendo su suelo horizontal.
+        Quaternion vertical = cesta.rotation;
+        Vector3 direccionObjetivo = Vector3.zero;
+        for (int i = 0; i < 4; i++)
+        {
+            Vector3 desplazamientoCentro = cestaExtendida.bounds.center - cesta.position;
+            Vector3 centroObjetivo = new Vector3(paredX + cestaExtendida.bounds.extents.x + Mathf.Max(0f, margenCestaVentana),
+                vecinoDecisionSeis.transform.position.y, ventanaZ);
+            direccionObjetivo = centroObjetivo - desplazamientoCentro - origen;
+            Vector3 horizontal = Vector3.ProjectOnPlane(direccionObjetivo, Vector3.up);
+            if (horizontal.sqrMagnitude < 0.0001f) return;
+            vertical = Quaternion.LookRotation(horizontal, Vector3.up);
+            cesta.rotation = vertical;
+        }
+        // Recalcula con los limites de la cesta ya orientada.
+        Vector3 centroFinal = new Vector3(paredX + cestaExtendida.bounds.extents.x + Mathf.Max(0f, margenCestaVentana),
+            vecinoDecisionSeis.transform.position.y, ventanaZ);
+        direccionObjetivo = centroFinal - (cestaExtendida.bounds.center - cesta.position) - origen;
+        if (direccionObjetivo.sqrMagnitude < 0.0001f) return;
+
+        // Dos referencias con el mismo eje vertical evitan el giro lateral de la escalera.
+        Quaternion referenciaInicial = Quaternion.LookRotation(direccionActual, Vector3.up);
+        Quaternion referenciaFinal = Quaternion.LookRotation(direccionObjetivo, Vector3.up);
+        float extension = direccionObjetivo.magnitude / direccionActual.magnitude;
+        escaleraExtendida.rotation = referenciaFinal * Quaternion.Inverse(referenciaInicial) * escaleraExtendida.rotation;
+        escaleraExtendida.localScale = escalaOriginalEscalera * extension;
+        cesta.rotation = vertical;
+        cesta.localScale = escalaOriginalCesta / extension;
     }
 
     private static int IndiceAutobomba(string decision)
