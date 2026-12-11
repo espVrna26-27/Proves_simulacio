@@ -980,7 +980,7 @@ PrefabInstance:
   m_SourcePrefab: {fileID: 100100000, guid: 590d9c15026fbbd4b9215e80eb353324, type: 3}
 --- !u!114 &219861907 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2993903613942433306, guid: 590d9c15026fbbd4b9215e80eb353324, type: 3}
+  m_CorrespondingSourceObject: {fileID: 4658906166010788909, guid: 590d9c15026fbbd4b9215e80eb353324, type: 3}
   m_PrefabInstance: {fileID: 219861906}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
@@ -1913,6 +1913,8 @@ Transform:
   - {fileID: 7700100011}
   - {fileID: 7700100021}
   - {fileID: 7700100031}
+  - {fileID: 538824296}
+  - {fileID: 799857182}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &532347662
@@ -2120,11 +2122,11 @@ Transform:
   m_GameObject: {fileID: 538824292}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -254.31412, y: -165.74297, z: -3.97}
+  m_LocalPosition: {x: -264.72152, y: -173.58771, z: -8.79791}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 641794861}
+  m_Father: {fileID: 531296233}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &538824297
 MonoBehaviour:
@@ -2776,6 +2778,12 @@ Transform:
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 598ba16a8c7e17e45b68cb732fda6649, type: 3}
   m_PrefabInstance: {fileID: 746042862}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &799857181
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
@@ -7445,7 +7453,7 @@ Transform:
   m_GameObject: {fileID: 2099003000}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.365, y: 0.996, z: -10.41791}
+  m_LocalPosition: {x: 1.365, y: 4.93152, z: -10.41791}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9052,3 +9060,5 @@ SceneRoots:
   - {fileID: 997347429}
   - {fileID: 531296233}
   - {fileID: 801435458}
+  - {fileID: 219861906}
+  - {fileID: 196376632}

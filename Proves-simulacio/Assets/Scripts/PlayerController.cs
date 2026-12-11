@@ -105,6 +105,7 @@ public class PlayerController : MonoBehaviour
     [Space(5)]
     public bool cursorActive = false;
     public static PlayerController Instance { get; private set; }
+    public bool EnViajeAutobomba { get; set; }
     void Awake()
     {
         Instance = this;
@@ -226,6 +227,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (EnViajeAutobomba) return;
         ProcessInputs();
         ProcessLook();
         ProcessMovement();
@@ -243,6 +245,7 @@ public class PlayerController : MonoBehaviour
 
     private void OnTalk(InputAction.CallbackContext context)
     {
+        if (EnViajeAutobomba) return;
         if (DecisionsUIManager.Instance != null &&
             DecisionsUIManager.Instance.panelDecisiones.activeInHierarchy) return;
 

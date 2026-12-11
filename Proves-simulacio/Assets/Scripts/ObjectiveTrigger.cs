@@ -52,6 +52,7 @@ public class ObjectiveTrigger : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
+        if (DecisionsUIManager.Instance != null && DecisionsUIManager.Instance.AutobombaEnMovimiento) return;
         if (requiereDialogo) return;
         if (esParteDeOrden && other.CompareTag("Player") && ObjectiveOrderGroup.Instance != null)
         {
@@ -82,6 +83,7 @@ public class ObjectiveTrigger : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        if (DecisionsUIManager.Instance != null && DecisionsUIManager.Instance.AutobombaEnMovimiento) return;
         if (requiereDialogo) return;
         if (!other.CompareTag("Player")) return;
         if (DecisionsUIManager.Instance == null || AbrirDecisionAlTocar(other)) return;
@@ -128,6 +130,7 @@ public sealed class ObjectiveMarker
     public static bool CanShow()
     {
         DecisionsUIManager decisiones = DecisionsUIManager.Instance;
+        if (decisiones != null && decisiones.AutobombaEnMovimiento) return false;
         if (decisiones != null && decisiones.panelDecisiones != null &&
             decisiones.panelDecisiones.activeInHierarchy) return false;
         return DialogueManager.Instance == null || !DialogueManager.Instance.IsDialogueActive;

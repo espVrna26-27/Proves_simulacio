@@ -85,6 +85,18 @@ public class DecisionsUIManager : MonoBehaviour
     [Tooltip("Distancia inicial al llarg del carrer.")]
     [SerializeField] private float distanciaLlegadaAutoescala = 15f;
     private Coroutine llegadaAutoescala;
+    [Header("Trajecte de l'autobomba")]
+    [SerializeField] private float duracionViajeAutobomba = 3f;
+    [SerializeField] private float distanciaEntradaAutobomba = 15f;
+    private Coroutine viajeAutobomba;
+    private bool saltarMovimientoAlRestaurar;
+    private PlayerController jugadorViaje;
+    private Transform camaraViaje, padreCamaraOriginal;
+    private Vector3 posicionCamaraOriginal, posicionJugadorRelativa;
+    private Quaternion rotacionCamaraOriginal;
+    private Collider[] collidersJugador;
+    private bool[] estadoCollidersJugador;
+    public bool AutobombaEnMovimiento => viajeAutobomba != null;
     private bool limitesAutoescalaPreparados;
     private bool limitesAutobombaPreparados;
     private Vector3 centroAutoescalaRelativo;
@@ -166,6 +178,7 @@ public class DecisionsUIManager : MonoBehaviour
         if (indice < 0)
         {
             if (autobomba.activeSelf) autobomba.SetActive(false);
+            saltarMovimientoAlRestaurar = false;
             ubicacionAutobombaAplicada = null;
             if (trigger != null) trigger.decisionIdObjetivo = "";
             ActualizarElementosEscena();
@@ -173,7 +186,17 @@ public class DecisionsUIManager : MonoBehaviour
         }
         if (ubicacionAutobombaAplicada != decision)
         {
-            autobomba.transform.localPosition = inicio ? posicionesInicio[indice] : posicionesEmplazamiento[indice];
+            Vector3 destino = inicio ? posicionesInicio[indice] : posicionesEmplazamiento[indice];
+            bool estabaVisible = autobomba.activeInHierarchy;
+            if (!autobomba.activeSelf) autobomba.SetActive(true);
+            bool decisionDeVehiculo = !string.IsNullOrEmpty(DecisionActualId) &&
+                (StepActualId == "step_arribada_vivenda" || StepActualId == "step_emplacament_autobomba") &&
+                (panelDecisiones == null || !panelDecisiones.activeInHierarchy);
+            if (decisionDeVehiculo && !saltarMovimientoAlRestaurar)
+                IniciarViajeAutobomba(destino, !estabaVisible);
+            else
+                autobomba.transform.localPosition = destino;
+            saltarMovimientoAlRestaurar = false;
             ubicacionAutobombaAplicada = decision;
         }
         if (trigger != null)
@@ -263,6 +286,100 @@ public class DecisionsUIManager : MonoBehaviour
         ventanaVecino.SetOpen(pasoActualIndice >= pasoSeguridadIndice);
     }
 
+    private void IniciarViajeAutobomba(Vector3 destinoLocal, bool primeraLlegada)
+    {
+        CancelarViajeAutobomba();
+        if (primeraLlegada)
+            autobomba.transform.localPosition = destinoLocal - Vector3.forward * Mathf.Max(0f, distanciaEntradaAutobomba);
+        Vector3 inicio = autobomba.transform.localPosition;
+        if ((inicio - destinoLocal).sqrMagnitude < 0.0001f) return;
+
+        jugadorViaje = PlayerController.Instance;
+        if (jugadorViaje != null)
+        {
+            jugadorViaje.EnViajeAutobomba = true;
+            collidersJugador = jugadorViaje.GetComponentsInChildren<Collider>(true);
+            estadoCollidersJugador = new bool[collidersJugador.Length];
+            for (int i = 0; i < collidersJugador.Length; i++)
+            {
+                estadoCollidersJugador[i] = collidersJugador[i].enabled;
+                collidersJugador[i].enabled = false;
+            }
+            // El jugador viaja junto al vehiculo y baja cerca de la puerta, sin tocar el objetivo.
+            if (TryObtenerPuertaAutobomba(out Vector3 puerta))
+                posicionJugadorRelativa = new Vector3(puerta.x - 0.5f - autobomba.transform.position.x, 0f,
+                    puerta.z - 3f - autobomba.transform.position.z);
+            else posicionJugadorRelativa = new Vector3(-3f, 0f, 0f);
+            Vector3 juntoVehiculo = autobomba.transform.position + posicionJugadorRelativa;
+            juntoVehiculo.y = jugadorViaje.transform.position.y;
+            jugadorViaje.transform.position = juntoVehiculo;
+            camaraViaje = jugadorViaje.cameraTx;
+            if (camaraViaje != null)
+            {
+                padreCamaraOriginal = camaraViaje.parent;
+                posicionCamaraOriginal = camaraViaje.localPosition;
+                rotacionCamaraOriginal = camaraViaje.localRotation;
+                camaraViaje.SetParent(autobomba.transform, true);
+                Vector3 vista = autobomba.transform.position + new Vector3(-0.9f, 1.7f, 3.6f);
+                if (cabinaAutobomba != null)
+                {
+                    Bounds cabina = cabinaAutobomba.bounds;
+                    vista = new Vector3(cabina.min.x + 0.85f, cabina.center.y + 0.55f, cabina.max.z - 0.8f);
+                }
+                camaraViaje.position = vista;
+                camaraViaje.rotation = Quaternion.LookRotation(Vector3.forward, Vector3.up);
+            }
+        }
+        viajeAutobomba = StartCoroutine(MoverAutobomba(inicio, destinoLocal));
+    }
+
+    private IEnumerator MoverAutobomba(Vector3 inicio, Vector3 destino)
+    {
+        float duracion = Mathf.Max(0.01f, duracionViajeAutobomba);
+        float tiempo = 0f;
+        while (tiempo < duracion)
+        {
+            yield return null;
+            tiempo += Time.deltaTime;
+            float progreso = Mathf.Clamp01(tiempo / duracion);
+            autobomba.transform.localPosition = Vector3.Lerp(inicio, destino, progreso * (2f - progreso));
+            if (jugadorViaje != null)
+            {
+                Vector3 posicion = autobomba.transform.position + posicionJugadorRelativa;
+                posicion.y = jugadorViaje.transform.position.y;
+                jugadorViaje.transform.position = posicion;
+            }
+        }
+        autobomba.transform.localPosition = destino;
+        FinalizarViajeAutobomba();
+    }
+
+    private void CancelarViajeAutobomba()
+    {
+        if (viajeAutobomba == null) return;
+        StopCoroutine(viajeAutobomba);
+        FinalizarViajeAutobomba();
+    }
+
+    private void FinalizarViajeAutobomba()
+    {
+        if (camaraViaje != null)
+        {
+            camaraViaje.SetParent(padreCamaraOriginal, false);
+            camaraViaje.localPosition = posicionCamaraOriginal;
+            camaraViaje.localRotation = rotacionCamaraOriginal;
+        }
+        camaraViaje = null;
+        if (jugadorViaje != null) jugadorViaje.EnViajeAutobomba = false;
+        if (collidersJugador != null)
+            for (int i = 0; i < collidersJugador.Length; i++)
+                if (collidersJugador[i] != null) collidersJugador[i].enabled = estadoCollidersJugador[i];
+        collidersJugador = null;
+        estadoCollidersJugador = null;
+        jugadorViaje = null;
+        viajeAutobomba = null;
+    }
+
     private void IniciarLlegadaAutoescala()
     {
         if (autoescala == null || !autoescala.activeInHierarchy) return;
@@ -314,6 +431,7 @@ public class DecisionsUIManager : MonoBehaviour
 
     private void OnDisable()
     {
+        CancelarViajeAutobomba();
         CancelarLlegadaAutoescala();
     }
 
@@ -418,6 +536,10 @@ public class DecisionsUIManager : MonoBehaviour
 
     public void IniciarMision(string jsonText)
     {
+        CancelarViajeAutobomba();
+        saltarMovimientoAlRestaurar = false;
+        ubicacionAutobombaAplicada = null;
+        DecisionActualId = "";
         CancelarLlegadaAutoescala();
         misionActual = JsonUtility.FromJson<MissionData>(jsonText);
         mapaPasos.Clear();
@@ -785,6 +907,9 @@ public class DecisionsUIManager : MonoBehaviour
     public void RestoreCheckpointState(MissionCheckpointState state)
     {
         if (state == null) return;
+        CancelarViajeAutobomba();
+        saltarMovimientoAlRestaurar = true;
+        ubicacionAutobombaAplicada = null;
         CancelarLlegadaAutoescala();
 
         if (state.missionData == null)
