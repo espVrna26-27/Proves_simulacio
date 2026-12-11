@@ -710,6 +710,7 @@
                     "decisionDisplayedText": "Organitzem l'entrada amb un bomber que porta la llança a dins i el company que li dona mànega des del replà.",
                     "triggeredBy": "trigger_d9_bomber_sol",
                     "isCorrect": false,
+		    "endGame": true,
                     "effects": [
                         {
                             "flag": "d9_bomber_sol",
@@ -810,6 +811,7 @@
                     "decisionDisplayedText": "Organitzo el binomi perquè un bomber tregui la víctima mentre l'altre continua revisant el pis.",
                     "triggeredBy": "trigger_d10_separar_binomi",
                     "isCorrect": false,
+		    "endGame": true,
                     "effects": [
                         {
                             "flag": "d10_binomi_separat",
@@ -974,6 +976,7 @@
                     "decisionDisplayedText": "Faig entrar el primer bomber que tingui l'equip a punt per avançar el relleu del binomi.",
                     "triggeredBy": "trigger_d12_relleu_bomber_sol",
                     "isCorrect": false,
+		    "endGame": true,
                     "effects": [
                         {
                             "flag": "d12_bomber_sol",

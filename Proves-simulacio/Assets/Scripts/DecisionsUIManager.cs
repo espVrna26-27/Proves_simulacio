@@ -35,6 +35,7 @@ public class DecisionData
     public string decisionDisplayedText;
     public string triggeredBy;
     public bool isCorrect;
+    public bool endGame;
     public List<EffectData> effects;
     public string next;
 }
@@ -77,6 +78,10 @@ public class DecisionsUIManager : MonoBehaviour
     public string StepActualId { get; private set; }
 
     public static DecisionsUIManager Instance { get; private set; }
+
+    [Header("End Game")]
+    [SerializeField] private GameObject endGamePanel;
+
     void Awake()
     {
         Instance = this;
@@ -189,13 +194,19 @@ public class DecisionsUIManager : MonoBehaviour
 
     private void SeleccionarDecision(DecisionData decision)
     {
-        Debug.Log("Botón pulsado: " + decision.decisionId);
+        Debug.Log("Botï¿½n pulsado: " + decision.decisionId);
         if (decision.effects != null)
         {
             foreach (EffectData efecto in decision.effects)
             {
                 flagsEstado[efecto.flag] = efecto.value;
             }
+        }
+        
+        if (decision.endGame)
+        {
+            EndGame();
+            return;
         }
 
 
@@ -253,7 +264,7 @@ public class DecisionsUIManager : MonoBehaviour
 
         if (textoObjetivoActual != null)
         {
-            textoObjetivoActual.text = "Missió completada";
+            textoObjetivoActual.text = "Missiï¿½ completada";
         }
     }
 
@@ -284,11 +295,11 @@ public class DecisionsUIManager : MonoBehaviour
 
         if (state.missionData == null)
         {
-            Debug.LogError("No hay datos de misión guardados.");
+            Debug.LogError("No hay datos de misiï¿½n guardados.");
             return;
         }
 
-        // Recuperamos la misión original
+        // Recuperamos la misiï¿½n original
         misionActual = state.missionData;
 
         // Reconstruimos el diccionario de pasos
@@ -338,6 +349,24 @@ public class DecisionsUIManager : MonoBehaviour
         PlayerController.Instance.CreateCheckpointAction.Enable();
         PlayerController.Instance.RespawnAction.Enable();
 
-        Debug.Log("Misión y paso del checkpoint restaurados: " + state.missionId + " / " + state.stepId);
+        Debug.Log("Misiï¿½n y paso del checkpoint restaurados: " + state.missionId + " / " + state.stepId);
+    }
+
+    private void EndGame()
+    {
+        panelDecisiones.SetActive(false);
+        columnaObjetivo.SetActive(false);
+        
+        if (endGamePanel != null)
+        {
+            endGamePanel.SetActive(true);
+        }
+        
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        PlayerController.Instance.lookAction.Disable();
+        PlayerController.Instance.moveAction.Disable();
+        PlayerController.Instance.CreateCheckpointAction.Disable();
+        PlayerController.Instance.RespawnAction.Disable();
     }
 }
