@@ -3,59 +3,15 @@
   "WorkspaceRootPath": "C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|c:\\users\\angel_espvrna\\proves_simulacio\\proves-simulacio\\assets\\scripts\\checkpointmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\checkpointmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|c:\\users\\angel_espvrna\\proves_simulacio\\proves-simulacio\\assets\\scripts\\playercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\assets\\scripts\\playercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\playercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\assets\\scripts\\objectivegroupcheckpoint.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\objectivegroupcheckpoint.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\assets\\scripts\\dialoguetrigger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\dialoguetrigger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\assets\\scripts\\dialoguedata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\dialoguedata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\assets\\scripts\\dialoguemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\dialoguemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\assets\\scripts\\objectivegroup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\objectivegroup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\assets\\scripts\\objectivetrigger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\objectivetrigger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\assets\\scripts\\uimanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\uimanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\assets\\scripts\\objectiveordergroup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\objectiveordergroup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\assets\\scripts\\playerinteraction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\playerinteraction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\assets\\scripts\\timercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\timercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\assets\\scripts\\iinteractuable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\iinteractuable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\assets\\scripts\\puertainteractuable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\puertainteractuable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\assets\\scripts\\decisionsuimanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|c:\\users\\angel_espvrna\\proves_simulacio\\proves-simulacio\\assets\\scripts\\decisionsuimanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\decisionsuimanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -63,8 +19,60 @@
       "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\missioncheckpointstate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\assets\\scripts\\dialoguetrigger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\assets\\scripts\\iinteractuable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\iinteractuable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\assets\\scripts\\playerinteraction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\playerinteraction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\Library\\PackageCache\\com.unity.ugui@3dd2fbd8c1f1\\Editor\\UGUI\\UI\\ImageEditor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Library\\PackageCache\\com.unity.ugui@3dd2fbd8c1f1\\Editor\\UGUI\\UI\\ImageEditor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\assets\\scripts\\checkpointmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\checkpointmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\Library\\PackageCache\\com.unity.ugui@3dd2fbd8c1f1\\Editor\\UGUI\\UI\\GraphicEditor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Library\\PackageCache\\com.unity.ugui@3dd2fbd8c1f1\\Editor\\UGUI\\UI\\GraphicEditor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\assets\\scripts\\dialoguetrigger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\dialoguetrigger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\assets\\scripts\\objectivegroup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\objectivegroup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\assets\\scripts\\dialoguedata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\dialoguedata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\assets\\scripts\\puertainteractuable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\puertainteractuable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\assets\\scripts\\objectivetrigger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\objectivetrigger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\assets\\scripts\\objectivegroup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\objectivegroup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\assets\\scripts\\objectiveordergroup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\objectiveordergroup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\assets\\scripts\\timercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\timercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\assets\\scripts\\puertainteractuable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\puertainteractuable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -74,20 +82,43 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "CheckpointManager.cs",
-              "DocumentMoniker": "C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\Assets\\Scripts\\CheckpointManager.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\CheckpointManager.cs",
-              "ToolTip": "C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\Assets\\Scripts\\CheckpointManager.cs",
-              "RelativeToolTip": "Assets\\Scripts\\CheckpointManager.cs",
-              "ViewState": "AgIAAGEAAAAAAAAAAAAwwHUAAAA4AAAAAAAAAA==",
+              "DocumentIndex": 6,
+              "Title": "ImageEditor.cs",
+              "DocumentMoniker": "C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\Library\\PackageCache\\com.unity.ugui@3dd2fbd8c1f1\\Editor\\UGUI\\UI\\ImageEditor.cs",
+              "RelativeDocumentMoniker": "Library\\PackageCache\\com.unity.ugui@3dd2fbd8c1f1\\Editor\\UGUI\\UI\\ImageEditor.cs",
+              "ToolTip": "C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\Library\\PackageCache\\com.unity.ugui@3dd2fbd8c1f1\\Editor\\UGUI\\UI\\ImageEditor.cs",
+              "RelativeToolTip": "Library\\PackageCache\\com.unity.ugui@3dd2fbd8c1f1\\Editor\\UGUI\\UI\\ImageEditor.cs",
+              "ViewState": "AgIAAHUAAAAAAAAAAAAkwIUAAABFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-04T08:46:00.327Z",
-              "IsPinned": true,
+              "WhenOpened": "2026-12-10T11:29:04.665Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "GraphicEditor.cs",
+              "DocumentMoniker": "C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\Library\\PackageCache\\com.unity.ugui@3dd2fbd8c1f1\\Editor\\UGUI\\UI\\GraphicEditor.cs",
+              "RelativeDocumentMoniker": "Library\\PackageCache\\com.unity.ugui@3dd2fbd8c1f1\\Editor\\UGUI\\UI\\GraphicEditor.cs",
+              "ToolTip": "C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\Library\\PackageCache\\com.unity.ugui@3dd2fbd8c1f1\\Editor\\UGUI\\UI\\GraphicEditor.cs",
+              "RelativeToolTip": "Library\\PackageCache\\com.unity.ugui@3dd2fbd8c1f1\\Editor\\UGUI\\UI\\GraphicEditor.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAkwDEAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T11:06:04.775Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MissionCheckpointState.cs",
+              "DocumentMoniker": "C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\Assets\\Scripts\\MissionCheckpointState.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\MissionCheckpointState.cs",
+              "ToolTip": "C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\Assets\\Scripts\\MissionCheckpointState.cs",
+              "RelativeToolTip": "Assets\\Scripts\\MissionCheckpointState.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T11:03:17.704Z",
               "EditorCaption": ""
             },
             {
@@ -220,12 +251,11 @@
               "RelativeToolTip": "Assets\\Scripts\\UIManager.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T08:16:12.347Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-01T08:16:12.347Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 15,
               "Title": "ObjectiveOrderGroup.cs",
               "DocumentMoniker": "C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\Assets\\Scripts\\ObjectiveOrderGroup.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ObjectiveOrderGroup.cs",
@@ -251,7 +281,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 16,
               "Title": "TimerController.cs",
               "DocumentMoniker": "C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\Assets\\Scripts\\TimerController.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\TimerController.cs",
@@ -259,18 +289,17 @@
               "RelativeToolTip": "Assets\\Scripts\\TimerController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-03T10:37:19.437Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-03T10:37:19.437Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 4,
               "Title": "IInteractuable.cs",
               "DocumentMoniker": "C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\Assets\\Scripts\\IInteractuable.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\IInteractuable.cs",
               "ToolTip": "C:\\Users\\Angel_espVRna\\Proves_simulacio\\Proves-simulacio\\Assets\\Scripts\\IInteractuable.cs",
               "RelativeToolTip": "Assets\\Scripts\\IInteractuable.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-03T10:36:47.629Z",
               "EditorCaption": ""

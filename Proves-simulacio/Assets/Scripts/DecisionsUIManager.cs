@@ -33,6 +33,7 @@ public class DecisionData
     public string decisionDisplayedText;
     public string triggeredBy;
     public bool isCorrect;
+    public bool endGame;
     public List<EffectData> effects;
     public string next;
     public bool teObjectiu;
@@ -119,6 +120,9 @@ public class DecisionsUIManager : MonoBehaviour
     public string StepActualId { get; private set; }
 
     public static DecisionsUIManager Instance { get; private set; }
+
+    [Header("End Game")]
+    [SerializeField] private GameObject endGamePanel;
 
     void Awake()
     {
@@ -513,6 +517,12 @@ public class DecisionsUIManager : MonoBehaviour
                 flagsEstado[efecto.flag] = efecto.value;
             }
         }
+        
+        if (decision.endGame)
+        {
+            EndGame();
+            return;
+        }
 
         if (tituloObjectivoActual != null && pasoActual != null)
         {
@@ -858,5 +868,23 @@ public class DecisionsUIManager : MonoBehaviour
         PlayerController.Instance.RespawnAction.Enable();
 
         Debug.Log("Misi�n y paso del checkpoint restaurados: " + state.missionId + " / " + state.stepId);
+    }
+
+    private void EndGame()
+    {
+        panelDecisiones.SetActive(false);
+        columnaObjetivo.SetActive(false);
+        
+        if (endGamePanel != null)
+        {
+            endGamePanel.SetActive(true);
+        }
+        
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        PlayerController.Instance.lookAction.Disable();
+        PlayerController.Instance.moveAction.Disable();
+        PlayerController.Instance.CreateCheckpointAction.Disable();
+        PlayerController.Instance.RespawnAction.Disable();
     }
 }
