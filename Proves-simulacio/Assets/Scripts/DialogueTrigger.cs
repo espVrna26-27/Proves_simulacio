@@ -16,6 +16,7 @@ public class DialogueTrigger : MonoBehaviour
     public bool avanzarPasoAlTerminar = false;
     [Tooltip("Si hay opciones, se usa el dialogo de la decision activa.")]
     public DecisionDialogue[] dialogosPorDecision;
+    public ObjectiveTrigger objetivoAlTerminar;
 
     [Header("Modo de Activación")]
     public bool activarAlEntrarEnTrigger = false;
@@ -29,11 +30,19 @@ public class DialogueTrigger : MonoBehaviour
     public static DialogueTrigger TriggerActualCercano { get; private set; }
 
     private bool yaUsado = false;
+    public bool YaUsado => yaUsado;
+
+    public void RestaurarUsado(bool usado)
+    {
+        yaUsado = usado;
+        if (usado && TriggerActualCercano == this) TriggerActualCercano = null;
+        if (indicadorVisual != null) indicadorVisual.SetActive(false);
+    }
     private ObjectiveMarker marcador;
 
     void Update()
     {
-        bool activo = !string.IsNullOrEmpty(stepIdRequerido) && ObjectiveMarker.CanShow() &&
+        bool activo = objetivoAlTerminar == null && !string.IsNullOrEmpty(stepIdRequerido) && ObjectiveMarker.CanShow() &&
                       IsActivable() && ObtenerConversacion() != null;
         if (activo && marcador == null) marcador = new ObjectiveMarker(transform);
         if (marcador != null) marcador.SetVisible(activo);
@@ -98,6 +107,7 @@ public class DialogueTrigger : MonoBehaviour
         DialogueManager.Instance.StartDialogue(dialogo, () =>
         {
             if (DecisionsUIManager.Instance == null) return;
+            if (objetivoAlTerminar != null) objetivoAlTerminar.CompletarDialogo();
             if (avanzarPasoAlTerminar) DecisionsUIManager.Instance.AvanzarAlSiguientePaso();
             if (abrirDecisionAlTerminar) DecisionsUIManager.Instance.AbrirDecisionPendiente();
         });
@@ -132,6 +142,7 @@ public class DialogueTrigger : MonoBehaviour
         return !string.IsNullOrEmpty(pasoActivo) &&
                pasoActivo.Trim() == stepIdRequerido.Trim();
     }
+
     private DialogueData ObtenerConversacion()
     {
         if (dialogosPorDecision == null || dialogosPorDecision.Length == 0) return conversacion;
@@ -147,4 +158,25 @@ public class DialogueTrigger : MonoBehaviour
         return null;
     }
 
+    public bool GetYaUsado()
+    {
+        return yaUsado;
+    }
+
+    public void RestoreYaUsado(bool valor)
+    {
+        yaUsado = valor;
+
+        // Limpiamos la referencia de proximidad anterior.
+        // Si el jugador está cerca, OnTriggerStay la recuperará.
+        if (TriggerActualCercano == this)
+        {
+            TriggerActualCercano = null;
+        }
+
+        if (indicadorVisual != null)
+        {
+            indicadorVisual.SetActive(false);
+        }
+    }
 }

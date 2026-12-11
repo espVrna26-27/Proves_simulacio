@@ -62,8 +62,7 @@ public class DialogueManager : MonoBehaviour
         if (talkPrompt.activeSelf != showPrompt) talkPrompt.SetActive(showPrompt);
     }
 
-    // CONECTA ESTE MÉTODO AL EVENTO "Talk" EN EL COMPONENTE PlayerInput DEL JUGADOR
-    public void OnTalkInput(InputAction.CallbackContext context)
+    public void OnDialogueContinue(InputAction.CallbackContext context)
     {
         // Solo reaccionamos en el instante exacto en que se pulsa el clic (performed), no al soltarlo
         if (!context.performed || !isDialogueActive) return;

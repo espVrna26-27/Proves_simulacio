@@ -40,6 +40,7 @@ public class PlayerController : MonoBehaviour
     public InputAction RespawnAction = new InputAction("Respawn", InputActionType.Button, "<Keyboard>/r");
     [SerializeField] private InputActionAsset playerActions;
     private InputAction talkAction;
+    private InputAction continueDialogueAction;
     private int talkConsumedFrame = -1;
     public bool TalkConsumedThisFrame => talkConsumedFrame == Time.frameCount;
 
@@ -80,26 +81,13 @@ public class PlayerController : MonoBehaviour
     [Header("Debug Gizmos")]
     public bool showGizmos = false;
 
-    [Header("Checkpoint Variables")]
-    private CharacterController characterController;
-    [SerializeField] private TimerController timer;
-    private Vector3 checkpointPosition;
-    private Quaternion checkpointRotation;
-    private float checkpointTime;
-    private bool hasCheckpoint = false;
-
-    private MissionCheckpointState missionCheckpoint;
-
-    private List<ObjectiveGroupCheckpoint> gruposCheckpoint = new List<ObjectiveGroupCheckpoint>();
-
-    private List<ObjectiveTriggerCheckpoint> puntosIndividualesCheckpoint = new List<ObjectiveTriggerCheckpoint>();
-
-    // - private reference variables -
-    private float defaultHeight = 0;
-    private float cameraStartY = 0;
+    [Header("Checkpoint")]
+    [SerializeField] private CheckpointManager checkpointManager;
 
     [Header("- reference variables -")]
     public float xRotation = 0f;
+    private float defaultHeight = 0;
+    private float cameraStartY = 0;
     private float lastSpeed = 0;
     private Vector3 fauxGravity = Vector3.zero;
     private float accMouseX = 0;
@@ -181,6 +169,14 @@ public class PlayerController : MonoBehaviour
                 talkAction.Enable();
             }
             else Debug.LogError("Player/Talk action not found in player actions.", this);
+
+            continueDialogueAction = playerActions.FindAction("Player/ContinueDialogue", false);
+            if (continueDialogueAction != null)
+            {
+                continueDialogueAction.performed += OnContinueDialogue;
+                continueDialogueAction.Enable();
+            }
+            else Debug.LogError("Player/ContinueDialogue action not found in player actions.", this);
         }
 
         if (!useLocalInputs) return;
@@ -198,6 +194,13 @@ public class PlayerController : MonoBehaviour
 
     void OnDisable()
     {
+        if (continueDialogueAction != null)
+        {
+            continueDialogueAction.performed -= OnContinueDialogue;
+            continueDialogueAction.Disable();
+            continueDialogueAction = null;
+        }
+
         if (talkAction != null)
         {
             talkAction.performed -= OnTalk;
@@ -229,12 +232,12 @@ public class PlayerController : MonoBehaviour
 
         if (CreateCheckpointAction.WasPressedThisFrame())
         {
-            CreateCheckpoint();
+            checkpointManager.CreateCheckpoint();
         }
 
         if (RespawnAction.WasPressedThisFrame())
         {
-            Respawn();
+            checkpointManager.Respawn();
         }
     }
 
@@ -244,16 +247,22 @@ public class PlayerController : MonoBehaviour
             DecisionsUIManager.Instance.panelDecisiones.activeInHierarchy) return;
 
         DialogueManager dialogue = DialogueManager.Instance;
-        if (dialogue != null && dialogue.IsDialogueActive)
-        {
-            talkConsumedFrame = Time.frameCount;
-            dialogue.OnTalkInput(context);
-        }
-        else if (DialogueTrigger.TriggerActualCercano != null)
+        if (dialogue != null && dialogue.IsDialogueActive) return;
+
+        if (DialogueTrigger.TriggerActualCercano != null)
         {
             talkConsumedFrame = Time.frameCount;
             DialogueTrigger.TriggerActualCercano.IniciarConversacion();
         }
+    }
+
+    private void OnContinueDialogue(InputAction.CallbackContext context)
+    {
+        DialogueManager dialogue = DialogueManager.Instance;
+        if (dialogue == null || !dialogue.IsDialogueActive) return;
+
+        talkConsumedFrame = Time.frameCount;
+        dialogue.OnDialogueContinue(context);
     }
 
     void Initialize()
@@ -262,7 +271,7 @@ public class PlayerController : MonoBehaviour
 
         controller = GetComponent<CharacterController>();
 
-        // Si castingMask está en Nothing (0), detectar todo excepto la propia capa del jugador
+        // Si castingMask estï¿½ en Nothing (0), detectar todo excepto la propia capa del jugador
         if (castingMask.value == 0)
         {
             castingMask = ~(1 << gameObject.layer);
@@ -277,15 +286,7 @@ public class PlayerController : MonoBehaviour
         groundOffsetY = groundCheckY;
         ceilingOffsetY = ceilingCheckY;
 
-        //checkpoint
-        characterController = GetComponent<CharacterController>();
-
-        // Guardamos la posición inicial del jugador
-        checkpointPosition = transform.position;
-        checkpointRotation = transform.rotation;
-
-        if (DecisionsUIManager.Instance == null ||
-            !DecisionsUIManager.Instance.panelDecisiones.activeInHierarchy)
+        if (DecisionsUIManager.Instance == null || !DecisionsUIManager.Instance.panelDecisiones.activeInHierarchy)
             RefreshCursor();
     }
 
@@ -460,122 +461,6 @@ public class PlayerController : MonoBehaviour
             Debug.DrawRay(calc, fauxGravity, Color.green);
         }
 #endif
-    }
-
-    void CreateCheckpoint()
-    {
-        checkpointPosition = transform.position;
-        checkpointRotation = transform.rotation;
-
-        checkpointTime = timer.GetCurrentTime();
-
-        missionCheckpoint = DecisionsUIManager.Instance.CaptureCheckpointState();
-
-        SaveObjectivesState();
-
-        hasCheckpoint = true;
-        Debug.Log("Checkpoint creado");
-    }
-
-    void Respawn()
-    {
-        if (!hasCheckpoint)
-        {
-            Debug.Log("No hay ningún checkpoint creado");
-            return;
-        }
-
-        characterController.enabled = false;
-
-        transform.SetPositionAndRotation(checkpointPosition, checkpointRotation);
-
-        characterController.enabled = true;
-
-        timer.SetCurrentTime(checkpointTime);
-
-        DecisionsUIManager.Instance.RestoreCheckpointState(missionCheckpoint);
-
-        RestoreObjectivesState();
-
-        Debug.Log("Volviendo al checkpoint");
-    }
-
-    private void SaveObjectivesState()
-    {
-        gruposCheckpoint.Clear();
-        puntosIndividualesCheckpoint.Clear();
-
-        ObjectiveGroup[] grupos = FindObjectsOfType<ObjectiveGroup>(true);
-
-        foreach (ObjectiveGroup grupo in grupos)
-        {
-            ObjectiveGroupCheckpoint groupState = new ObjectiveGroupCheckpoint();
-
-            groupState.grupo = grupo;
-            groupState.grupoActivo = grupo.gameObject.activeSelf;
-            groupState.puntosCompletados = grupo.GetPuntosCompletados();
-            groupState.textoBaseObjetivo = grupo.GetTextoBaseObjetivo();
-
-            ObjectiveTrigger[] puntos =
-                grupo.GetComponentsInChildren<ObjectiveTrigger>(true);
-
-            foreach (ObjectiveTrigger punto in puntos)
-            {
-                groupState.puntos.Add(new ObjectiveTriggerCheckpoint
-                {
-                    trigger = punto,
-                    activo = punto.gameObject.activeSelf
-                });
-            }
-
-            gruposCheckpoint.Add(groupState);
-        }
-
-        ObjectiveTrigger[] todosLosPuntos = FindObjectsOfType<ObjectiveTrigger>(true);
-
-        foreach (ObjectiveTrigger punto in todosLosPuntos)
-        {
-            if (punto.GetComponentInParent<ObjectiveGroup>() != null)
-                continue;
-
-            puntosIndividualesCheckpoint.Add(
-                new ObjectiveTriggerCheckpoint
-                {
-                    trigger = punto,
-                    activo = punto.gameObject.activeSelf
-                });
-        }
-    }
-
-    private void RestoreObjectivesState()
-    {
-        foreach (ObjectiveGroupCheckpoint groupState in gruposCheckpoint)
-        {
-            if (groupState.grupo == null)
-                continue;
-
-            groupState.grupo.gameObject.SetActive(true);
-
-            foreach (ObjectiveTriggerCheckpoint pointState in groupState.puntos)
-            {
-                if (pointState.trigger != null)
-                {
-                    pointState.trigger.gameObject.SetActive(pointState.activo);
-                }
-            }
-
-            groupState.grupo.RestoreProgress(groupState.puntosCompletados, groupState.textoBaseObjetivo);
-
-            groupState.grupo.gameObject.SetActive(groupState.grupoActivo);
-        }
-
-        foreach (ObjectiveTriggerCheckpoint pointState in puntosIndividualesCheckpoint)
-        {
-            if (pointState.trigger != null)
-            {
-                pointState.trigger.gameObject.SetActive(pointState.activo);
-            }
-        }
     }
 
     public void SetLockCursor(bool doLock)
@@ -764,8 +649,4 @@ public class PlayerController_Setup : MonoBehaviour
         playerController.playerGFX = gfx.transform;
     }
 #endif
-    private void DisableInputs(bool disable)
-    {
-        //_playerInputs.enabled = !disable;
-    }
 }   

@@ -32,11 +32,13 @@ public class PlayerInteraction : MonoBehaviour
     void OnEnable()
     {
         EnsureDefaultBindings();
+        interactAction.performed += OnInteract;
         interactAction.Enable();
     }
 
     void OnDisable()
     {
+        interactAction.performed -= OnInteract;
         interactAction.Disable();
     }
 
@@ -49,10 +51,9 @@ public class PlayerInteraction : MonoBehaviour
         }
     }
 
-    void Update()
+    private void OnInteract(InputAction.CallbackContext context)
     {
-        if (interactAction.WasPressedThisFrame() &&
-            (PlayerController.Instance == null || !PlayerController.Instance.TalkConsumedThisFrame) &&
+        if ((PlayerController.Instance == null || !PlayerController.Instance.TalkConsumedThisFrame) &&
             (DialogueManager.Instance == null || !DialogueManager.Instance.IsDialogueActive))
         {
             TryInteract();

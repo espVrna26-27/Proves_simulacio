@@ -232,8 +232,8 @@
                 },
                 {
                     "decisionId": "d3_autobomba_darrere",
-                    "decisionDescription": "Al carrer del darrere, al costat de l'hidrant, per tenir aigua assegurada",
-                    "decisionDisplayedText": "Al carrer del darrere, al costat de l'hidrant, per assegurar el subministrament d'aigua.",
+                    "decisionDescription": "Al costat de l'hidrant, en un extrem del carrer, per tenir aigua assegurada",
+                    "decisionDisplayedText": "Al costat de l'hidrant, en un extrem del carrer, per assegurar el subministrament d'aigua.",
                     "triggeredBy": "trigger_d3_autobomba_darrere",
                     "isCorrect": false,
                     "effects": [
@@ -264,6 +264,8 @@
             "decisions": [
                 {
                     "decisionId": "d4_aea_dues_facanes",
+                    "teObjectiu": true,
+                    "posicioObjectiu": {"x": 12.5926, "y": -6.38474, "z": 13.47209},
                     "decisionDescription": "En un punt des d'on arribi a les dues façanes afectades, amb lloc per baixar la cistella",
                     "decisionDisplayedText": "En un punt que permeti arribar a les dues façanes afectades i baixar la cistella.",
                     "triggeredBy": "trigger_d4_aea_dues_facanes",
@@ -278,6 +280,8 @@
                 },
                 {
                     "decisionId": "d4_aea_primer_lloc",
+                    "teObjectiu": true,
+                    "posicioObjectiu": {"x": 12.5926, "y": -6.38474, "z": 2.17209},
                     "decisionDescription": "Al primer lloc lliure del carrer; l'escala té prou abast per arribar-hi",
                     "decisionDisplayedText": "Al primer espai lliure del carrer, aprofitant l'abast de l'escala per arribar al pis.",
                     "triggeredBy": "trigger_d4_aea_primer_lloc",
@@ -296,6 +300,8 @@
                 },
                 {
                     "decisionId": "d4_aea_sota_finestres",
+                    "teObjectiu": true,
+                    "posicioObjectiu": {"x": 6.0926, "y": -6.38474, "z": -10.41791},
                     "decisionDescription": "Just a sota de les finestres del pis afectat, perquè el recorregut de la cistella sigui el més curt",
                     "decisionDisplayedText": "Sota les finestres del pis afectat, per reduir el recorregut de pujada de la cistella.",
                     "triggeredBy": "trigger_d4_aea_sota_finestres",
@@ -314,6 +320,8 @@
                 },
                 {
                     "decisionId": "d4_aea_costat_autobomba",
+                    "teObjectiu": true,
+                    "posicioObjectiu": {"x": 9.9726, "y": -6.38474, "z": -20.82791},
                     "decisionDescription": "Al costat de l'autobomba, per compartir aigua i tenir-ho tot controlat",
                     "decisionDisplayedText": "Al costat de l'autobomba, per compartir l'aigua i concentrar-hi les maniobres.",
                     "triggeredBy": "trigger_d4_aea_costat_autobomba",
@@ -346,6 +354,8 @@
             "decisions": [
                 {
                     "decisionId": "d5_seguretat_completa",
+                    "teObjectiu": true,
+                    "posicioObjectiu": {"x": 8, "y": -6.38474, "z": -9},
                     "decisionDescription": "Ningú passa per davant ni per darrere (ho pot tancar la policia); gas i llum tallats; CACE nivell 0 confirmat; tothom amb EPI i els que entren, amb equip d'aire",
                     "decisionDisplayedText": "Tanco els accessos de davant i darrere, tallo gas i llum, confirmo el CACE 0 i exigeixo EPI a tothom i aire als que entren.",
                     "triggeredBy": "trigger_d5_seguretat_completa",
@@ -360,6 +370,8 @@
                 },
                 {
                     "decisionId": "d5_balisat_davant",
+                    "teObjectiu": true,
+                    "posicioObjectiu": {"x": 16, "y": -6.38474, "z": -9},
                     "decisionDescription": "Ningú passa per davant, que és on treballem; gas i llum tallats; CACE nivell 0 confirmat; tothom amb EPI i els que entren, amb equip d'aire",
                     "decisionDisplayedText": "Tanco els accessos de davant, tallo gas i llum, confirmo el CACE 0 i exigeixo EPI a tothom i aire als que entren.",
                     "triggeredBy": "trigger_d5_balisat_davant",
@@ -378,6 +390,8 @@
                 },
                 {
                     "decisionId": "d5_gas_companyia",
+                    "teObjectiu": true,
+                    "posicioObjectiu": {"x": 24, "y": -6.38474, "z": -9},
                     "decisionDescription": "Ningú passa per davant ni per darrere; CACE nivell 0 confirmat; tothom amb EPI i els que entren, amb equip d'aire; el gas el tallarà la companyia",
                     "decisionDisplayedText": "Tanco els accessos de davant i darrere, deixo el tall del gas a la companyia, confirmo el CACE 0 i exigeixo EPI a tothom i aire als que entren.",
                     "triggeredBy": "trigger_d5_gas_companyia",
@@ -396,6 +410,8 @@
                 },
                 {
                     "decisionId": "d5_cace_segona_dotacio",
+                    "teObjectiu": true,
+                    "posicioObjectiu": {"x": 32, "y": -6.38474, "z": -9},
                     "decisionDescription": "Ningú passa per davant ni per darrere; gas i llum tallats; tothom amb EPI i els que entren, amb equip d'aire; el CACE, amb la 2a dotació",
                     "decisionDisplayedText": "Tanco els accessos de davant i darrere, tallo gas i llum, deixo el CACE per a la segona dotació i exigeixo EPI a tothom i aire als que entren.",
                     "triggeredBy": "trigger_d5_cace_segona_dotacio",
@@ -428,6 +444,8 @@
             "decisions": [
                 {
                     "decisionId": "d6_rescat_immediat_aea",
+                    "teObjectiu": true,
+                    "posicioObjectiu": {"x": 12, "y": -6.38474, "z": -9},
                     "decisionDescription": "Ho aturo tot: la baixo ara amb l'autoescala i el pla d'acció el dono just després",
                     "decisionDisplayedText": "Aturo la preparació, faig baixar la persona amb l'autoescala i comunico el pla d'acció després.",
                     "triggeredBy": "trigger_d6_rescat_immediat_aea",
@@ -442,6 +460,8 @@
                 },
                 {
                     "decisionId": "d6_acabar_pai_primer",
+                    "teObjectiu": true,
+                    "posicioObjectiu": {"x": 17, "y": -6.38474, "z": -9},
                     "decisionDescription": "Acabo de donar el pla d'acció a l'equip, que són dos minuts, i després la baixo",
                     "decisionDisplayedText": "Acabo de comunicar el pla d'acció a l'equip en dos minuts i faig baixar la persona després.",
                     "triggeredBy": "trigger_d6_acabar_pai_primer",
@@ -460,6 +480,8 @@
                 },
                 {
                     "decisionId": "d6_rescat_escala_interior",
+                    "teObjectiu": true,
+                    "posicioObjectiu": {"x": 22, "y": -6.38474, "z": -9},
                     "decisionDescription": "Envio un binomi per l'escala interior a buscar-la: hi arribaran abans",
                     "decisionDisplayedText": "Envio un binomi a buscar la persona per l'escala interior per arribar-hi més de pressa.",
                     "triggeredBy": "trigger_d6_rescat_escala_interior",
@@ -478,6 +500,8 @@
                 },
                 {
                     "decisionId": "d6_fer_esperar_victima",
+                    "teObjectiu": true,
+                    "posicioObjectiu": {"x": 27, "y": -6.38474, "z": -9},
                     "decisionDescription": "Li crido que es tapi la boca i esperi; la baixarem quan acabem la preparació",
                     "decisionDisplayedText": "Dic a la persona que es tapi la boca i esperi mentre acabem de preparar el rescat.",
                     "triggeredBy": "trigger_d6_fer_esperar_victima",
