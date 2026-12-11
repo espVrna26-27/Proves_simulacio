@@ -62,6 +62,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Scripts\IInteractuable.cs" />
+    <Compile Include="Assets\Scripts\ObjectiveGroupCheckpoint.cs" />
     <Compile Include="Assets\Scripts\PlayerController.cs" />
     <Compile Include="Assets\Scripts\UIManager.cs" />
     <Compile Include="Assets\Scripts\ObjectiveTrigger.cs" />
@@ -71,8 +72,10 @@
     <Compile Include="Assets\Scripts\ObjectiveOrderGroup.cs" />
     <Compile Include="Assets\Scripts\DialogueData.cs" />
     <Compile Include="Assets\Scripts\ObjectiveGroup.cs" />
+    <Compile Include="Assets\Scripts\MissionCheckpointState.cs" />
     <Compile Include="Assets\Scripts\DialogueTrigger.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
+    <Compile Include="Assets\Scripts\CheckpointManager.cs" />
     <Compile Include="Assets\Scripts\DialogueManager.cs" />
     <Compile Include="Assets\Scripts\PlayerInteraction.cs" />
   </ItemGroup>

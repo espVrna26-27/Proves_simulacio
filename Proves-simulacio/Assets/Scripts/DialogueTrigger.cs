@@ -132,6 +132,7 @@ public class DialogueTrigger : MonoBehaviour
         return !string.IsNullOrEmpty(pasoActivo) &&
                pasoActivo.Trim() == stepIdRequerido.Trim();
     }
+
     private DialogueData ObtenerConversacion()
     {
         if (dialogosPorDecision == null || dialogosPorDecision.Length == 0) return conversacion;
@@ -147,4 +148,25 @@ public class DialogueTrigger : MonoBehaviour
         return null;
     }
 
+    public bool GetYaUsado()
+    {
+        return yaUsado;
+    }
+
+    public void RestoreYaUsado(bool valor)
+    {
+        yaUsado = valor;
+
+        // Limpiamos la referencia de proximidad anterior.
+        // Si el jugador está cerca, OnTriggerStay la recuperará.
+        if (TriggerActualCercano == this)
+        {
+            TriggerActualCercano = null;
+        }
+
+        if (indicadorVisual != null)
+        {
+            indicadorVisual.SetActive(false);
+        }
+    }
 }
