@@ -769,7 +769,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 240905096}
   m_CullTransparentMesh: 1
---- !u!1 &255524504
+--- !u!1 &183651461
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3408,7 +3408,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1040416097
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6347,6 +6347,7 @@ MonoBehaviour:
   ordenSuministros: {fileID: 7700100045}
   bomberoSuministros: {fileID: 7700100030}
   vecinoConversacion: {fileID: 594506189}
+  endGamePanel: {fileID: 1040416096}
 --- !u!114 &1817875563
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7359,8 +7360,8 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2096287561}
   m_CullTransparentMesh: 1
---- !u!1001 &8585433993705110402
-PrefabInstance:
+--- !u!33 &2099002002
+MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -9050,5 +9051,4 @@ SceneRoots:
   - {fileID: 1552648492}
   - {fileID: 997347429}
   - {fileID: 531296233}
-  - {fileID: 1511468374}
   - {fileID: 801435458}
