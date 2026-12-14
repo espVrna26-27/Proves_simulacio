@@ -73,6 +73,7 @@
     <Compile Include="Assets\Scripts\DialogueData.cs" />
     <Compile Include="Assets\Scripts\ObjectiveGroup.cs" />
     <Compile Include="Assets\Scripts\MissionCheckpointState.cs" />
+    <Compile Include="Assets\Scripts\ClickToMove.cs" />
     <Compile Include="Assets\Scripts\DialogueTrigger.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
     <Compile Include="Assets\Scripts\CheckpointManager.cs" />
