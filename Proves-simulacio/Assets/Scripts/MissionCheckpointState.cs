@@ -22,4 +22,11 @@ public class MissionCheckpointState // Guarda una copia del estado de la misión
     public string ordenTextoBase;
     public bool vecinoConversacionUsado;
     public bool bomberoConversacionUsado;
+    public bool[] policiasActivos;
+    public Vector3[] posicionesPolicias;
+    public Quaternion[] rotacionesPolicias;
+    public bool[] barrerasActivas;
+    public int[] fasesPolicias;
+    public Vector3[] escalasPolicias;
+    public bool cochePoliciaActivo;
 }

@@ -16,10 +16,16 @@ public class ObjectiveTrigger : MonoBehaviour
     public ObjectiveGroup grupoPadre;
     [Tooltip("Este objetivo se completa al terminar una conversacion.")]
     public bool requiereDialogo;
+    [System.NonSerialized] public bool gestionadoPorPolicia;
     private ObjectiveMarker marcador;
 
     void Update()
     {
+        if (gestionadoPorPolicia)
+        {
+            if (marcador != null) marcador.SetVisible(false);
+            return;
+        }
         bool activo = false;
         if (ObjectiveMarker.CanShow() && DecisionsUIManager.Instance != null)
         {
@@ -53,7 +59,7 @@ public class ObjectiveTrigger : MonoBehaviour
     private void OnTriggerStay(Collider other)
     {
         if (DecisionsUIManager.Instance != null && DecisionsUIManager.Instance.AutobombaEnMovimiento) return;
-        if (requiereDialogo) return;
+        if (requiereDialogo || gestionadoPorPolicia) return;
         if (esParteDeOrden && other.CompareTag("Player") && ObjectiveOrderGroup.Instance != null)
         {
             ObjectiveOrderGroup.Instance.NotificarToque(this);
@@ -84,7 +90,7 @@ public class ObjectiveTrigger : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (DecisionsUIManager.Instance != null && DecisionsUIManager.Instance.AutobombaEnMovimiento) return;
-        if (requiereDialogo) return;
+        if (requiereDialogo || gestionadoPorPolicia) return;
         if (!other.CompareTag("Player")) return;
         if (DecisionsUIManager.Instance == null || AbrirDecisionAlTocar(other)) return;
 
@@ -112,6 +118,13 @@ public class ObjectiveTrigger : MonoBehaviour
         if (!conservarAlCompletar) gameObject.SetActive(false);
         DecisionsUIManager.Instance.AvanzarAlSiguientePaso();
     }
+    public void CompletarPorPolicia()
+    {
+        if (!gestionadoPorPolicia || !gameObject.activeInHierarchy || grupoPadre == null || !grupoPadre.IsActiveDecision()) return;
+        gameObject.SetActive(false);
+        grupoPadre.RegistrarPuntoCompletado();
+    }
+
     public void CompletarDialogo()
     {
         if (!requiereDialogo || !gameObject.activeInHierarchy || grupoPadre == null || !grupoPadre.IsActiveDecision()) return;

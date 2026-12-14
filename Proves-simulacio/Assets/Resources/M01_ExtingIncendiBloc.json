@@ -192,7 +192,7 @@
                             "value": true
                         }
                     ],
-                    "next": "step_emplacament_autoescala"
+                    "next": "step_seguretat_inicial"
                 },
                 {
                     "decisionId": "d3_autobomba_8_10m",
@@ -210,7 +210,7 @@
                             "value": true
                         }
                     ],
-                    "next": "step_emplacament_autoescala"
+                    "next": "step_seguretat_inicial"
                 },
                 {
                     "decisionId": "d3_autobomba_portal",
@@ -228,7 +228,7 @@
                             "value": true
                         }
                     ],
-                    "next": "step_emplacament_autoescala"
+                    "next": "step_seguretat_inicial"
                 },
                 {
                     "decisionId": "d3_autobomba_darrere",
@@ -243,6 +243,96 @@
                         },
                         {
                             "flag": "autobomba_emplacada",
+                            "value": true
+                        }
+                    ],
+                    "next": "step_seguretat_inicial"
+                }
+            ]
+        },
+        {
+            "stepId": "step_seguretat_inicial",
+            "type": "freeroam",
+            "objectiveTitle": "Criteris de seguretat inicials",
+            "objectiveDescription": "El personal baixa de l'autobomba. Abans de continuar, has de donar les ordres de seguretat. Quines mesures ordenes?",
+            "activate": [
+                "trigger_d5_seguretat_completa",
+                "trigger_d5_balisat_davant",
+                "trigger_d5_gas_companyia",
+                "trigger_d5_cace_segona_dotacio"
+            ],
+            "decisions": [
+                {
+                    "decisionId": "d5_seguretat_completa",
+                    "teObjectiu": true,
+                    "posicioObjectiu": {"x": 8, "y": -6.38474, "z": -9},
+                    "decisionDescription": "Ningú passa per davant ni per darrere (ho pot tancar la policia); gas i llum tallats; CACE nivell 0 confirmat; tothom amb EPI i els que entren, amb equip d'aire",
+                    "decisionDisplayedText": "La policia tanca els accessos de davant i darrere; ordeno tallar gas i llum, confirmo el CACE 0 i exigeixo EPI a tothom i aire als que entren.",
+                    "triggeredBy": "trigger_d5_seguretat_completa",
+                    "isCorrect": true,
+                    "effects": [
+                        {
+                            "flag": "seguretat_inicial_confirmada",
+                            "value": true
+                        }
+                    ],
+                    "next": "step_emplacament_autoescala"
+                },
+                {
+                    "decisionId": "d5_balisat_davant",
+                    "teObjectiu": true,
+                    "posicioObjectiu": {"x": 16, "y": -6.38474, "z": -9},
+                    "decisionDescription": "Ningú passa per davant, que és on treballem; gas i llum tallats; CACE nivell 0 confirmat; tothom amb EPI i els que entren, amb equip d'aire",
+                    "decisionDisplayedText": "Tanco els accessos de davant, tallo gas i llum, confirmo el CACE 0 i exigeixo EPI a tothom i aire als que entren.",
+                    "triggeredBy": "trigger_d5_balisat_davant",
+                    "isCorrect": false,
+                    "effects": [
+                        {
+                            "flag": "d5_balisat_incomplet",
+                            "value": true
+                        },
+                        {
+                            "flag": "seguretat_inicial_confirmada",
+                            "value": true
+                        }
+                    ],
+                    "next": "step_emplacament_autoescala"
+                },
+                {
+                    "decisionId": "d5_gas_companyia",
+                    "teObjectiu": true,
+                    "posicioObjectiu": {"x": 24, "y": -6.38474, "z": -9},
+                    "decisionDescription": "Ningú passa per davant ni per darrere; CACE nivell 0 confirmat; tothom amb EPI i els que entren, amb equip d'aire; el gas el tallarà la companyia",
+                    "decisionDisplayedText": "Tanco els accessos de davant i darrere, deixo el tall del gas a la companyia, confirmo el CACE 0 i exigeixo EPI a tothom i aire als que entren.",
+                    "triggeredBy": "trigger_d5_gas_companyia",
+                    "isCorrect": false,
+                    "effects": [
+                        {
+                            "flag": "d5_subministraments_no_tallats",
+                            "value": true
+                        },
+                        {
+                            "flag": "seguretat_inicial_confirmada",
+                            "value": true
+                        }
+                    ],
+                    "next": "step_emplacament_autoescala"
+                },
+                {
+                    "decisionId": "d5_cace_segona_dotacio",
+                    "teObjectiu": true,
+                    "posicioObjectiu": {"x": 32, "y": -6.38474, "z": -9},
+                    "decisionDescription": "Ningú passa per davant ni per darrere; gas i llum tallats; tothom amb EPI i els que entren, amb equip d'aire; el CACE, amb la 2a dotació",
+                    "decisionDisplayedText": "Tanco els accessos de davant i darrere, tallo gas i llum, deixo el CACE per a la segona dotació i exigeixo EPI a tothom i aire als que entren.",
+                    "triggeredBy": "trigger_d5_cace_segona_dotacio",
+                    "isCorrect": false,
+                    "effects": [
+                        {
+                            "flag": "d5_cace_nivell0_no_confirmat",
+                            "value": true
+                        },
+                        {
+                            "flag": "seguretat_inicial_confirmada",
                             "value": true
                         }
                     ],
@@ -276,7 +366,7 @@
                             "value": true
                         }
                     ],
-                    "next": "step_seguretat_inicial"
+                    "next": "step_victima_finestra"
                 },
                 {
                     "decisionId": "d4_aea_primer_lloc",
@@ -296,7 +386,7 @@
                             "value": true
                         }
                     ],
-                    "next": "step_seguretat_inicial"
+                    "next": "step_victima_finestra"
                 },
                 {
                     "decisionId": "d4_aea_sota_finestres",
@@ -316,7 +406,7 @@
                             "value": true
                         }
                     ],
-                    "next": "step_seguretat_inicial"
+                    "next": "step_victima_finestra"
                 },
                 {
                     "decisionId": "d4_aea_costat_autobomba",
@@ -333,96 +423,6 @@
                         },
                         {
                             "flag": "aea_emplacada",
-                            "value": true
-                        }
-                    ],
-                    "next": "step_seguretat_inicial"
-                }
-            ]
-        },
-        {
-            "stepId": "step_seguretat_inicial",
-            "type": "freeroam",
-            "objectiveTitle": "Criteris de seguretat inicials",
-            "objectiveDescription": "El personal baixa dels vehicles. Abans de començar a treballar, has de donar les ordres de seguretat. Quines mesures ordenes?",
-            "activate": [
-                "trigger_d5_seguretat_completa",
-                "trigger_d5_balisat_davant",
-                "trigger_d5_gas_companyia",
-                "trigger_d5_cace_segona_dotacio"
-            ],
-            "decisions": [
-                {
-                    "decisionId": "d5_seguretat_completa",
-                    "teObjectiu": true,
-                    "posicioObjectiu": {"x": 8, "y": -6.38474, "z": -9},
-                    "decisionDescription": "Ningú passa per davant ni per darrere (ho pot tancar la policia); gas i llum tallats; CACE nivell 0 confirmat; tothom amb EPI i els que entren, amb equip d'aire",
-                    "decisionDisplayedText": "Tanco els accessos de davant i darrere, tallo gas i llum, confirmo el CACE 0 i exigeixo EPI a tothom i aire als que entren.",
-                    "triggeredBy": "trigger_d5_seguretat_completa",
-                    "isCorrect": true,
-                    "effects": [
-                        {
-                            "flag": "seguretat_inicial_confirmada",
-                            "value": true
-                        }
-                    ],
-                    "next": "step_victima_finestra"
-                },
-                {
-                    "decisionId": "d5_balisat_davant",
-                    "teObjectiu": true,
-                    "posicioObjectiu": {"x": 16, "y": -6.38474, "z": -9},
-                    "decisionDescription": "Ningú passa per davant, que és on treballem; gas i llum tallats; CACE nivell 0 confirmat; tothom amb EPI i els que entren, amb equip d'aire",
-                    "decisionDisplayedText": "Tanco els accessos de davant, tallo gas i llum, confirmo el CACE 0 i exigeixo EPI a tothom i aire als que entren.",
-                    "triggeredBy": "trigger_d5_balisat_davant",
-                    "isCorrect": false,
-                    "effects": [
-                        {
-                            "flag": "d5_balisat_incomplet",
-                            "value": true
-                        },
-                        {
-                            "flag": "seguretat_inicial_confirmada",
-                            "value": true
-                        }
-                    ],
-                    "next": "step_victima_finestra"
-                },
-                {
-                    "decisionId": "d5_gas_companyia",
-                    "teObjectiu": true,
-                    "posicioObjectiu": {"x": 24, "y": -6.38474, "z": -9},
-                    "decisionDescription": "Ningú passa per davant ni per darrere; CACE nivell 0 confirmat; tothom amb EPI i els que entren, amb equip d'aire; el gas el tallarà la companyia",
-                    "decisionDisplayedText": "Tanco els accessos de davant i darrere, deixo el tall del gas a la companyia, confirmo el CACE 0 i exigeixo EPI a tothom i aire als que entren.",
-                    "triggeredBy": "trigger_d5_gas_companyia",
-                    "isCorrect": false,
-                    "effects": [
-                        {
-                            "flag": "d5_subministraments_no_tallats",
-                            "value": true
-                        },
-                        {
-                            "flag": "seguretat_inicial_confirmada",
-                            "value": true
-                        }
-                    ],
-                    "next": "step_victima_finestra"
-                },
-                {
-                    "decisionId": "d5_cace_segona_dotacio",
-                    "teObjectiu": true,
-                    "posicioObjectiu": {"x": 32, "y": -6.38474, "z": -9},
-                    "decisionDescription": "Ningú passa per davant ni per darrere; gas i llum tallats; tothom amb EPI i els que entren, amb equip d'aire; el CACE, amb la 2a dotació",
-                    "decisionDisplayedText": "Tanco els accessos de davant i darrere, tallo gas i llum, deixo el CACE per a la segona dotació i exigeixo EPI a tothom i aire als que entren.",
-                    "triggeredBy": "trigger_d5_cace_segona_dotacio",
-                    "isCorrect": false,
-                    "effects": [
-                        {
-                            "flag": "d5_cace_nivell0_no_confirmat",
-                            "value": true
-                        },
-                        {
-                            "flag": "seguretat_inicial_confirmada",
                             "value": true
                         }
                     ],
