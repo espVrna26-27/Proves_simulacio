@@ -344,7 +344,7 @@
             "stepId": "step_seguretat_inicial",
             "type": "freeroam",
             "objectiveTitle": "Criteris de seguretat inicials",
-            "objectiveDescription": "El personal baixa dels vehicles. Abans de començar a treballar, has de donar les ordres de seguretat. Quines mesures ordenes?",
+            "objectiveDescription": "El personal baixa de l'autobomba. Abans de continuar, has de donar les ordres de seguretat. Quines mesures ordenes?",
             "activate": [
                 "trigger_d5_seguretat_completa",
                 "trigger_d5_balisat_davant",
@@ -357,7 +357,7 @@
                     "teObjectiu": true,
                     "posicioObjectiu": {"x": 8, "y": -6.38474, "z": -9},
                     "decisionDescription": "Ningú passa per davant ni per darrere (ho pot tancar la policia); gas i llum tallats; CACE nivell 0 confirmat; tothom amb EPI i els que entren, amb equip d'aire",
-                    "decisionDisplayedText": "Tanco els accessos de davant i darrere, tallo gas i llum, confirmo el CACE 0 i exigeixo EPI a tothom i aire als que entren.",
+                    "decisionDisplayedText": "La policia tanca els accessos de davant i darrere; ordeno tallar gas i llum, confirmo el CACE 0 i exigeixo EPI a tothom i aire als que entren.",
                     "triggeredBy": "trigger_d5_seguretat_completa",
                     "isCorrect": true,
                     "effects": [
