@@ -7861,6 +7861,11 @@ MonoBehaviour:
   m_IgnoreFromBuild: 0
   m_ApplyToChildren: 1
   m_AffectedAgents: ffffffff
+--- !u!1 &1944661454 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: fff7e70be8213fb4dab09ba9de1f7917, type: 3}
+  m_PrefabInstance: {fileID: 2100001006}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1960189566
 GameObject:
   m_ObjectHideFlags: 0
@@ -9365,13 +9370,38 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fff7e70be8213fb4dab09ba9de1f7917, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2100001009}
   m_SourcePrefab: {fileID: 100100000, guid: fff7e70be8213fb4dab09ba9de1f7917, type: 3}
 --- !u!4 &2100001007 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: fff7e70be8213fb4dab09ba9de1f7917, type: 3}
   m_PrefabInstance: {fileID: 2100001006}
   m_PrefabAsset: {fileID: 0}
+--- !u!195 &2100001009
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1944661454}
+  m_Enabled: 1
+  m_AgentTypeID: -1372625422
+  m_Radius: 4.12
+  m_Speed: 4
+  m_Acceleration: 10
+  avoidancePriority: 50
+  m_AngularSpeed: 100
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 3.13
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
 --- !u!114 &2100001045
 MonoBehaviour:
   m_ObjectHideFlags: 0
