@@ -8,32 +8,32 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: 112
-    second: {fileID: 2100000, guid: f518900043fa33247bfab0839fbeb69d, type: 2}
+    second: {fileID: 637949407474519127, guid: 598ba16a8c7e17e45b68cb732fda6649, type: 3}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: bombers
-    second: {fileID: 2100000, guid: fc5b42c9a0708cb44a7ea792ac79e617, type: 2}
+    second: {fileID: -4246479402191905792, guid: 598ba16a8c7e17e45b68cb732fda6649, type: 3}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: cristal
-    second: {fileID: 2100000, guid: 8216a46ad9031584d9dce4a839cb859b, type: 2}
+    second: {fileID: -6922793697723135513, guid: 598ba16a8c7e17e45b68cb732fda6649, type: 3}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: cristal azul
-    second: {fileID: 2100000, guid: 9ff7f2889fd05d94287f5b9190ead8cd, type: 2}
+    second: {fileID: -6087771358165109452, guid: 598ba16a8c7e17e45b68cb732fda6649, type: 3}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: cristal rojo
-    second: {fileID: 2100000, guid: e7fc1e793e4a29c44b072fcc69773a75, type: 2}
+    second: {fileID: -6922793697723135513, guid: 598ba16a8c7e17e45b68cb732fda6649, type: 3}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: generalitat
-    second: {fileID: 2100000, guid: 8a08e9da5cac39a4ebee83a43cbe2b36, type: 2}
+    second: {fileID: -541708846208547136, guid: 598ba16a8c7e17e45b68cb732fda6649, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0

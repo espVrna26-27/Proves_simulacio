@@ -72,14 +72,9 @@ public class DecisionsUIManager : MonoBehaviour
     [Tooltip("Contenedor de la autoescala y su modelo.")]
     public GameObject autoescala;
     public GameObject modeloAutoescala;
-    private Transform autoescalaPlegada;
-    private Transform autoescalaExtendida;
-    private Transform escaleraExtendida;
-    private Renderer cestaExtendida;
-    private Quaternion rotacionOriginalEscalera;
-    private Vector3 escalaOriginalEscalera;
-    private Quaternion rotacionOriginalCesta;
-    private Vector3 escalaOriginalCesta;
+    private AutoescalaDeployment despliegueAutoescala;
+    private bool restaurandoDespliegue;
+    private float progresoDespliegueRestaurado;
     [Tooltip("Espai lliure entre la cistella i la facana, en metres.")]
     [SerializeField] private float margenCestaVentana = 0.6f;
     private bool modeloAutoescalaPreparado;
@@ -296,9 +291,10 @@ public class DecisionsUIManager : MonoBehaviour
         SepararVehiculosSiEsNecesario(decision);
 
         bool rescate = ObtenerDecisionDePaso("step_victima_finestra") == "d6_rescat_immediat_aea";
-        if (autoescalaPlegada.gameObject.activeSelf == rescate) autoescalaPlegada.gameObject.SetActive(!rescate);
-        if (autoescalaExtendida.gameObject.activeSelf != rescate) autoescalaExtendida.gameObject.SetActive(rescate);
-        if (rescate && vecinoDecisionSeis != null) AjustarEscaleraAlVecino();
+        despliegueAutoescala.ConfigurarRescate(rescate,
+            ventanaVecino != null ? ventanaVecino.transform : null,
+            vecinoDecisionSeis != null ? vecinoDecisionSeis.transform : null,
+            margenCestaVentana, restaurandoDespliegue, progresoDespliegueRestaurado);
     }
 
     // Se llama al cambiar de paso o restaurar un checkpoint; no se consulta cada frame.
@@ -494,52 +490,10 @@ public class DecisionsUIManager : MonoBehaviour
 
     private void PrepararModeloAutoescala()
     {
-        Transform modelo = modeloAutoescala.transform;
-        autoescalaPlegada = modelo.Find("camion escalera");
-        autoescalaExtendida = modelo.Find("cabina");
-        Transform cabinaPlegada = modelo.Find("camion escalera/Armature/Bone/cabina.001");
-        escaleraExtendida = modelo.Find("cabina/trailer/base rotatoria/escalera 1");
-        Transform cesta = modelo.Find("cabina/trailer/base rotatoria/escalera 1/escaleta 3/soporte cesta/cesta");
-        if (autoescalaPlegada == null || autoescalaExtendida == null || cabinaPlegada == null ||
-            escaleraExtendida == null || cesta == null) return;
-        Renderer cabinaNormal = cabinaPlegada.GetComponent<Renderer>();
-        Renderer cabinaAbierta = autoescalaExtendida.GetComponent<Renderer>();
-        cestaExtendida = cesta.GetComponent<Renderer>();
-        if (cabinaNormal == null || cabinaAbierta == null || cestaExtendida == null) return;
-
-        foreach (Transform hijo in modelo)
-            hijo.gameObject.SetActive(hijo == autoescalaPlegada || hijo == autoescalaExtendida);
-        foreach (Animator animator in modelo.GetComponentsInChildren<Animator>(true)) animator.enabled = false;
-
-        // Las dos versiones del FBX estan desplazadas; alineamos las cabinas.
-        Vector3 diferencia = cabinaNormal.bounds.center - cabinaAbierta.bounds.center;
-        autoescalaExtendida.position += diferencia;
-        Vector3 centro = cabinaNormal.bounds.center;
-        modelo.position += new Vector3(autoescala.transform.position.x - centro.x, 0f,
-                                       autoescala.transform.position.z - centro.z);
-        // Desplaza las dos versiones del vehiculo para que el apoyo de la escalera
-        // quede dentro de su anchura, manteniendo la plataforma en su sitio.
-        Transform plataforma = escaleraExtendida.parent;
-        Bounds cabina = cabinaNormal.bounds;
-        float margenApoyo = Mathf.Min(0.75f, cabina.extents.x * 0.8f);
-        float minimo = cabina.min.x + margenApoyo;
-        float maximo = cabina.max.x - margenApoyo;
-        float desplazamiento = escaleraExtendida.position.x - Mathf.Clamp(escaleraExtendida.position.x, minimo, maximo);
-        if (Mathf.Abs(desplazamiento) > 0.001f)
-        {
-            Vector3 apoyo = plataforma.position;
-            Vector3 ajuste = Vector3.right * desplazamiento;
-            autoescalaPlegada.position += ajuste;
-            autoescalaExtendida.position += ajuste;
-            plataforma.position = apoyo;
-        }
-        Transform piston = modelo.Find("cabina/trailer/base rotatoria/sop piston");
-        if (piston != null) piston.gameObject.SetActive(false);
-        rotacionOriginalEscalera = escaleraExtendida.localRotation;
-        escalaOriginalEscalera = escaleraExtendida.localScale;
-        rotacionOriginalCesta = cesta.localRotation;
-        escalaOriginalCesta = cesta.localScale;
-        if (TryObtenerLimites(autoescalaPlegada, out Bounds limites))
+        if (autoescala == null || modeloAutoescala == null) return;
+        despliegueAutoescala = autoescala.GetComponent<AutoescalaDeployment>();
+        if (despliegueAutoescala == null || !despliegueAutoescala.Inicializar(modeloAutoescala.transform)) return;
+        if (TryObtenerLimites(modeloAutoescala.transform, out Bounds limites))
         {
             centroAutoescalaRelativo = limites.center - autoescala.transform.position;
             extensionAutoescala = limites.extents;
@@ -585,50 +539,6 @@ public class DecisionsUIManager : MonoBehaviour
         autoescala.transform.position += Vector3.forward * (direccion * (margen - distanciaZ));
     }
 
-    private void AjustarEscaleraAlVecino()
-    {
-        Transform cesta = cestaExtendida.transform;
-        escaleraExtendida.localRotation = rotacionOriginalEscalera;
-        escaleraExtendida.localScale = escalaOriginalEscalera;
-        cesta.localRotation = rotacionOriginalCesta;
-        cesta.localScale = escalaOriginalCesta;
-
-        float paredX = ventanaVecino != null ? ventanaVecino.transform.position.x : vecinoDecisionSeis.transform.position.x;
-        float ventanaZ = ventanaVecino != null ? ventanaVecino.transform.position.z : vecinoDecisionSeis.transform.position.z;
-        Vector3 origen = escaleraExtendida.position;
-        Vector3 direccionActual = cesta.position - origen;
-        if (direccionActual.sqrMagnitude < 0.0001f) return;
-
-        // Orienta la cesta hacia la ventana manteniendo su suelo horizontal.
-        Quaternion vertical = cesta.rotation;
-        Vector3 direccionObjetivo = Vector3.zero;
-        for (int i = 0; i < 4; i++)
-        {
-            Vector3 desplazamientoCentro = cestaExtendida.bounds.center - cesta.position;
-            Vector3 centroObjetivo = new Vector3(paredX + cestaExtendida.bounds.extents.x + Mathf.Max(0f, margenCestaVentana),
-                vecinoDecisionSeis.transform.position.y, ventanaZ);
-            direccionObjetivo = centroObjetivo - desplazamientoCentro - origen;
-            Vector3 horizontal = Vector3.ProjectOnPlane(direccionObjetivo, Vector3.up);
-            if (horizontal.sqrMagnitude < 0.0001f) return;
-            vertical = Quaternion.LookRotation(horizontal, Vector3.up);
-            cesta.rotation = vertical;
-        }
-        // Recalcula con los limites de la cesta ya orientada.
-        Vector3 centroFinal = new Vector3(paredX + cestaExtendida.bounds.extents.x + Mathf.Max(0f, margenCestaVentana),
-            vecinoDecisionSeis.transform.position.y, ventanaZ);
-        direccionObjetivo = centroFinal - (cestaExtendida.bounds.center - cesta.position) - origen;
-        if (direccionObjetivo.sqrMagnitude < 0.0001f) return;
-
-        // Dos referencias con el mismo eje vertical evitan el giro lateral de la escalera.
-        Quaternion referenciaInicial = Quaternion.LookRotation(direccionActual, Vector3.up);
-        Quaternion referenciaFinal = Quaternion.LookRotation(direccionObjetivo, Vector3.up);
-        float extension = direccionObjetivo.magnitude / direccionActual.magnitude;
-        escaleraExtendida.rotation = referenciaFinal * Quaternion.Inverse(referenciaInicial) * escaleraExtendida.rotation;
-        escaleraExtendida.localScale = escalaOriginalEscalera * extension;
-        cesta.rotation = vertical;
-        cesta.localScale = escalaOriginalCesta / extension;
-    }
-
     private static int IndiceAutobomba(string decision)
     {
         switch (decision)
@@ -649,6 +559,7 @@ public class DecisionsUIManager : MonoBehaviour
         ubicacionAutobombaAplicada = null;
         DecisionActualId = "";
         CancelarLlegadaAutoescala();
+        if (despliegueAutoescala != null) despliegueAutoescala.Reiniciar();
         misionActual = JsonUtility.FromJson<MissionData>(jsonText);
         mapaPasos.Clear();
         flagsEstado.Clear();
@@ -1058,14 +969,7 @@ public class DecisionsUIManager : MonoBehaviour
     private Vector3 PosicionJuntoAutoescala()
     {
         Vector3 punto = autoescala.transform.position + Vector3.right * 3.5f;
-        Renderer cabina = null;
-        if (autoescalaExtendida != null && autoescalaExtendida.gameObject.activeInHierarchy)
-            cabina = autoescalaExtendida.GetComponent<Renderer>();
-        else if (autoescalaPlegada != null)
-        {
-            Transform pieza = autoescalaPlegada.Find("Armature/Bone/cabina.001");
-            if (pieza != null) cabina = pieza.GetComponent<Renderer>();
-        }
+        Renderer cabina = despliegueAutoescala != null ? despliegueAutoescala.Cabina : null;
         if (cabina == null || !cabina.gameObject.activeInHierarchy) return punto;
 
         Bounds limites = cabina.bounds;
@@ -1235,6 +1139,7 @@ public class DecisionsUIManager : MonoBehaviour
 
         state.objectiveTitle = tituloObjectivoActual.text;
         state.objectiveDescription = textoObjetivoActual.text;
+        state.progresoDespliegueAutoescala = despliegueAutoescala != null ? despliegueAutoescala.Progreso : 0f;
         state.bomberoPrioridadesUsado = bomberoPrioridades != null && bomberoPrioridades.YaUsado;
         if (equipoInterior != null) equipoInterior.Guardar(state);
         OpenableElement ventanaD8 = ObtenerVentanaPasoOcho();
@@ -1325,7 +1230,10 @@ public class DecisionsUIManager : MonoBehaviour
         if (bombero != null) bombero.RestaurarUsado(state.bomberoConversacionUsado);
         RestaurarPolicias(state);
         if (equipoInterior != null) equipoInterior.Restaurar(state);
+        restaurandoDespliegue = true;
+        progresoDespliegueRestaurado = state.progresoDespliegueAutoescala;
         ActualizarElementosEscena();
+        restaurandoDespliegue = false;
         PosicionarEquiposPasoOcho();
 
         panelDecisiones.SetActive(false);

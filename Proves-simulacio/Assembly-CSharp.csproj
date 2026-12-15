@@ -68,6 +68,7 @@
     <Compile Include="Assets\Scripts\UIManager.cs" />
     <Compile Include="Assets\Scripts\ObjectiveTrigger.cs" />
     <Compile Include="Assets\Scripts\TimerController.cs" />
+    <Compile Include="Assets\Scripts\AutoescalaDeployment.cs" />
     <Compile Include="Assets\Scripts\DecisionsUIManager.cs" />
     <Compile Include="Assets\Scripts\DialogueData.cs" />
     <Compile Include="Assets\Scripts\ObjectiveGroup.cs" />
