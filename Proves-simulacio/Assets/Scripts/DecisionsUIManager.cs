@@ -509,7 +509,7 @@ public class DecisionsUIManager : MonoBehaviour
 
     private void SeleccionarDecision(DecisionData decision)
     {
-        Debug.Log("Bot�n pulsado: " + decision.decisionId);
+        Debug.Log("Botón pulsado: " + decision.decisionId);
         if (decision.effects != null)
         {
             foreach (EffectData efecto in decision.effects)
