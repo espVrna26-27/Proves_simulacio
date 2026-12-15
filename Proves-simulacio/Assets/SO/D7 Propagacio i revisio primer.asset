@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47a810ff782e5df47a6f2624fd2bc513, type: 3}
+  m_Name: D7 Propagacio i revisio primer
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  lines:
+  - speakerName: Cap
+    text: "Primer frenem la propagació i revisem l’edifici; després busquem i traiem les persones, apaguem el foc i traiem el fum."
+  - speakerName: Bomber
+    text: "Entesos, cap. Comunicaré aquest ordre als equips."

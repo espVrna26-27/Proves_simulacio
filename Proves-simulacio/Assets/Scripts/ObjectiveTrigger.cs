@@ -2,11 +2,8 @@ using UnityEngine;
 
 public class ObjectiveTrigger : MonoBehaviour
 {
-    [Tooltip("Déjalo vacío si este objeto pertenece a un ObjectiveGroup o a un ObjectiveOrderGroup")]
+    [Tooltip("Déjalo vacío si este objeto pertenece a un ObjectiveGroup")]
     public string decisionIdObjetivo;
-
-    [Tooltip("Márcalo si este objeto se reutiliza en secuencias de orden (no se desactivará al tocarlo)")]
-    public bool esParteDeOrden = false;
 
     [Tooltip("Mantiene el objeto visible al completar el objetivo.")]
     public bool conservarAlCompletar = false;
@@ -30,9 +27,7 @@ public class ObjectiveTrigger : MonoBehaviour
         if (ObjectiveMarker.CanShow() && DecisionsUIManager.Instance != null)
         {
             string decision = DecisionsUIManager.Instance.DecisionActualId;
-            if (esParteDeOrden && ObjectiveOrderGroup.Instance != null)
-                activo = ObjectiveOrderGroup.Instance.EsObjetivoActual(this);
-            else if (grupoPadre != null)
+            if (grupoPadre != null)
                 activo = grupoPadre.IsActiveDecision();
             else
                 activo = !string.IsNullOrEmpty(decision) && !string.IsNullOrEmpty(decisionIdObjetivo) &&
@@ -60,12 +55,14 @@ public class ObjectiveTrigger : MonoBehaviour
     {
         if (DecisionsUIManager.Instance != null && DecisionsUIManager.Instance.AutobombaEnMovimiento) return;
         if (requiereDialogo || gestionadoPorPolicia) return;
-        if (esParteDeOrden && other.CompareTag("Player") && ObjectiveOrderGroup.Instance != null)
+        if (AbrirDecisionAlTocar(other)) return;
+        if (other.CompareTag("Player") && DecisionsUIManager.Instance != null &&
+            DecisionsUIManager.Instance.equipoInterior != null &&
+            DecisionsUIManager.Instance.equipoInterior.EsPuntoDelRecorrido(this))
         {
-            ObjectiveOrderGroup.Instance.NotificarToque(this);
+            DecisionsUIManager.Instance.equipoInterior.CompletarPunto(this, other);
             return;
         }
-        if (AbrirDecisionAlTocar(other)) return;
 
         // El vehiculo puede cambiar de objetivo mientras el jugador ya esta dentro.
         // Los demas objetivos conservan su comportamiento de entrada unica.
@@ -93,10 +90,10 @@ public class ObjectiveTrigger : MonoBehaviour
         if (requiereDialogo || gestionadoPorPolicia) return;
         if (!other.CompareTag("Player")) return;
         if (DecisionsUIManager.Instance == null || AbrirDecisionAlTocar(other)) return;
-
-        if (esParteDeOrden && ObjectiveOrderGroup.Instance != null)
+        if (DecisionsUIManager.Instance.equipoInterior != null &&
+            DecisionsUIManager.Instance.equipoInterior.EsPuntoDelRecorrido(this))
         {
-            ObjectiveOrderGroup.Instance.NotificarToque(this);
+            DecisionsUIManager.Instance.equipoInterior.CompletarPunto(this, other);
             return;
         }
 
@@ -127,9 +124,22 @@ public class ObjectiveTrigger : MonoBehaviour
 
     public void CompletarDialogo()
     {
-        if (!requiereDialogo || !gameObject.activeInHierarchy || grupoPadre == null || !grupoPadre.IsActiveDecision()) return;
-        gameObject.SetActive(false);
-        grupoPadre.RegistrarPuntoCompletado();
+        if (!requiereDialogo || !gameObject.activeInHierarchy) return;
+        if (grupoPadre != null)
+        {
+            if (!grupoPadre.IsActiveDecision()) return;
+            gameObject.SetActive(false);
+            grupoPadre.RegistrarPuntoCompletado();
+            return;
+        }
+
+        DecisionsUIManager manager = DecisionsUIManager.Instance;
+        if (manager == null || string.IsNullOrEmpty(decisionIdObjetivo) ||
+            manager.DecisionActualId != decisionIdObjetivo) return;
+        if (manager.equipoInterior != null && manager.equipoInterior.IniciarRecorrido(decisionIdObjetivo, this)) return;
+        manager.RegistrarAccionDialogada(decisionIdObjetivo);
+        if (!conservarAlCompletar) gameObject.SetActive(false);
+        manager.AvanzarAlSiguientePaso();
     }
 }
 

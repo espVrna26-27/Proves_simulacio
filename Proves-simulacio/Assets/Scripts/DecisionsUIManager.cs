@@ -101,6 +101,7 @@ public class DecisionsUIManager : MonoBehaviour
     private Collider[] collidersJugador;
     private bool[] estadoCollidersJugador;
     public bool AutobombaEnMovimiento => viajeAutobomba != null;
+    public bool PartidaTerminada => endGamePanel != null && endGamePanel.activeSelf;
     private bool limitesAutoescalaPreparados;
     private bool limitesAutobombaPreparados;
     private Vector3 centroAutoescalaRelativo;
@@ -113,6 +114,13 @@ public class DecisionsUIManager : MonoBehaviour
     public OpenableElement ventanaVecino;
     [Tooltip("Bombero junto al que se comunican las ordenes de seguridad.")]
     public Transform bomberoSeguridad;
+    [Tooltip("Bomber a qui es comunica l’ordre de prioritats del PAI.")]
+    public DialogueTrigger bomberoPrioridades;
+    [Header("Pas 8: equips provisionals")]
+    public Transform bomberoAutoescalaD8;
+    public Transform bomberoAutobombaD8;
+    public InteriorTeamController equipoInterior;
+    private OpenableElement ventanaVentilacionD8;
     [Header("Criteris de seguretat")]
     public ObjectiveGroup grupoSeguridad;
     public ObjectiveTrigger accesoSeguridadDelante;
@@ -132,6 +140,7 @@ public class DecisionsUIManager : MonoBehaviour
     private string ubicacionAutobombaAplicada;
     private Renderer cabinaAutobomba;
     private Renderer distintivoPuertaAutobomba;
+    private HotZoneTrigger zonaCaliente;
 
     // Estado interno
     private MissionData misionActual;
@@ -156,6 +165,7 @@ public class DecisionsUIManager : MonoBehaviour
             return;
         }
         Instance = this;
+        zonaCaliente = FindFirstObjectByType<HotZoneTrigger>(FindObjectsInactive.Include);
         for (int i = 0; i < escalaPoliciaOriginal.Length; i++)
             if (policiasCalle != null && i < policiasCalle.Length && policiasCalle[i] != null)
                 escalaPoliciaOriginal[i] = policiasCalle[i].localScale;
@@ -224,7 +234,7 @@ public class DecisionsUIManager : MonoBehaviour
         ActualizarElementosEscena();
         BoxCollider puerta = autobomba.GetComponent<BoxCollider>();
         if (puerta != null && TryObtenerPuertaAutobomba(out Vector3 puntoPuerta))
-            puerta.center = autobomba.transform.InverseTransformPoint(puntoPuerta);
+            puerta.center = autobomba.transform.InverseTransformPoint(SituarFueraZonaCaliente(puntoPuerta, 2f));
         if (objetivoCompartido != null && objetivoCompartido.gameObject.activeSelf && pasoActual != null &&
             pasoActual.decisions != null && !string.IsNullOrEmpty(DecisionActualId))
         {
@@ -254,9 +264,7 @@ public class DecisionsUIManager : MonoBehaviour
         if (vecinoDecisionSeis != null)
         {
             bool mostrarVecino = StepActualId == "step_seguretat_inicial" ||
-                                 StepActualId == "step_victima_finestra" ||
-                                 (StepActualId == "step_emplacament_autoescala" &&
-                                  !string.IsNullOrEmpty(ObtenerDecisionDePaso("step_seguretat_inicial")));
+                                 StepActualId == "step_victima_finestra";
             if (vecinoDecisionSeis.activeSelf != mostrarVecino) vecinoDecisionSeis.SetActive(mostrarVecino);
         }
 
@@ -374,6 +382,8 @@ public class DecisionsUIManager : MonoBehaviour
             }
         }
         autobomba.transform.localPosition = destino;
+        if (jugadorViaje != null)
+            jugadorViaje.transform.position = SituarFueraZonaCaliente(jugadorViaje.transform.position, 2f);
         FinalizarViajeAutobomba();
         CompletarEstacionamiento(decisionViaje);
     }
@@ -388,7 +398,7 @@ public class DecisionsUIManager : MonoBehaviour
     private void CompletarEstacionamiento(string decision)
     {
         if (StepActualId == "step_emplacament_autobomba" && !string.IsNullOrEmpty(decision) &&
-            DecisionActualId == decision && pasoSiguienteId == "step_seguretat_inicial")
+            DecisionActualId == decision && pasoSiguienteId == "step_emplacament_autoescala")
             AvanzarAlSiguientePaso();
     }
 
@@ -643,7 +653,11 @@ public class DecisionsUIManager : MonoBehaviour
         mapaPasos.Clear();
         flagsEstado.Clear();
         decisionesPorPaso.Clear();
-        if (ObjectiveOrderGroup.Instance != null) ObjectiveOrderGroup.Instance.ResetearSecuencia();
+        if (bomberoPrioridades != null) bomberoPrioridades.RestaurarUsado(false);
+        if (equipoInterior != null) equipoInterior.Reiniciar();
+        ReiniciarDialogosPasoOcho();
+        OpenableElement ventanaD8 = ObtenerVentanaPasoOcho();
+        if (ventanaD8 != null) ventanaD8.SetOpen(false);
         if (vecinoConversacion != null) vecinoConversacion.RestaurarUsado(false);
         DialogueTrigger bombero = bomberoSeguridad != null ? bomberoSeguridad.GetComponent<DialogueTrigger>() : null;
         if (bombero != null) bombero.RestaurarUsado(false);
@@ -760,14 +774,11 @@ public class DecisionsUIManager : MonoBehaviour
         // Prepara el vehiculo antes de colocar y activar el siguiente punto de contacto.
         ActualizarElementosEscena();
         ActualizarObjetivosDeDecision(pasoActual, DecisionActualId);
+        PosicionarEquiposPasoOcho();
+        if (pasoActual.stepId == "step_valoracio_treball_interior" && equipoInterior != null) equipoInterior.PrepararDecision();
         if (pasoActual.stepId == "step_seguretat_inicial") PrepararObjetivosSeguridad(DecisionActualId);
-        if (ObjectiveOrderGroup.Instance != null)
-        {
-            if (pasoActual.stepId == "step_definir_pai")
-                ObjectiveOrderGroup.Instance.PrepararSecuencia(DecisionActualId);
-            else
-                ObjectiveOrderGroup.Instance.ResetearSecuencia();
-        }
+        if (pasoActual.stepId == "step_definir_pai" && textoObjetivoActual != null)
+            textoObjetivoActual.text = "Parla amb el bomber per comunicar-li l’ordre de prioritats";
         if (objetivoCompartido != null)
         {
             objetivoCompartido.gameObject.SetActive(false);
@@ -1031,7 +1042,16 @@ public class DecisionsUIManager : MonoBehaviour
                       (decision.decisionId == "d6_rescat_escala_interior" ? 5f : 0f);
             mundo.z = vecinoDecisionSeis.transform.position.z - 4f;
         }
+        if (paso.stepId == "step_emplacament_autoescala" || paso.stepId == "step_seguretat_inicial" ||
+            paso.stepId == "step_victima_finestra")
+            mundo = SituarFueraZonaCaliente(mundo, 1.5f);
         return padre != null ? padre.InverseTransformPoint(mundo) : mundo;
+    }
+
+    // Los objetivos previos se mantienen fuera del radi i del interior.
+    private Vector3 SituarFueraZonaCaliente(Vector3 punto, float margen)
+    {
+        return zonaCaliente != null ? zonaCaliente.PuntoExterior(punto, margen) : punto;
     }
 
     // Selecciona un lateral de la cabina de la autoescala alejado de la autobomba.
@@ -1057,6 +1077,26 @@ public class DecisionsUIManager : MonoBehaviour
         return punto;
     }
 
+    // Se llama al elegir la decision o restaurar el checkpoint.
+    private void PosicionarEquiposPasoOcho()
+    {
+        if (StepActualId != "step_valoracio_treball_interior") return;
+        if (DecisionActualId == "d8_obrir_finestres_aea" && bomberoAutoescalaD8 != null &&
+            autoescala != null && autoescala.activeInHierarchy)
+        {
+            Vector3 posicion = PosicionJuntoAutoescala();
+            if (bomberoSeguridad != null) posicion.y = bomberoSeguridad.position.y;
+            bomberoAutoescalaD8.position = SituarFueraZonaCaliente(posicion, 3f);
+        }
+        if (DecisionActualId == "d8_atac_defensiu_esperar" && bomberoAutobombaD8 != null &&
+            TryObtenerPuertaAutobomba(out Vector3 puerta))
+        {
+            puerta.x -= 2f;
+            if (bomberoSeguridad != null) puerta.y = bomberoSeguridad.position.y;
+            bomberoAutobombaD8.position = SituarFueraZonaCaliente(puerta, 3f);
+        }
+    }
+
     private void ActualizarObjetivosDeDecision(StepData paso, string decisionSeleccionada)
     {
         if (paso == null || paso.decisions == null) return;
@@ -1080,7 +1120,7 @@ public class DecisionsUIManager : MonoBehaviour
 
         foreach (ObjectiveTrigger punto in puntos)
         {
-            if (punto.esParteDeOrden || punto.grupoPadre != null || punto.GetComponentInParent<ObjectiveGroup>(true) != null) continue;
+            if (punto.grupoPadre != null || punto.GetComponentInParent<ObjectiveGroup>(true) != null) continue;
             string id = punto.decisionIdObjetivo?.Trim();
             if (!string.IsNullOrEmpty(id) && decisionesDelPaso.Contains(id))
                 punto.gameObject.SetActive(id == decisionSeleccionada.Trim());
@@ -1105,15 +1145,52 @@ public class DecisionsUIManager : MonoBehaviour
             if (textoObjetivoActual != null)
                 textoObjetivoActual.text = "Col\u00b7loca l'autobomba per poder usar l'hidrant";
         }
+        else if (StepActualId == "step_valoracio_treball_interior")
+        {
+            if (equipoInterior != null) equipoInterior.Reiniciar();
+            ReiniciarDialogosPasoOcho();
+            if (tituloObjectivoActual != null && mapaPasos.TryGetValue(StepActualId, out StepData pasoInterior))
+                tituloObjectivoActual.text = pasoInterior.objectiveTitle;
+            if (textoObjetivoActual != null)
+                textoObjetivoActual.text = "Ves al punt de valoraci\u00f3 fora del radi de seguretat";
+        }
         else if (StepActualId == "step_emplacament_autoescala" ||
                  StepActualId == "step_seguretat_inicial" || StepActualId == "step_victima_finestra" ||
-                 StepActualId == "step_definir_pai")
+                 StepActualId == "step_definir_pai" || StepActualId == "step_entrada_zona_calenta")
         {
             AbrirDecisionPendiente();
         }
         else if (textoObjetivoActual != null)
         {
             textoObjetivoActual.text = "Parla amb el responsable per continuar";
+        }
+    }
+
+    private OpenableElement ObtenerVentanaPasoOcho()
+    {
+        if (ventanaVentilacionD8 != null) return ventanaVentilacionD8;
+        GameObject edificio = GameObject.Find("Edifici");
+        Transform ventana = edificio != null
+            ? edificio.transform.Find("Apartaments/Planta 3/Apartament 1/Finestra petita lateral") : null;
+        if (ventana != null) ventanaVentilacionD8 = ventana.GetComponent<OpenableElement>();
+        return ventanaVentilacionD8;
+    }
+
+    public void RegistrarAccionDialogada(string decisionId)
+    {
+        if (StepActualId != "step_valoracio_treball_interior" || decisionId != "d8_obrir_finestres_aea") return;
+        OpenableElement ventana = ObtenerVentanaPasoOcho();
+        if (ventana != null) ventana.SetOpen(true);
+        else Debug.LogWarning("No se ha encontrado la ventana provisional del paso 8.", this);
+    }
+
+    private void ReiniciarDialogosPasoOcho()
+    {
+        foreach (DialogueTrigger dialogo in FindObjectsByType<DialogueTrigger>(FindObjectsInactive.Include))
+        {
+            if (dialogo.stepIdRequerido != "step_valoracio_treball_interior") continue;
+            dialogo.RestaurarUsado(false);
+            dialogo.gameObject.SetActive(false);
         }
     }
 
@@ -1158,12 +1235,10 @@ public class DecisionsUIManager : MonoBehaviour
 
         state.objectiveTitle = tituloObjectivoActual.text;
         state.objectiveDescription = textoObjetivoActual.text;
-        if (ObjectiveOrderGroup.Instance != null)
-        {
-            state.ordenDecisionId = ObjectiveOrderGroup.Instance.DecisionRastreada;
-            state.ordenCompletados = ObjectiveOrderGroup.Instance.PuntosCompletados;
-            state.ordenTextoBase = ObjectiveOrderGroup.Instance.TextoBaseObjetivo;
-        }
+        state.bomberoPrioridadesUsado = bomberoPrioridades != null && bomberoPrioridades.YaUsado;
+        if (equipoInterior != null) equipoInterior.Guardar(state);
+        OpenableElement ventanaD8 = ObtenerVentanaPasoOcho();
+        state.ventanaD8Abierta = ventanaD8 != null && ventanaD8.IsOpen;
         state.vecinoConversacionUsado = vecinoConversacion != null && vecinoConversacion.YaUsado;
         DialogueTrigger bombero = bomberoSeguridad != null ? bomberoSeguridad.GetComponent<DialogueTrigger>() : null;
         state.bomberoConversacionUsado = bombero != null && bombero.YaUsado;
@@ -1239,8 +1314,9 @@ public class DecisionsUIManager : MonoBehaviour
         // Recuperamos el HUD
         tituloObjectivoActual.text = state.objectiveTitle;
         textoObjetivoActual.text = state.objectiveDescription;
-        if (ObjectiveOrderGroup.Instance != null)
-            ObjectiveOrderGroup.Instance.PrepararSecuencia(state.ordenDecisionId, state.ordenCompletados, state.ordenTextoBase);
+        if (bomberoPrioridades != null) bomberoPrioridades.RestaurarUsado(state.bomberoPrioridadesUsado);
+        OpenableElement ventanaD8 = ObtenerVentanaPasoOcho();
+        if (ventanaD8 != null) ventanaD8.SetOpen(state.ventanaD8Abierta);
         if (StepActualId == "step_seguretat_inicial" && !string.IsNullOrEmpty(DecisionActualId))
             PrepararObjetivosSeguridad(DecisionActualId);
         else if (grupoSeguridad != null) grupoSeguridad.SetActivo(false);
@@ -1248,7 +1324,9 @@ public class DecisionsUIManager : MonoBehaviour
         DialogueTrigger bombero = bomberoSeguridad != null ? bomberoSeguridad.GetComponent<DialogueTrigger>() : null;
         if (bombero != null) bombero.RestaurarUsado(state.bomberoConversacionUsado);
         RestaurarPolicias(state);
+        if (equipoInterior != null) equipoInterior.Restaurar(state);
         ActualizarElementosEscena();
+        PosicionarEquiposPasoOcho();
 
         panelDecisiones.SetActive(false);
         columnaObjetivo.SetActive(true);
@@ -1262,6 +1340,11 @@ public class DecisionsUIManager : MonoBehaviour
         PlayerController.Instance.RespawnAction.Enable();
 
         Debug.Log("Misi�n y paso del checkpoint restaurados: " + state.missionId + " / " + state.stepId);
+    }
+
+    public void PerderPorEntrarSolo()
+    {
+        if (!PartidaTerminada) EndGame();
     }
 
     private void EndGame()
