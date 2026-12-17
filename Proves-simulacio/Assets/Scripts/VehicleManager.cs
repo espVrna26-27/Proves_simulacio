@@ -66,6 +66,21 @@ public class VehicleManager : MonoBehaviour
             return;
         }
 
+        PrepararJugadorParaViaje();
+        viajeAutobomba = StartCoroutine(MoverAutobomba(inicio, destinoLocal));
+    }
+
+    internal void PrepararVistaInicial(Vector3 destinoReferencia)
+    {
+        CancelarViajeAutobomba();
+        manager.autobomba.SetActive(true);
+        manager.autobomba.transform.localPosition = destinoReferencia -
+            Vector3.forward * Mathf.Max(0f, manager.distanciaEntradaAutobomba);
+        PrepararJugadorParaViaje();
+    }
+
+    private void PrepararJugadorParaViaje()
+    {
         jugadorViaje = PlayerController.Instance;
         if (jugadorViaje != null)
         {
@@ -102,7 +117,6 @@ public class VehicleManager : MonoBehaviour
                 camaraViaje.rotation = Quaternion.LookRotation(Vector3.forward, Vector3.up);
             }
         }
-        viajeAutobomba = StartCoroutine(MoverAutobomba(inicio, destinoLocal));
     }
 
     private IEnumerator MoverAutobomba(Vector3 inicio, Vector3 destino)
@@ -146,9 +160,9 @@ public class VehicleManager : MonoBehaviour
 
     internal void CancelarViajeAutobomba()
     {
-        if (viajeAutobomba == null) return;
-        StopCoroutine(viajeAutobomba);
-        FinalizarViajeAutobomba();
+        if (viajeAutobomba != null) StopCoroutine(viajeAutobomba);
+        if (viajeAutobomba != null || jugadorViaje != null || camaraViaje != null)
+            FinalizarViajeAutobomba();
     }
 
     private void FinalizarViajeAutobomba()

@@ -3,12 +3,20 @@
   "WorkspaceRootPath": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|c:\\users\\hwl\\downloads\\espvrna\\proves-simulacio\\assets\\scripts\\autoescaladeployment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\autoescaladeployment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|c:\\users\\hwl\\downloads\\espvrna\\proves-simulacio\\assets\\scripts\\decisionsuimanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\decisionsuimanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|c:\\users\\hwl\\downloads\\espvrna\\proves-simulacio\\assets\\scripts\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|c:\\users\\hwl\\downloads\\espvrna\\proves-simulacio\\assets\\scripts\\missiondata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\missiondata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\assets\\scripts\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\assets\\scripts\\autoescaladeployment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\autoescaladeployment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\assets\\scripts\\uimanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -55,10 +63,6 @@
       "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\missionmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\assets\\scripts\\missiondata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\missiondata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\assets\\scripts\\vehiclemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{9EDD190F-0F27-516F-393F-59B972557CE1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\vehiclemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -83,6 +87,19 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "DecisionsUIManager.cs",
+              "DocumentMoniker": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\DecisionsUIManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\DecisionsUIManager.cs",
+              "ToolTip": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\DecisionsUIManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\DecisionsUIManager.cs",
+              "ViewState": "AgIAAMwDAAAAAAAAAAAgwOADAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T12:18:37.833Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "AutoescalaDeployment.cs",
               "DocumentMoniker": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\AutoescalaDeployment.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\AutoescalaDeployment.cs",
@@ -90,12 +107,11 @@
               "RelativeToolTip": "Assets\\Scripts\\AutoescalaDeployment.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T11:29:27.981Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-17T11:29:27.981Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "UIManager.cs",
               "DocumentMoniker": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\UIManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UIManager.cs",
@@ -107,7 +123,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
               "Title": "TimerController.cs",
               "DocumentMoniker": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\TimerController.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\TimerController.cs",
@@ -119,7 +135,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 7,
               "Title": "PlayerInteraction.cs",
               "DocumentMoniker": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\PlayerInteraction.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\PlayerInteraction.cs",
@@ -131,7 +147,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 8,
               "Title": "PlayerController.cs",
               "DocumentMoniker": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\PlayerController.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\PlayerController.cs",
@@ -143,7 +159,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 9,
               "Title": "OpenableElement.cs",
               "DocumentMoniker": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\OpenableElement.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\OpenableElement.cs",
@@ -155,7 +171,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 10,
               "Title": "ObjectiveTrigger.cs",
               "DocumentMoniker": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\ObjectiveTrigger.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ObjectiveTrigger.cs",
@@ -167,7 +183,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 11,
               "Title": "HotZoneTrigger.cs",
               "DocumentMoniker": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\HotZoneTrigger.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\HotZoneTrigger.cs",
@@ -179,7 +195,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 12,
               "Title": "DialogueTrigger.cs",
               "DocumentMoniker": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\DialogueTrigger.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\DialogueTrigger.cs",
@@ -191,7 +207,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 13,
               "Title": "DialogueManager.cs",
               "DocumentMoniker": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\DialogueManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\DialogueManager.cs",
@@ -203,20 +219,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "GameManager.cs",
               "DocumentMoniker": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\GameManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\GameManager.cs",
               "ToolTip": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\GameManager.cs",
               "RelativeToolTip": "Assets\\Scripts\\GameManager.cs",
-              "ViewState": "AgIAAFQAAAAAAAAAAAAmwAsAAAAbAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAABiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T09:34:24.241Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-17T09:34:24.241Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 15,
               "Title": "VehicleManager.cs",
               "DocumentMoniker": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\VehicleManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\VehicleManager.cs",
@@ -228,7 +243,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 1,
               "Title": "MissionData.cs",
               "DocumentMoniker": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\MissionData.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\MissionData.cs",
@@ -236,11 +251,12 @@
               "RelativeToolTip": "Assets\\Scripts\\MissionData.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T09:00:10.656Z"
+              "WhenOpened": "2026-12-17T09:00:10.656Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 14,
               "Title": "MissionManager.cs",
               "DocumentMoniker": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\MissionManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\MissionManager.cs",
@@ -252,7 +268,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 16,
               "Title": "MissionUIManager.cs",
               "DocumentMoniker": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\MissionUIManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\MissionUIManager.cs",
@@ -264,7 +280,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 6,
               "Title": "PoliceManager.cs",
               "DocumentMoniker": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\PoliceManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\PoliceManager.cs",
@@ -276,7 +292,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 17,
               "Title": "CheckpointManager.cs",
               "DocumentMoniker": "C:\\Users\\hwl\\Downloads\\espVrna\\Proves-simulacio\\Assets\\Scripts\\CheckpointManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\CheckpointManager.cs",

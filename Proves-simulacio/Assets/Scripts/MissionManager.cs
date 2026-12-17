@@ -45,9 +45,11 @@ public class MissionManager : MonoBehaviour
 
     [Header("Trajecte de l'autobomba")]
     [SerializeField] internal float duracionViajeAutobomba = 3f;
-    [SerializeField] internal float distanciaEntradaAutobomba = 15f;
+    [SerializeField] internal float distanciaEntradaAutobomba = 30f;
 
     internal bool saltarMovimientoAlRestaurar;
+    private Coroutine presentacionInicial;
+    private bool mostrandoVistaInicial;
 
     public bool AutobombaEnMovimiento => vehicleManager != null && vehicleManager.AutobombaEnMovimiento;
 
@@ -137,8 +139,10 @@ public class MissionManager : MonoBehaviour
             accesoSeguridadDelante, accesoSeguridadDetras, velocidadPolicia);
     }
 
-    void Start()
+    IEnumerator Start()
     {
+        // El jugador inicializa primero la altura y la camara originales.
+        yield return null;
         if (archivoJson != null)
         {
             IniciarMision(archivoJson.text);
@@ -151,6 +155,7 @@ public class MissionManager : MonoBehaviour
 
     private void Update()
     {
+        if (misionActual == null || mostrandoVistaInicial) return;
         if (autobomba == null || posicionesInicio == null || posicionesInicio.Length != 4 || posicionesEmplazamiento == null || posicionesEmplazamiento.Length != 4)
         {
             ActualizarElementosEscena();
@@ -167,6 +172,14 @@ public class MissionManager : MonoBehaviour
 
         if (indice < 0)
         {
+            // Conserva la cabina visible mientras se presenta la primera decision.
+            if (StepActualId == "step_arribada_vivenda" && panelDecisiones != null &&
+                panelDecisiones.activeInHierarchy && autobomba.activeSelf)
+            {
+                ActualizarElementosEscena();
+                return;
+            }
+
             if (autobomba.activeSelf) autobomba.SetActive(false);
 
             saltarMovimientoAlRestaurar = false;
@@ -290,6 +303,9 @@ public class MissionManager : MonoBehaviour
 
     public void IniciarMision(string jsonText)
     {
+        if (presentacionInicial != null) StopCoroutine(presentacionInicial);
+        presentacionInicial = null;
+        mostrandoVistaInicial = false;
         vehicleManager.CancelarViajeAutobomba();
         policiaManager.ReiniciarPolicias();
         saltarMovimientoAlRestaurar = false;
@@ -329,6 +345,29 @@ public class MissionManager : MonoBehaviour
         if (textoObjetivoActual != null)
             textoObjetivoActual.text = "";
 
+        if (misionActual.entry == "step_arribada_vivenda" && autobomba != null &&
+            posicionesInicio != null && posicionesInicio.Length > 0 && PlayerController.Instance != null)
+        {
+            vehicleManager.PrepararVistaInicial(posicionesInicio[0]);
+            presentacionInicial = StartCoroutine(MostrarDecisionTrasVistaInicial());
+        }
+        else
+        {
+            MostrarPaso(misionActual.entry);
+            ActualizarElementosEscena();
+        }
+    }
+
+    private IEnumerator MostrarDecisionTrasVistaInicial()
+    {
+        mostrandoVistaInicial = true;
+        panelDecisiones.SetActive(false);
+        columnaObjetivo.SetActive(false);
+        gameManager.BloquearAcciones();
+        Cursor.visible = false;
+        yield return new WaitForSecondsRealtime(1f);
+        mostrandoVistaInicial = false;
+        presentacionInicial = null;
         MostrarPaso(misionActual.entry);
         ActualizarElementosEscena();
     }

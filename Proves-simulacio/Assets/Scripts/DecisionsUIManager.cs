@@ -1,9 +1,10 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.AI;
+
 
 [System.Serializable]
 public class MissionData
@@ -15,6 +16,7 @@ public class MissionData
     public List<StepData> steps;
 }
 
+
 [System.Serializable]
 public class StepData
 {
@@ -25,6 +27,7 @@ public class StepData
     public List<string> activate;
     public List<DecisionData> decisions;
 }
+
 
 [System.Serializable]
 public class DecisionData
@@ -41,6 +44,7 @@ public class DecisionData
     public Vector3 posicioObjectiu;
 }
 
+
 [System.Serializable]
 public class EffectData
 {
@@ -48,10 +52,12 @@ public class EffectData
     public bool value;
 }
 
+
 public class DecisionsUIManager : MonoBehaviour
 {
     [Header("Archivo JSON")]
     public TextAsset archivoJson;
+
 
     [Header("Decisions Panel")]
     public GameObject panelDecisiones;
@@ -59,10 +65,13 @@ public class DecisionsUIManager : MonoBehaviour
     public TextMeshProUGUI descriptionText;
     public Button[] decisionButtons;
 
+
     [Header("Objective HUD")]
     public GameObject columnaObjetivo;
     public TextMeshProUGUI tituloObjectivoActual;
     public TextMeshProUGUI textoObjetivoActual;
+
+
 
 
     [Header("Objetivos reutilizables")]
@@ -85,12 +94,14 @@ public class DecisionsUIManager : MonoBehaviour
     [SerializeField] private float margenCestaVentana = 0.6f;
     private bool modeloAutoescalaPreparado;
 
+
     [Header("Arribada de l'autoescala")]
     [Tooltip("Durada de l'arribada en segons.")]
     [SerializeField] private float duracionLlegadaAutoescala = 3f;
     [Tooltip("Distancia inicial al llarg del carrer.")]
     [SerializeField] private float distanciaLlegadaAutoescala = 15f;
     private Coroutine llegadaAutoescala;
+
 
     [Header("Trajecte de l'autobomba")]
     [SerializeField] private float duracionViajeAutobomba = 3f;
@@ -120,11 +131,13 @@ public class DecisionsUIManager : MonoBehaviour
     [Tooltip("Bomber a qui es comunica l’ordre de prioritats del PAI.")]
     public DialogueTrigger bomberoPrioridades;
 
+
     [Header("Pas 8: equips provisionals")]
     public Transform bomberoAutoescalaD8;
     public Transform bomberoAutobombaD8;
     public InteriorTeamController equipoInterior;
     private OpenableElement ventanaVentilacionD8;
+
 
     [Header("Criteris de seguretat")]
     public ObjectiveGroup grupoSeguridad;
@@ -132,6 +145,7 @@ public class DecisionsUIManager : MonoBehaviour
     public ObjectiveTrigger accesoSeguridadDetras;
     public ObjectiveTrigger ordenSuministros;
     public GameObject bomberoSuministros;
+
 
     [Header("Policia provisional")]
     public GameObject cochePolicia;
@@ -148,16 +162,21 @@ public class DecisionsUIManager : MonoBehaviour
     private Renderer distintivoPuertaAutobomba;
     private HotZoneTrigger zonaCaliente;
 
+
     [Header("Rutas NavMesh de la policía")]
     [SerializeField] private Transform[] salidasPolicia = new Transform[2];
+
 
     [SerializeField] private Transform[] rutaPoliciaDelante;
     [SerializeField] private Transform[] rutaPoliciaDetras;
 
+
     [SerializeField] private Transform[] modelosPolicia = new Transform[2];
+
 
     [Range(0.1f, 1f)]
     [SerializeField] private float escalaInicialPolicia = 0.45f;
+
 
     // Estado interno
     private MissionData misionActual;
@@ -169,10 +188,13 @@ public class DecisionsUIManager : MonoBehaviour
     public string DecisionActualId { get; private set; }
     public string StepActualId { get; private set; }
 
+
     public static DecisionsUIManager Instance { get; private set; }
+
 
     [Header("End Game")]
     [SerializeField] private GameObject endGamePanel;
+
 
     void Awake()
     {
@@ -192,6 +214,7 @@ public class DecisionsUIManager : MonoBehaviour
         }
     }
 
+
     void Start()
     {
         if (archivoJson != null)
@@ -205,6 +228,8 @@ public class DecisionsUIManager : MonoBehaviour
     }
 
 
+
+
     private void Update()
     {
         if (autobomba == null || posicionesInicio == null || posicionesInicio.Length != 4 ||
@@ -213,6 +238,7 @@ public class DecisionsUIManager : MonoBehaviour
             ActualizarElementosEscena();
             return;
         }
+
 
         bool inicio = (StepActualId == "step_arribada_vivenda" && !string.IsNullOrEmpty(DecisionActualId) &&
                        panelDecisiones != null && !panelDecisiones.activeInHierarchy) ||
@@ -265,6 +291,7 @@ public class DecisionsUIManager : MonoBehaviour
         }
     }
 
+
     private void ActualizarElementosEscena()
     {
         bool pasoInicialCompletado = !string.IsNullOrEmpty(StepActualId) &&
@@ -275,12 +302,14 @@ public class DecisionsUIManager : MonoBehaviour
         if (vecinoConversacion != null && vecinoConversacion.gameObject.activeSelf != pasoInicialCompletado)
             vecinoConversacion.gameObject.SetActive(pasoInicialCompletado);
 
+
         if (bomberoSuministros != null)
         {
             bool mostrarBombero = StepActualId == "step_seguretat_inicial" &&
                                   !string.IsNullOrEmpty(DecisionActualId) && DecisionActualId != "d5_gas_companyia";
             if (bomberoSuministros.activeSelf != mostrarBombero) bomberoSuministros.SetActive(mostrarBombero);
         }
+
 
         if (vecinoDecisionSeis != null)
         {
@@ -289,15 +318,18 @@ public class DecisionsUIManager : MonoBehaviour
             if (vecinoDecisionSeis.activeSelf != mostrarVecino) vecinoDecisionSeis.SetActive(mostrarVecino);
         }
 
+
         if (autoescala == null) return;
         string decision = ObtenerDecisionDePaso("step_emplacament_autoescala");
         DecisionData ubicacion = null;
         if (!string.IsNullOrEmpty(decision) && mapaPasos.TryGetValue("step_emplacament_autoescala", out StepData paso) && paso.decisions != null)
             ubicacion = paso.decisions.Find(d => d.decisionId == decision && d.teObjectiu);
 
+
         bool mostrarAutoescala = ubicacion != null;
         if (mostrarAutoescala && llegadaAutoescala == null)
         {
+
             autoescala.transform.localPosition = ubicacion.posicioObjectiu;
             if (decision == "d4_aea_costat_autobomba" && autobomba != null && autobomba.activeInHierarchy)
             {
@@ -312,15 +344,18 @@ public class DecisionsUIManager : MonoBehaviour
         if (!mostrarAutoescala || modeloAutoescala == null) return;
         if (llegadaAutoescala != null) return;
 
+
         if (!modeloAutoescalaPreparado) PrepararModeloAutoescala();
         if (!modeloAutoescalaPreparado) return;
         SepararVehiculosSiEsNecesario(decision);
+
 
         bool rescate = ObtenerDecisionDePaso("step_victima_finestra") == "d6_rescat_immediat_aea";
         if (autoescalaPlegada.gameObject.activeSelf == rescate) autoescalaPlegada.gameObject.SetActive(!rescate);
         if (autoescalaExtendida.gameObject.activeSelf != rescate) autoescalaExtendida.gameObject.SetActive(rescate);
         if (rescate && vecinoDecisionSeis != null) AjustarEscaleraAlVecino();
     }
+
 
     // Se llama al cambiar de paso o restaurar un checkpoint; no se consulta cada frame.
     private void ActualizarVentanaVecino()
@@ -331,6 +366,7 @@ public class DecisionsUIManager : MonoBehaviour
         if (pasoActualIndice < 0 || pasoSeguridadIndice < 0) return;
         ventanaVecino.SetOpen(pasoActualIndice >= pasoSeguridadIndice);
     }
+
 
     private void IniciarViajeAutobomba(Vector3 destinoLocal, bool primeraLlegada)
     {
@@ -344,6 +380,7 @@ public class DecisionsUIManager : MonoBehaviour
                 viajeAutobomba = StartCoroutine(CompletarEstacionamientoSinMovimiento(DecisionActualId));
             return;
         }
+
 
         jugadorViaje = PlayerController.Instance;
         if (jugadorViaje != null)
@@ -384,6 +421,7 @@ public class DecisionsUIManager : MonoBehaviour
         viajeAutobomba = StartCoroutine(MoverAutobomba(inicio, destinoLocal));
     }
 
+
     private IEnumerator MoverAutobomba(Vector3 inicio, Vector3 destino)
     {
         string decisionViaje = DecisionActualId;
@@ -409,12 +447,14 @@ public class DecisionsUIManager : MonoBehaviour
         CompletarEstacionamiento(decisionViaje);
     }
 
+
     private IEnumerator CompletarEstacionamientoSinMovimiento(string decision)
     {
         yield return null;
         viajeAutobomba = null;
         CompletarEstacionamiento(decision);
     }
+
 
     private void CompletarEstacionamiento(string decision)
     {
@@ -423,12 +463,14 @@ public class DecisionsUIManager : MonoBehaviour
             AvanzarAlSiguientePaso();
     }
 
+
     private void CancelarViajeAutobomba()
     {
         if (viajeAutobomba == null) return;
         StopCoroutine(viajeAutobomba);
         FinalizarViajeAutobomba();
     }
+
 
     private void FinalizarViajeAutobomba()
     {
@@ -449,6 +491,7 @@ public class DecisionsUIManager : MonoBehaviour
         viajeAutobomba = null;
     }
 
+
     private void IniciarLlegadaAutoescala()
     {
         if (autoescala == null || !autoescala.activeInHierarchy) return;
@@ -463,6 +506,7 @@ public class DecisionsUIManager : MonoBehaviour
         autoescala.transform.position = inicio;
         llegadaAutoescala = StartCoroutine(MoverAutoescala(inicio, destino));
     }
+
 
     private IEnumerator MoverAutoescala(Vector3 inicio, Vector3 destino)
     {
@@ -482,6 +526,7 @@ public class DecisionsUIManager : MonoBehaviour
         RestaurarObjetivoLlegada();
     }
 
+
     private void CancelarLlegadaAutoescala()
     {
         if (llegadaAutoescala == null) return;
@@ -489,6 +534,7 @@ public class DecisionsUIManager : MonoBehaviour
         llegadaAutoescala = null;
         RestaurarObjetivoLlegada();
     }
+
 
     private void RestaurarObjetivoLlegada()
     {
@@ -498,6 +544,7 @@ public class DecisionsUIManager : MonoBehaviour
         objetivoCompartido.enabled = true;
     }
 
+
     private void OnEnable()
     {
         if (StepActualId != "step_seguretat_inicial" || DecisionActualId != "d5_seguretat_completa" || !PoliciaDisponible()) return;
@@ -506,12 +553,14 @@ public class DecisionsUIManager : MonoBehaviour
                 rutasPolicia[i] = StartCoroutine(MoverPolicia(i));
     }
 
+
     private void OnDisable()
     {
         DetenerPolicias();
         CancelarViajeAutobomba();
         CancelarLlegadaAutoescala();
     }
+
 
     private void PrepararModeloAutoescala()
     {
@@ -528,9 +577,11 @@ public class DecisionsUIManager : MonoBehaviour
         cestaExtendida = cesta.GetComponent<Renderer>();
         if (cabinaNormal == null || cabinaAbierta == null || cestaExtendida == null) return;
 
+
         foreach (Transform hijo in modelo)
             hijo.gameObject.SetActive(hijo == autoescalaPlegada || hijo == autoescalaExtendida);
         foreach (Animator animator in modelo.GetComponentsInChildren<Animator>(true)) animator.enabled = false;
+
 
         // Las dos versiones del FBX estan desplazadas; alineamos las cabinas.
         Vector3 diferencia = cabinaNormal.bounds.center - cabinaAbierta.bounds.center;
@@ -569,6 +620,7 @@ public class DecisionsUIManager : MonoBehaviour
         modeloAutoescalaPreparado = true;
     }
 
+
     // Mide el modelo visual, no el collider pequeno de interaccion de la puerta.
     private static bool TryObtenerLimites(Transform raiz, out Bounds limites)
     {
@@ -583,6 +635,7 @@ public class DecisionsUIManager : MonoBehaviour
         return encontrado;
     }
 
+
     private void SepararVehiculosSiEsNecesario(string decisionAutoescala)
     {
         if (!limitesAutoescalaPreparados || autobomba == null || !autobomba.activeInHierarchy) return;
@@ -594,17 +647,21 @@ public class DecisionsUIManager : MonoBehaviour
         }
         if (!limitesAutobombaPreparados) return;
 
+
         Vector3 centroBomba = autobomba.transform.position + centroAutobombaRelativo;
         Vector3 centroEscala = autoescala.transform.position + centroAutoescalaRelativo;
         float distanciaX = Mathf.Abs(centroEscala.x - centroBomba.x) - extensionAutoescala.x - extensionAutobomba.x;
+
         float distanciaZ = Mathf.Abs(centroEscala.z - centroBomba.z) - extensionAutoescala.z - extensionAutobomba.z;
         // La opcion de aparcar al lado sigue siendo cercana, pero deja un paso libre.
         float margen = decisionAutoescala == "d4_aea_costat_autobomba" ? 1.2f : 3f;
         if (distanciaX >= margen || distanciaZ >= margen) return;
 
+
         float direccion = centroEscala.z <= centroBomba.z ? -1f : 1f;
         autoescala.transform.position += Vector3.forward * (direccion * (margen - distanciaZ));
     }
+
 
     private void AjustarEscaleraAlVecino()
     {
@@ -614,11 +671,13 @@ public class DecisionsUIManager : MonoBehaviour
         cesta.localRotation = rotacionOriginalCesta;
         cesta.localScale = escalaOriginalCesta;
 
+
         float paredX = ventanaVecino != null ? ventanaVecino.transform.position.x : vecinoDecisionSeis.transform.position.x;
         float ventanaZ = ventanaVecino != null ? ventanaVecino.transform.position.z : vecinoDecisionSeis.transform.position.z;
         Vector3 origen = escaleraExtendida.position;
         Vector3 direccionActual = cesta.position - origen;
         if (direccionActual.sqrMagnitude < 0.0001f) return;
+
 
         // Orienta la cesta hacia la ventana manteniendo su suelo horizontal.
         Quaternion vertical = cesta.rotation;
@@ -640,6 +699,7 @@ public class DecisionsUIManager : MonoBehaviour
         direccionObjetivo = centroFinal - (cestaExtendida.bounds.center - cesta.position) - origen;
         if (direccionObjetivo.sqrMagnitude < 0.0001f) return;
 
+
         // Dos referencias con el mismo eje vertical evitan el giro lateral de la escalera.
         Quaternion referenciaInicial = Quaternion.LookRotation(direccionActual, Vector3.up);
         Quaternion referenciaFinal = Quaternion.LookRotation(direccionObjetivo, Vector3.up);
@@ -649,6 +709,7 @@ public class DecisionsUIManager : MonoBehaviour
         cesta.rotation = vertical;
         cesta.localScale = escalaOriginalCesta / extension;
     }
+
 
     private static int IndiceAutobomba(string decision)
     {
@@ -661,6 +722,7 @@ public class DecisionsUIManager : MonoBehaviour
             default: return -1;
         }
     }
+
 
     public void IniciarMision(string jsonText)
     {
@@ -688,6 +750,7 @@ public class DecisionsUIManager : MonoBehaviour
             dialogoSuministros.RestaurarUsado(false);
         if (objetivoCompartido != null) objetivoCompartido.gameObject.SetActive(false);
 
+
         foreach (StepData step in misionActual.steps)
         {
             if (!mapaPasos.ContainsKey(step.stepId))
@@ -696,15 +759,19 @@ public class DecisionsUIManager : MonoBehaviour
             }
         }
 
+
         if (tituloObjectivoActual != null)
             tituloObjectivoActual.text = "";
+
 
         if (textoObjetivoActual != null)
             textoObjetivoActual.text = "";
 
+
         MostrarPaso(misionActual.entry);
         ActualizarElementosEscena();
     }
+
 
     public void MostrarPaso(string stepId)
     {
@@ -714,18 +781,23 @@ public class DecisionsUIManager : MonoBehaviour
             return;
         }
 
+
         StepActualId = stepId;
 
+
         columnaObjetivo.SetActive(false);
+
 
         if (UIManager.Instance != null)
         {
             UIManager.Instance.SetCursorState(false, true);
         }
 
+
         pasoActual = mapaPasos[stepId];
         ActualizarVentanaVecino();
         ActualizarElementosEscena();
+
 
         panelDecisiones.SetActive(true);
         Cursor.lockState = CursorLockMode.None;
@@ -737,6 +809,7 @@ public class DecisionsUIManager : MonoBehaviour
         titleText.text = pasoActual.objectiveTitle;
         descriptionText.text = pasoActual.objectiveDescription;
 
+
         for (int i = 0; i < decisionButtons.Length; i++)
         {
             if (i < pasoActual.decisions.Count)
@@ -744,13 +817,16 @@ public class DecisionsUIManager : MonoBehaviour
                 DecisionData decision = pasoActual.decisions[i];
                 Button btn = decisionButtons[i];
 
+
                 btn.gameObject.SetActive(true);
+
 
                 TextMeshProUGUI textoBoton = btn.GetComponentInChildren<TextMeshProUGUI>();
                 if (textoBoton != null)
                 {
                     textoBoton.text = decision.decisionDescription;
                 }
+
 
                 btn.onClick.RemoveAllListeners();
                 btn.onClick.AddListener(() => SeleccionarDecision(decision));
@@ -762,6 +838,7 @@ public class DecisionsUIManager : MonoBehaviour
         }
     }
 
+
     private void SeleccionarDecision(DecisionData decision)
     {
         Debug.Log("Botón pulsado: " + decision.decisionId);
@@ -772,22 +849,25 @@ public class DecisionsUIManager : MonoBehaviour
                 flagsEstado[efecto.flag] = efecto.value;
             }
         }
-        
+
         if (decision.endGame)
         {
             EndGame();
             return;
         }
 
+
         if (tituloObjectivoActual != null && pasoActual != null)
         {
             tituloObjectivoActual.text = pasoActual.objectiveTitle;
         }
 
+
         if (textoObjetivoActual != null)
         {
             textoObjetivoActual.text = decision.decisionDisplayedText;
         }
+
 
         pasoSiguienteId = decision.next;
         DecisionActualId = decision.decisionId;
@@ -812,7 +892,7 @@ public class DecisionsUIManager : MonoBehaviour
         }
         if (pasoActual.stepId == "step_emplacament_autoescala" && decision.teObjectiu)
             IniciarLlegadaAutoescala();
-        Cursor.lockState = CursorLockMode.None;
+        Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         PlayerController.Instance.lookAction.Enable();
         PlayerController.Instance.moveAction.Enable();
@@ -822,11 +902,13 @@ public class DecisionsUIManager : MonoBehaviour
         columnaObjetivo.SetActive(true);
     }
 
+
     public string ObtenerDecisionDePaso(string stepId)
     {
         if (string.IsNullOrEmpty(stepId)) return null;
         return decisionesPorPaso.TryGetValue(stepId, out string decision) ? decision : null;
     }
+
 
     private bool PoliciaDisponible()
     {
@@ -834,6 +916,7 @@ public class DecisionsUIManager : MonoBehaviour
                barrerasCalle != null && barrerasCalle.Length >= 2 &&
                policiasCalle[0] != null && policiasCalle[1] != null && barrerasCalle[0] != null && barrerasCalle[1] != null;
     }
+
 
     private void ConfigurarPuntosPolicia(bool automaticos)
     {
@@ -846,24 +929,28 @@ public class DecisionsUIManager : MonoBehaviour
         }
     }
 
+
     private void DetenerPolicias()
     {
         for (int i = 0; i < rutasPolicia.Length; i++)
         {
             if (rutasPolicia[i] != null)
                 StopCoroutine(rutasPolicia[i]);
-            
+
             rutasPolicia[i] = null;
+
 
             if (policiasCalle != null && i < policiasCalle.Length && policiasCalle[i] != null)
             {
                 NavMeshAgent agente = policiasCalle[i].GetComponent<NavMeshAgent>();
+
 
                 if (agente != null && agente.isActiveAndEnabled && agente.isOnNavMesh)
                     agente.ResetPath();
             }
         }
     }
+
 
     private void OcultarPolicias()
     {
@@ -879,47 +966,44 @@ public class DecisionsUIManager : MonoBehaviour
         }
     }
 
+
     private void ReiniciarPolicias()
     {
         OcultarPolicias();
         ConfigurarPuntosPolicia(false);
     }
 
+
     private void IniciarPolicias()
     {
         if (!PoliciaDisponible()) return;
 
+
         OcultarPolicias();
         cochePolicia.SetActive(true);
+
 
         for (int i = 0; i < 2; i++)
         {
             /*
             if (salidasPolicia == null || salidasPolicia.Length <= i || salidasPolicia[i] == null ||
                 modelosPolicia == null || modelosPolicia.Length <= i || modelosPolicia[i] == null)
-            {
-                Debug.LogWarning("Falta asignar la salida o el modelo del policía " + i, this);
-                continue;
-            }*/
-
+            {*/
             Transform policia = policiasCalle[i];
             NavMeshAgent agente = policia.GetComponent<NavMeshAgent>();
-
-            /*
-            if (agente == null)
-            {
-                Debug.LogWarning("El policía " + policia.name + " necesita un NavMeshAgent.", policia);
-                continue;
-            }*/
 
             // Posicionamos al policía antes de activarlo.
             policia.position = salidasPolicia[i].position;
 
+
             Vector3 escalaNormal = escalaPoliciaOriginal[i];
+
 
             modelosPolicia[i].localScale = new Vector3(escalaNormal.x, escalaNormal.y * escalaInicialPolicia, escalaNormal.z);
 
+
             policia.gameObject.SetActive(true);
+
 
             /*
             if (!agente.isOnNavMesh)
@@ -928,10 +1012,12 @@ public class DecisionsUIManager : MonoBehaviour
                 continue;
             }*/
 
+
             fasesPolicia[i] = 0;
             rutasPolicia[i] = StartCoroutine(MoverPolicia(i));
         }
     }
+
 
     private Vector3 DestinoPolicia(int indice, int fase)
     {
@@ -949,79 +1035,100 @@ public class DecisionsUIManager : MonoBehaviour
         }
     }
 
+
     private IEnumerator MoverPolicia(int indice)
     {
         // Permite que los objetivos terminen de restaurarse
         // antes de que un policía complete ninguno.
         yield return null;
 
+
         Transform policia = policiasCalle[indice];
         NavMeshAgent agente = policia.GetComponent<NavMeshAgent>();
 
+
         Transform[] ruta = indice == 0 ? rutaPoliciaDelante : rutaPoliciaDetras;
+
 
         if (agente == null || !agente.isActiveAndEnabled || !agente.isOnNavMesh)
         {
             //Debug.LogWarning("El policía no tiene un agente activo sobre la NavMesh.", policia);
 
+
             rutasPolicia[indice] = null;
             yield break;
         }
+
 
         if (ruta == null || ruta.Length != 2)
         {
             Debug.LogWarning("La ruta del policía debe tener dos puntos.", policia);
 
+
             rutasPolicia[indice] = null;
             yield break;
         }
 
+
         agente.isStopped = false;
+
 
         while (fasesPolicia[indice] < ruta.Length)
         {
             int fase = fasesPolicia[indice];
             Transform punto = ruta[fase];
 
+
             if (punto == null)
             {
                 //Debug.LogWarning("Falta asignar el punto " + fase + " de la ruta del policía " + policia.name, policia);
 
+
                 rutasPolicia[indice] = null;
                 yield break;
             }
+
 
             if (!NavMesh.SamplePosition(punto.position, out NavMeshHit destino, 1f, agente.areaMask))
             {
                 //Debug.LogWarning("El punto " + punto.name + " no está cerca de la NavMesh.", punto);
 
+
                 rutasPolicia[indice] = null;
                 yield break;
             }
 
+
             NavMeshPath camino = new NavMeshPath();
+
 
             if (!agente.CalculatePath(destino.position, camino) || camino.status != NavMeshPathStatus.PathComplete)
             {
                 //Debug.LogWarning("El policía " + policia.name + " no puede llegar a " + punto.name, policia);
 
+
                 rutasPolicia[indice] = null;
                 yield break;
             }
+
 
             if (!agente.SetDestination(destino.position))
             {
                 //Debug.LogWarning("No se ha podido iniciar la ruta del policía.", policia);
 
+
                 rutasPolicia[indice] = null;
                 yield break;
             }
 
+
             // Esperar a que Unity calcule la ruta.
             yield return null;
 
+
             while (agente.pathPending)
                 yield return null;
+
 
             while (agente.isActiveAndEnabled && agente.isOnNavMesh && agente.pathStatus == NavMeshPathStatus.PathComplete &&
                    agente.remainingDistance > agente.stoppingDistance + 0.05f)
@@ -1030,18 +1137,24 @@ public class DecisionsUIManager : MonoBehaviour
                 {
                     float distanciaTotal = Vector3.Distance(salidasPolicia[indice].position, destino.position);
 
+
                     float distanciaRestante = Vector3.Distance(policia.position, destino.position);
+
 
                     float progreso = distanciaTotal > 0.01f ? 1f - Mathf.Clamp01(distanciaRestante / distanciaTotal) : 1f;
 
+
                     Vector3 escalaNormal = escalaPoliciaOriginal[indice];
 
-                    modelosPolicia[indice].localScale = new Vector3(escalaNormal.x, escalaNormal.y * Mathf.Lerp(escalaInicialPolicia, 
+
+                    modelosPolicia[indice].localScale = new Vector3(escalaNormal.x, escalaNormal.y * Mathf.Lerp(escalaInicialPolicia,
                         1f, progreso), escalaNormal.z);
                 }
 
+
                 yield return null;
             }
+
 
             if (!agente.isActiveAndEnabled ||
                 !agente.isOnNavMesh ||
@@ -1049,24 +1162,31 @@ public class DecisionsUIManager : MonoBehaviour
             {
                 Debug.LogWarning("El policía no ha podido completar su ruta.", policia);
 
+
                 rutasPolicia[indice] = null;
                 yield break;
             }
+
 
             modelosPolicia[indice].localScale = escalaPoliciaOriginal[indice];
             fasesPolicia[indice]++;
         }
 
+
         agente.ResetPath();
+
 
         barrerasCalle[indice].SetActive(true);
         rutasPolicia[indice] = null;
 
+
         ObjectiveTrigger objetivo = indice == 0 ? accesoSeguridadDelante : accesoSeguridadDetras;
+
 
         if (objetivo != null)
             objetivo.CompletarPorPolicia();
     }
+
 
     private void GuardarPolicias(MissionCheckpointState estado)
     {
@@ -1089,6 +1209,7 @@ public class DecisionsUIManager : MonoBehaviour
         }
     }
 
+
     private void RestaurarPolicias(MissionCheckpointState estado)
     {
         if (!PoliciaDisponible() || estado.policiasActivos == null || estado.policiasActivos.Length < 2 ||
@@ -1096,8 +1217,9 @@ public class DecisionsUIManager : MonoBehaviour
             estado.rotacionesPolicias == null || estado.rotacionesPolicias.Length < 2 ||
             estado.escalasPolicias == null || estado.escalasPolicias.Length < 2 ||
             estado.barrerasActivas == null || estado.barrerasActivas.Length < 2 ||
-            estado.fasesPolicias == null || estado.fasesPolicias.Length < 2) 
+            estado.fasesPolicias == null || estado.fasesPolicias.Length < 2)
             return;
+
 
         DetenerPolicias();
         cochePolicia.SetActive(estado.cochePoliciaActivo);
@@ -1106,13 +1228,17 @@ public class DecisionsUIManager : MonoBehaviour
             Transform policia = policiasCalle[i];
             NavMeshAgent agente = policia.GetComponent<NavMeshAgent>();
 
+
             policia.gameObject.SetActive(false);
             policia.position = estado.posicionesPolicias[i];
             policia.rotation = estado.rotacionesPolicias[i];
 
+
             modelosPolicia[i].localScale = estado.escalasPolicias[i];
 
+
             policia.gameObject.SetActive(estado.policiasActivos[i]);
+
 
             if (estado.policiasActivos[i] && agente != null)
             {
@@ -1121,8 +1247,10 @@ public class DecisionsUIManager : MonoBehaviour
                     Debug.LogWarning("No se ha podido restaurar al policía sobre la NavMesh.", policia);
                 }
 
+
                 policia.rotation = estado.rotacionesPolicias[i];
             }
+
 
             barrerasCalle[i].SetActive(estado.barrerasActivas[i]);
             fasesPolicia[i] = Mathf.Clamp(estado.fasesPolicias[i], 0, 2);
@@ -1131,6 +1259,7 @@ public class DecisionsUIManager : MonoBehaviour
                 rutasPolicia[i] = StartCoroutine(MoverPolicia(i));
         }
     }
+
 
     private void PrepararObjetivosSeguridad(string decision)
     {
@@ -1141,6 +1270,7 @@ public class DecisionsUIManager : MonoBehaviour
         ConfigurarPuntosPolicia(policia);
         var objetivos = new List<ObjectiveTrigger> { accesoSeguridadDelante };
         if (cerrarDetras) objetivos.Add(accesoSeguridadDetras);
+
         if (cortarSuministros) objetivos.Add(ordenSuministros);
         grupoSeguridad.PrepararDecision(decision, objetivos.ToArray());
         if (policia) IniciarPolicias();
@@ -1148,6 +1278,7 @@ public class DecisionsUIManager : MonoBehaviour
         if (bomberoSuministros != null) bomberoSuministros.SetActive(cortarSuministros);
         if (ordenSuministros.TryGetComponent(out DialogueTrigger dialogo)) dialogo.RestaurarUsado(false);
     }
+
 
     // La puerta se mueve junto con el prefab, sin usar el volumen completo del camion.
     private bool TryObtenerPuertaAutobomba(out Vector3 posicion)
@@ -1172,6 +1303,7 @@ public class DecisionsUIManager : MonoBehaviour
         return true;
     }
 
+
     // El objetivo compartido se situa donde se realiza la accion elegida.
     private Vector3 PosicionTrigger(StepData paso, DecisionData decision)
     {
@@ -1179,6 +1311,7 @@ public class DecisionsUIManager : MonoBehaviour
         if (paso == null || objetivoCompartido == null) return posicion;
         Transform padre = objetivoCompartido.transform.parent;
         Vector3 mundo = padre != null ? padre.TransformPoint(posicion) : posicion;
+
 
         if ((paso.stepId == "step_emplacament_autoescala" ||
              decision.decisionId == "d6_rescat_immediat_aea") && autoescala != null)
@@ -1208,11 +1341,13 @@ public class DecisionsUIManager : MonoBehaviour
         return padre != null ? padre.InverseTransformPoint(mundo) : mundo;
     }
 
+
     // Los objetivos previos se mantienen fuera del radi i del interior.
     private Vector3 SituarFueraZonaCaliente(Vector3 punto, float margen)
     {
         return zonaCaliente != null ? zonaCaliente.PuntoExterior(punto, margen) : punto;
     }
+
 
     // Selecciona un lateral de la cabina de la autoescala alejado de la autobomba.
     private Vector3 PosicionJuntoAutoescala()
@@ -1228,6 +1363,7 @@ public class DecisionsUIManager : MonoBehaviour
         }
         if (cabina == null || !cabina.gameObject.activeInHierarchy) return punto;
 
+
         Bounds limites = cabina.bounds;
         float derecha = limites.max.x + 1.5f;
         float izquierda = limites.min.x - 1.5f;
@@ -1236,6 +1372,7 @@ public class DecisionsUIManager : MonoBehaviour
         punto.z = limites.center.z;
         return punto;
     }
+
 
     // Se llama al elegir la decision o restaurar el checkpoint.
     private void PosicionarEquiposPasoOcho()
@@ -1257,9 +1394,11 @@ public class DecisionsUIManager : MonoBehaviour
         }
     }
 
+
     private void ActualizarObjetivosDeDecision(StepData paso, string decisionSeleccionada)
     {
         if (paso == null || paso.decisions == null) return;
+
 
         HashSet<string> decisionesDelPaso = new HashSet<string>();
         foreach (DecisionData decision in paso.decisions)
@@ -1268,8 +1407,10 @@ public class DecisionsUIManager : MonoBehaviour
                 decisionesDelPaso.Add(decision.decisionId.Trim());
         }
 
+
         ObjectiveTrigger[] puntos = FindObjectsByType<ObjectiveTrigger>(FindObjectsInactive.Include);
         ObjectiveGroup[] grupos = FindObjectsByType<ObjectiveGroup>(FindObjectsInactive.Include);
+
 
         foreach (ObjectiveGroup grupo in grupos)
         {
@@ -1277,6 +1418,7 @@ public class DecisionsUIManager : MonoBehaviour
             if (!string.IsNullOrEmpty(id) && decisionesDelPaso.Contains(id))
                 grupo.SetActivo(id == decisionSeleccionada.Trim());
         }
+
 
         foreach (ObjectiveTrigger punto in puntos)
         {
@@ -1292,6 +1434,7 @@ public class DecisionsUIManager : MonoBehaviour
         DecisionActualId = "";
         ActualizarVentanaVecino();
         ActualizarElementosEscena();
+
 
         if (StepActualId == "step_reconeixement_inicial")
         {
@@ -1326,6 +1469,7 @@ public class DecisionsUIManager : MonoBehaviour
         }
     }
 
+
     private OpenableElement ObtenerVentanaPasoOcho()
     {
         if (ventanaVentilacionD8 != null) return ventanaVentilacionD8;
@@ -1336,6 +1480,7 @@ public class DecisionsUIManager : MonoBehaviour
         return ventanaVentilacionD8;
     }
 
+
     public void RegistrarAccionDialogada(string decisionId)
     {
         if (StepActualId != "step_valoracio_treball_interior" || decisionId != "d8_obrir_finestres_aea") return;
@@ -1343,6 +1488,7 @@ public class DecisionsUIManager : MonoBehaviour
         if (ventana != null) ventana.SetOpen(true);
         else Debug.LogWarning("No se ha encontrado la ventana provisional del paso 8.", this);
     }
+
 
     private void ReiniciarDialogosPasoOcho()
     {
@@ -1354,19 +1500,24 @@ public class DecisionsUIManager : MonoBehaviour
         }
     }
 
+
     public void AbrirDecisionPendiente()
     {
         MostrarPaso(pasoSiguienteId);
     }
 
+
     private void FinalizarMision()
     {
         panelDecisiones.SetActive(false);
+
 
         if (tituloObjectivoActual != null)
         {
             tituloObjectivoActual.text = misionActual.title;
         }
+
+
 
 
         if (textoObjetivoActual != null)
@@ -1375,12 +1526,15 @@ public class DecisionsUIManager : MonoBehaviour
         }
     }
 
+
     public MissionCheckpointState CaptureCheckpointState()
     {
         if (misionActual == null || pasoActual == null)
             return null;
 
+
         MissionCheckpointState state = new MissionCheckpointState();
+
 
         state.missionData = misionActual;
         state.missionId = misionActual.missionId;
@@ -1390,8 +1544,10 @@ public class DecisionsUIManager : MonoBehaviour
         state.decisionId = DecisionActualId;
         state.activeStepId = StepActualId;
 
+
         state.flags = new Dictionary<string, bool>(flagsEstado);
         state.decisionsByStep = new Dictionary<string, string>(decisionesPorPaso);
+
 
         state.objectiveTitle = tituloObjectivoActual.text;
         state.objectiveDescription = textoObjetivoActual.text;
@@ -1404,8 +1560,10 @@ public class DecisionsUIManager : MonoBehaviour
         state.bomberoConversacionUsado = bombero != null && bombero.YaUsado;
         GuardarPolicias(state);
 
+
         return state;
     }
+
 
     public void RestoreCheckpointState(MissionCheckpointState state)
     {
@@ -1415,17 +1573,21 @@ public class DecisionsUIManager : MonoBehaviour
         ubicacionAutobombaAplicada = null;
         CancelarLlegadaAutoescala();
 
+
         if (state.missionData == null)
         {
             Debug.LogError("No hay datos de misi�n guardados.");
             return;
         }
 
+
         // Recuperamos la misi�n original
         misionActual = state.missionData;
 
+
         // Reconstruimos el diccionario de pasos
         mapaPasos.Clear();
+
 
         foreach (StepData step in misionActual.steps)
         {
@@ -1435,12 +1597,15 @@ public class DecisionsUIManager : MonoBehaviour
             }
         }
 
+
         // Recuperamos el paso anterior
         if (!mapaPasos.TryGetValue(state.stepId, out pasoActual))
         {
             Debug.LogError("No se encuentra el paso del checkpoint.");
             return;
+
         }
+
 
         pasoSiguienteId = state.nextStepId;
         StepActualId = state.activeStepId;
@@ -1460,8 +1625,10 @@ public class DecisionsUIManager : MonoBehaviour
             }
         }
 
+
         // Recuperamos los flags
         flagsEstado.Clear();
+
 
         if (state.flags != null)
         {
@@ -1470,6 +1637,7 @@ public class DecisionsUIManager : MonoBehaviour
                 flagsEstado.Add(flag.Key, flag.Value);
             }
         }
+
 
         // Recuperamos el HUD
         tituloObjectivoActual.text = state.objectiveTitle;
@@ -1488,35 +1656,41 @@ public class DecisionsUIManager : MonoBehaviour
         ActualizarElementosEscena();
         PosicionarEquiposPasoOcho();
 
+
         panelDecisiones.SetActive(false);
         columnaObjetivo.SetActive(true);
 
+
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = false;
+
 
         PlayerController.Instance.lookAction.Enable();
         PlayerController.Instance.moveAction.Enable();
         PlayerController.Instance.CreateCheckpointAction.Enable();
         PlayerController.Instance.RespawnAction.Enable();
 
+
         Debug.Log("Misi�n y paso del checkpoint restaurados: " + state.missionId + " / " + state.stepId);
     }
+
 
     public void PerderPorEntrarSolo()
     {
         if (!PartidaTerminada) EndGame();
     }
 
+
     private void EndGame()
     {
         panelDecisiones.SetActive(false);
         columnaObjetivo.SetActive(false);
-        
+
         if (endGamePanel != null)
         {
             endGamePanel.SetActive(true);
         }
-        
+
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         PlayerController.Instance.lookAction.Disable();
