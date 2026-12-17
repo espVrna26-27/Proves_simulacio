@@ -9,13 +9,15 @@ public class CheckpointManager : MonoBehaviour
 
     private CharacterController characterController;
 
+    internal GameManager gameManager;
+
     // Estado del jugador y del tiempo.
     private Vector3 checkpointPosition;
     private Quaternion checkpointRotation;
     private float checkpointTime;
     private bool hasCheckpoint;
 
-    // Estado de la misión.
+    // Estado de la misiï¿½n.
     private MissionCheckpointState missionCheckpoint;
 
     // Estado de los objetivos.
@@ -23,7 +25,7 @@ public class CheckpointManager : MonoBehaviour
 
     private readonly List<ObjectiveTriggerCheckpoint> individualPointsCheckpoint = new List<ObjectiveTriggerCheckpoint>();
 
-    // Estado de los diálogos.
+    // Estado de los diï¿½logos.
     private readonly Dictionary<DialogueTrigger, bool> dialogosCheckpoint = new Dictionary<DialogueTrigger, bool>();
 
     private void Awake()
@@ -48,9 +50,9 @@ public class CheckpointManager : MonoBehaviour
             return false;
         }
 
-        if (DecisionsUIManager.Instance == null)
+        if (MissionManager.Instance == null)
         {
-            Debug.LogError("CheckpointManager: no se encuentra DecisionsUIManager.", this);
+            Debug.LogError("CheckpointManager: no se encuentra MissionManager.", this);
             return false;
         }
 
@@ -61,11 +63,11 @@ public class CheckpointManager : MonoBehaviour
     {
         //if (!ReferenciasValidas()) return;
 
-        MissionCheckpointState newMissionState = DecisionsUIManager.Instance.CaptureCheckpointState();
+        MissionCheckpointState newMissionState = CaptureCheckpointState();
         /*
         if (nuevoEstadoMision == null)
         {
-            Debug.LogWarning("No se ha podido crear el checkpoint: no hay una misión activa.", this);
+            Debug.LogWarning("No se ha podido crear el checkpoint: no hay una misiï¿½n activa.", this);
             return;
         }
         */
@@ -86,7 +88,7 @@ public class CheckpointManager : MonoBehaviour
     {
         if (!hasCheckpoint)
         {
-            Debug.Log("No hay ningún checkpoint creado");
+            Debug.Log("No hay ningï¿½n checkpoint creado");
             return;
         }
 
@@ -102,12 +104,141 @@ public class CheckpointManager : MonoBehaviour
 
         timer.SetCurrentTime(checkpointTime);
 
-        // El orden importa: los objetivos y diálogos consultan la misión.
-        DecisionsUIManager.Instance.RestoreCheckpointState(missionCheckpoint);
+        // El orden importa: los objetivos y diï¿½logos consultan la misiï¿½n.
+        RestoreCheckpointState(missionCheckpoint);
         RestoreObjectivesState();
         RestoreDialoguesState();
 
         Debug.Log("Volviendo al checkpoint");
+    }
+
+    private MissionCheckpointState CaptureCheckpointState()
+    {
+        MissionManager manager = MissionManager.Instance;
+        if (manager == null) return null;
+        if (manager.misionActual == null || manager.pasoActual == null)
+            return null;
+
+        MissionCheckpointState state = new MissionCheckpointState();
+
+        state.missionData = manager.misionActual;
+        state.missionId = manager.misionActual.missionId;
+        state.stepId = manager.pasoActual.stepId;
+        state.currentStepId = manager.StepActualId;
+        state.nextStepId = manager.pasoSiguienteId;
+        state.decisionId = manager.DecisionActualId;
+        state.activeStepId = manager.StepActualId;
+
+        state.flags = new Dictionary<string, bool>(manager.flagsEstado);
+        state.decisionsByStep = new Dictionary<string, string>(manager.decisionesPorPaso);
+
+        state.objectiveTitle = manager.tituloObjectivoActual.text;
+        state.objectiveDescription = manager.textoObjetivoActual.text;
+        state.progresoDespliegueAutoescala = manager.vehicleManager.DespliegueAutoescala != null ? manager.vehicleManager.DespliegueAutoescala.Progreso : 0f;
+        state.bomberoPrioridadesUsado = manager.bomberoPrioridades != null && manager.bomberoPrioridades.YaUsado;
+        if (manager.equipoInterior != null) manager.equipoInterior.Guardar(state);
+        OpenableElement ventanaD8 = manager.gameManager.ObtenerVentanaPasoOcho();
+        state.ventanaD8Abierta = ventanaD8 != null && ventanaD8.IsOpen;
+        state.vecinoConversacionUsado = manager.vecinoConversacion != null && manager.vecinoConversacion.YaUsado;
+        DialogueTrigger bombero = manager.bomberoSeguridad != null ? manager.bomberoSeguridad.GetComponent<DialogueTrigger>() : null;
+        state.bomberoConversacionUsado = bombero != null && bombero.YaUsado;
+        manager.policiaManager.GuardarPolicias(state);
+
+        return state;
+    }
+
+    private void RestoreCheckpointState(MissionCheckpointState state)
+    {
+        MissionManager manager = MissionManager.Instance;
+        if (state == null || manager == null) return;
+        manager.vehicleManager.CancelarViajeAutobomba();
+        manager.saltarMovimientoAlRestaurar = true;
+        manager.ubicacionAutobombaAplicada = null;
+        manager.vehicleManager.CancelarLlegadaAutoescala();
+
+        if (state.missionData == null)
+        {
+            Debug.LogError("No hay datos de misiï¿½n guardados.");
+            return;
+        }
+
+        // Recuperamos la misiÃ³n original
+        manager.misionActual = state.missionData;
+
+        // Reconstruimos el diccionario de pasos
+        manager.mapaPasos.Clear();
+
+        foreach (StepData step in manager.misionActual.steps)
+        {
+            if (!manager.mapaPasos.ContainsKey(step.stepId))
+            {
+                manager.mapaPasos.Add(step.stepId, step);
+            }
+        }
+
+        // Recuperamos el paso anterior
+        if (!manager.mapaPasos.TryGetValue(state.stepId, out StepData pasoRestaurado))
+        {
+            Debug.LogError("No se encuentra el paso del checkpoint.");
+            return;
+        }
+
+        manager.pasoActual = pasoRestaurado;
+        manager.pasoSiguienteId = state.nextStepId;
+        manager.StepActualId = state.activeStepId;
+        manager.DecisionActualId = state.decisionId;
+        manager.StepActualId = string.IsNullOrEmpty(state.currentStepId) ? state.stepId : state.currentStepId;
+        manager.gameManager.ActualizarVentanaVecino(manager);
+        manager.decisionesPorPaso = state.decisionsByStep != null
+            ? new Dictionary<string, string>(state.decisionsByStep)
+            : new Dictionary<string, string>();
+        if (manager.objetivoCompartido != null && manager.pasoActual.decisions != null)
+        {
+            DecisionData restaurada = manager.pasoActual.decisions.Find(d => d.decisionId == manager.DecisionActualId);
+            if (restaurada != null && restaurada.teObjectiu)
+            {
+                manager.objetivoCompartido.decisionIdObjetivo = restaurada.decisionId;
+                manager.objetivoCompartido.transform.localPosition = manager.gameManager.PosicionTrigger(manager.pasoActual, restaurada, manager);
+            }
+        }
+
+        // Recuperamos los flags
+        manager.flagsEstado.Clear();
+
+        if (state.flags != null)
+        {
+            foreach (var flag in state.flags)
+            {
+                manager.flagsEstado.Add(flag.Key, flag.Value);
+            }
+        }
+
+        // Recuperamos el HUD
+        manager.tituloObjectivoActual.text = state.objectiveTitle;
+        manager.textoObjetivoActual.text = state.objectiveDescription;
+        if (manager.bomberoPrioridades != null) manager.bomberoPrioridades.RestaurarUsado(state.bomberoPrioridadesUsado);
+        OpenableElement ventanaD8 = manager.gameManager.ObtenerVentanaPasoOcho();
+        if (ventanaD8 != null) ventanaD8.SetOpen(state.ventanaD8Abierta);
+        if (manager.StepActualId == "step_seguretat_inicial" && !string.IsNullOrEmpty(manager.DecisionActualId))
+            manager.policiaManager.PrepararObjetivosSeguridad(manager.DecisionActualId);
+        else if (manager.grupoSeguridad != null) manager.grupoSeguridad.SetActivo(false);
+        if (manager.vecinoConversacion != null) manager.vecinoConversacion.RestaurarUsado(state.vecinoConversacionUsado);
+        DialogueTrigger bombero = manager.bomberoSeguridad != null ? manager.bomberoSeguridad.GetComponent<DialogueTrigger>() : null;
+        if (bombero != null) bombero.RestaurarUsado(state.bomberoConversacionUsado);
+        manager.policiaManager.RestaurarPolicias(state);
+        if (manager.equipoInterior != null) manager.equipoInterior.Restaurar(state);
+        manager.restaurandoDespliegue = true;
+        manager.progresoDespliegueRestaurado = state.progresoDespliegueAutoescala;
+        manager.ActualizarElementosEscena();
+        manager.restaurandoDespliegue = false;
+        manager.gameManager.PosicionarEquiposPasoOcho(manager);
+
+        manager.panelDecisiones.SetActive(false);
+        manager.columnaObjetivo.SetActive(true);
+
+        gameManager.DesbloquearAcciones();
+
+        Debug.Log("Misiï¿½n y paso del checkpoint restaurados: " + state.missionId + " / " + state.stepId);
     }
 
     private void SaveObjectivesState()

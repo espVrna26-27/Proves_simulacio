@@ -246,8 +246,8 @@ public class PlayerController : MonoBehaviour
     private void OnTalk(InputAction.CallbackContext context)
     {
         if (EnViajeAutobomba) return;
-        if (DecisionsUIManager.Instance != null &&
-            DecisionsUIManager.Instance.panelDecisiones.activeInHierarchy) return;
+        if (MissionManager.Instance != null &&
+            MissionManager.Instance.panelDecisiones.activeInHierarchy) return;
 
         DialogueManager dialogue = DialogueManager.Instance;
         if (dialogue != null && dialogue.IsDialogueActive) return;
@@ -289,7 +289,7 @@ public class PlayerController : MonoBehaviour
         groundOffsetY = groundCheckY;
         ceilingOffsetY = ceilingCheckY;
 
-        if (DecisionsUIManager.Instance == null || !DecisionsUIManager.Instance.panelDecisiones.activeInHierarchy)
+        if (MissionManager.Instance == null || !MissionManager.Instance.panelDecisiones.activeInHierarchy)
             RefreshCursor();
     }
 

@@ -52,8 +52,8 @@ public sealed class InteriorTeamController : MonoBehaviour
         npc.enabled = false;
         IgnorarColisiones(true);
         destino.gameObject.SetActive(true);
-        if (DecisionsUIManager.Instance != null && DecisionsUIManager.Instance.textoObjetivoActual != null)
-            DecisionsUIManager.Instance.textoObjetivoActual.text = decisionId == "d8_millorar_entrada_refredar"
+        if (MissionManager.Instance != null && MissionManager.Instance.textoObjetivoActual != null)
+            MissionManager.Instance.textoObjetivoActual.text = decisionId == "d8_millorar_entrada_refredar"
                 ? "Ves amb el bomber al punt provisional d'acc\u00e9s secundari"
                 : "Entra a l'edifici acompanyat dels binomis";
         return true;
@@ -66,7 +66,7 @@ public sealed class InteriorTeamController : MonoBehaviour
 
     public void CompletarPunto(ObjectiveTrigger punto, Collider jugador)
     {
-        DecisionsUIManager manager = DecisionsUIManager.Instance;
+        MissionManager manager = MissionManager.Instance;
         if (manager == null || manager.PartidaTerminada || !objetivoPendiente ||
             !EsPuntoDelRecorrido(punto) || manager.DecisionActualId != decisionEquipo) return;
         if (!TieneAcompanante(jugador))
@@ -92,7 +92,7 @@ public sealed class InteriorTeamController : MonoBehaviour
     {
         PlayerController jugador = PlayerController.Instance;
         if (acompanante == null || jugador == null || !acompanante.gameObject.activeInHierarchy ||
-            DecisionsUIManager.Instance == null || DecisionsUIManager.Instance.PartidaTerminada) return;
+            MissionManager.Instance == null || MissionManager.Instance.PartidaTerminada) return;
         Vector3 destino = jugador.transform.position - jugador.transform.forward * distanciaSeguimiento;
         Vector3 plano = destino - acompanante.position;
         plano.y = 0f;

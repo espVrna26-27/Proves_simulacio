@@ -10,7 +10,7 @@ public class DecisionDialogue
 
 public class DialogueTrigger : MonoBehaviour
 {
-    [Header("Configuración del Diálogo")]
+    [Header("Configuraciï¿½n del Diï¿½logo")]
     public DialogueData conversacion;
     public bool abrirDecisionAlTerminar = true;
     public bool avanzarPasoAlTerminar = false;
@@ -18,15 +18,15 @@ public class DialogueTrigger : MonoBehaviour
     public DecisionDialogue[] dialogosPorDecision;
     public ObjectiveTrigger objetivoAlTerminar;
 
-    [Header("Modo de Activación")]
+    [Header("Modo de Activaciï¿½n")]
     public bool activarAlEntrarEnTrigger = false;
     public GameObject indicadorVisual;
 
-    [Header("Restricción de Misión")]
-    [Tooltip("Escribe el stepId exacto del JSON (ej. 'step_2'). Déjalo vacío si se puede hablar siempre.")]
+    [Header("Restricciï¿½n de Misiï¿½n")]
+    [Tooltip("Escribe el stepId exacto del JSON (ej. 'step_2'). Dï¿½jalo vacï¿½o si se puede hablar siempre.")]
     public string stepIdRequerido;
 
-    // Guarda qué trigger tiene cerca el jugador en este momento
+    // Guarda quï¿½ trigger tiene cerca el jugador en este momento
     public static DialogueTrigger TriggerActualCercano { get; private set; }
 
     private bool yaUsado = false;
@@ -106,10 +106,10 @@ public class DialogueTrigger : MonoBehaviour
 
         DialogueManager.Instance.StartDialogue(dialogo, () =>
         {
-            if (DecisionsUIManager.Instance == null) return;
+            if (MissionManager.Instance == null) return;
             if (objetivoAlTerminar != null) objetivoAlTerminar.CompletarDialogo();
-            if (avanzarPasoAlTerminar) DecisionsUIManager.Instance.AvanzarAlSiguientePaso();
-            if (abrirDecisionAlTerminar) DecisionsUIManager.Instance.AbrirDecisionPendiente();
+            if (avanzarPasoAlTerminar) MissionManager.Instance.AvanzarAlSiguientePaso();
+            if (abrirDecisionAlTerminar) MissionManager.Instance.AbrirDecisionPendiente();
         });
     }
 
@@ -133,12 +133,12 @@ public class DialogueTrigger : MonoBehaviour
 
         if (dialogosPorDecision != null && dialogosPorDecision.Length > 0 && ObtenerConversacion() == null) return false;
 
-        // Si no tiene restricción de paso, siempre se puede activar
+        // Si no tiene restricciï¿½n de paso, siempre se puede activar
         if (string.IsNullOrEmpty(stepIdRequerido)) return true;
 
-        if (DecisionsUIManager.Instance == null) return false;
+        if (MissionManager.Instance == null) return false;
 
-        string pasoActivo = DecisionsUIManager.Instance.StepActualId;
+        string pasoActivo = MissionManager.Instance.StepActualId;
         return !string.IsNullOrEmpty(pasoActivo) &&
                pasoActivo.Trim() == stepIdRequerido.Trim();
     }
@@ -146,9 +146,9 @@ public class DialogueTrigger : MonoBehaviour
     private DialogueData ObtenerConversacion()
     {
         if (dialogosPorDecision == null || dialogosPorDecision.Length == 0) return conversacion;
-        if (DecisionsUIManager.Instance == null) return null;
+        if (MissionManager.Instance == null) return null;
 
-        string decision = DecisionsUIManager.Instance.DecisionActualId;
+        string decision = MissionManager.Instance.DecisionActualId;
         foreach (DecisionDialogue opcion in dialogosPorDecision)
         {
             if (opcion != null && !string.IsNullOrEmpty(decision) &&
@@ -168,7 +168,7 @@ public class DialogueTrigger : MonoBehaviour
         yaUsado = valor;
 
         // Limpiamos la referencia de proximidad anterior.
-        // Si el jugador está cerca, OnTriggerStay la recuperará.
+        // Si el jugador estï¿½ cerca, OnTriggerStay la recuperarï¿½.
         if (TriggerActualCercano == this)
         {
             TriggerActualCercano = null;

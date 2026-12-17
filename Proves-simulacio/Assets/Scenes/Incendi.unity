@@ -7471,7 +7471,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4ff0eadb1c1278b49a1694c11a9605b2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DecisionsUIManager
+  m_EditorClassIdentifier: Assembly-CSharp::MissionManager
   archivoJson: {fileID: 4900000, guid: 506cdfbb44fd2e7428466139b2c6731a, type: 3}
   panelDecisiones: {fileID: 1966759576}
   titleText: {fileID: 1063551801}
