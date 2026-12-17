@@ -10,6 +10,8 @@ public class DialogueManager : MonoBehaviour
 {
     public static DialogueManager Instance { get; private set; }
 
+    private GameManager gameManager => MissionManager.Instance != null ? MissionManager.Instance.gameManager : null;
+
     public static event Action OnDialogueStarted;
     public static event Action OnDialogueEnded;
 
@@ -19,7 +21,7 @@ public class DialogueManager : MonoBehaviour
     public TextMeshProUGUI dialogueBodyText;
     public GameObject talkPrompt;
 
-    [Header("Configuración")]
+    [Header("Configuraciï¿½n")]
     public float typingSpeed = 0.03f;
 
     private Queue<DialogueLine> linesQueue = new Queue<DialogueLine>();
@@ -55,9 +57,9 @@ public class DialogueManager : MonoBehaviour
         if (talkPrompt == null) return;
 
         DialogueTrigger trigger = DialogueTrigger.TriggerActualCercano;
-        bool decisionOpen = DecisionsUIManager.Instance != null &&
-                            DecisionsUIManager.Instance.panelDecisiones != null &&
-                            DecisionsUIManager.Instance.panelDecisiones.activeInHierarchy;
+        bool decisionOpen = MissionManager.Instance != null &&
+                            MissionManager.Instance.panelDecisiones != null &&
+                            MissionManager.Instance.panelDecisiones.activeInHierarchy;
         bool showPrompt = !isDialogueActive && !decisionOpen && trigger != null && trigger.CanTalk();
         if (talkPrompt.activeSelf != showPrompt) talkPrompt.SetActive(showPrompt);
     }
@@ -86,12 +88,7 @@ public class DialogueManager : MonoBehaviour
         onCompleteCallback = onFinished;
         isDialogueActive = true;
         dialoguePanel.SetActive(true);
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-        PlayerController.Instance.moveAction.Disable();
-        PlayerController.Instance.lookAction.Disable();
-        PlayerController.Instance.CreateCheckpointAction.Disable();
-        PlayerController.Instance.RespawnAction.Disable();
+        gameManager.BloquearAcciones();
 
         linesQueue.Clear();
         foreach (DialogueLine line in conversation.lines)
@@ -140,12 +137,7 @@ public class DialogueManager : MonoBehaviour
     {
         isDialogueActive = false;
         dialoguePanel.SetActive(false);
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = false;
-        PlayerController.Instance.lookAction.Enable();
-        PlayerController.Instance.moveAction.Enable();
-        PlayerController.Instance.CreateCheckpointAction.Enable();
-        PlayerController.Instance.RespawnAction.Enable();
+        gameManager.DesbloquearAcciones();
 
         OnDialogueEnded?.Invoke();
 

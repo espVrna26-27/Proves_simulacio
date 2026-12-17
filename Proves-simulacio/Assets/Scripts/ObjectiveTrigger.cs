@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class ObjectiveTrigger : MonoBehaviour
 {
-    [Tooltip("Déjalo vacío si este objeto pertenece a un ObjectiveGroup")]
+    [Tooltip("Dï¿½jalo vacï¿½o si este objeto pertenece a un ObjectiveGroup")]
     public string decisionIdObjetivo;
 
     [Tooltip("Mantiene el objeto visible al completar el objetivo.")]
@@ -24,9 +24,9 @@ public class ObjectiveTrigger : MonoBehaviour
             return;
         }
         bool activo = false;
-        if (ObjectiveMarker.CanShow() && DecisionsUIManager.Instance != null)
+        if (ObjectiveMarker.CanShow() && MissionManager.Instance != null)
         {
-            string decision = DecisionsUIManager.Instance.DecisionActualId;
+            string decision = MissionManager.Instance.DecisionActualId;
             if (grupoPadre != null)
                 activo = grupoPadre.IsActiveDecision();
             else
@@ -34,8 +34,8 @@ public class ObjectiveTrigger : MonoBehaviour
                          decision.Trim() == decisionIdObjetivo.Trim();
         }
         if (!activo && !string.IsNullOrEmpty(pasoParaAbrirDecision) &&
-            DecisionsUIManager.Instance != null && DecisionsUIManager.Instance.StepActualId == pasoParaAbrirDecision &&
-            string.IsNullOrEmpty(DecisionsUIManager.Instance.DecisionActualId) && ObjectiveMarker.CanShow()) activo = true;
+            MissionManager.Instance != null && MissionManager.Instance.StepActualId == pasoParaAbrirDecision &&
+            string.IsNullOrEmpty(MissionManager.Instance.DecisionActualId) && ObjectiveMarker.CanShow()) activo = true;
         if (activo && marcador == null) marcador = new ObjectiveMarker(transform);
         if (marcador != null) marcador.SetVisible(activo);
     }
@@ -53,29 +53,29 @@ public class ObjectiveTrigger : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
-        if (DecisionsUIManager.Instance != null && DecisionsUIManager.Instance.AutobombaEnMovimiento) return;
+        if (MissionManager.Instance != null && MissionManager.Instance.AutobombaEnMovimiento) return;
         if (requiereDialogo || gestionadoPorPolicia) return;
         if (AbrirDecisionAlTocar(other)) return;
-        if (other.CompareTag("Player") && DecisionsUIManager.Instance != null &&
-            DecisionsUIManager.Instance.equipoInterior != null &&
-            DecisionsUIManager.Instance.equipoInterior.EsPuntoDelRecorrido(this))
+        if (other.CompareTag("Player") && MissionManager.Instance != null &&
+            MissionManager.Instance.equipoInterior != null &&
+            MissionManager.Instance.equipoInterior.EsPuntoDelRecorrido(this))
         {
-            DecisionsUIManager.Instance.equipoInterior.CompletarPunto(this, other);
+            MissionManager.Instance.equipoInterior.CompletarPunto(this, other);
             return;
         }
 
         // El vehiculo puede cambiar de objetivo mientras el jugador ya esta dentro.
         // Los demas objetivos conservan su comportamiento de entrada unica.
         if (!string.IsNullOrEmpty(pasoParaAbrirDecision) &&
-            DecisionsUIManager.Instance != null &&
-            !DecisionsUIManager.Instance.panelDecisiones.activeInHierarchy &&
+            MissionManager.Instance != null &&
+            !MissionManager.Instance.panelDecisiones.activeInHierarchy &&
             (DialogueManager.Instance == null || !DialogueManager.Instance.IsDialogueActive))
             OnTriggerEnter(other);
     }
 
     private bool AbrirDecisionAlTocar(Collider other)
     {
-        DecisionsUIManager manager = DecisionsUIManager.Instance;
+        MissionManager manager = MissionManager.Instance;
         if (!other.CompareTag("Player") || manager == null || string.IsNullOrEmpty(pasoParaAbrirDecision) ||
             manager.StepActualId != pasoParaAbrirDecision || !string.IsNullOrEmpty(manager.DecisionActualId) ||
             manager.panelDecisiones.activeInHierarchy ||
@@ -86,14 +86,14 @@ public class ObjectiveTrigger : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (DecisionsUIManager.Instance != null && DecisionsUIManager.Instance.AutobombaEnMovimiento) return;
+        if (MissionManager.Instance != null && MissionManager.Instance.AutobombaEnMovimiento) return;
         if (requiereDialogo || gestionadoPorPolicia) return;
         if (!other.CompareTag("Player")) return;
-        if (DecisionsUIManager.Instance == null || AbrirDecisionAlTocar(other)) return;
-        if (DecisionsUIManager.Instance.equipoInterior != null &&
-            DecisionsUIManager.Instance.equipoInterior.EsPuntoDelRecorrido(this))
+        if (MissionManager.Instance == null || AbrirDecisionAlTocar(other)) return;
+        if (MissionManager.Instance.equipoInterior != null &&
+            MissionManager.Instance.equipoInterior.EsPuntoDelRecorrido(this))
         {
-            DecisionsUIManager.Instance.equipoInterior.CompletarPunto(this, other);
+            MissionManager.Instance.equipoInterior.CompletarPunto(this, other);
             return;
         }
 
@@ -106,14 +106,14 @@ public class ObjectiveTrigger : MonoBehaviour
             return;
         }
 
-        string decisionActiva = DecisionsUIManager.Instance.DecisionActualId;
+        string decisionActiva = MissionManager.Instance.DecisionActualId;
         if (string.IsNullOrEmpty(decisionActiva) || decisionActiva.Trim() != decisionIdObjetivo.Trim())
         {
             return;
         }
 
         if (!conservarAlCompletar) gameObject.SetActive(false);
-        DecisionsUIManager.Instance.AvanzarAlSiguientePaso();
+        MissionManager.Instance.AvanzarAlSiguientePaso();
     }
     public void CompletarPorPolicia()
     {
@@ -133,11 +133,11 @@ public class ObjectiveTrigger : MonoBehaviour
             return;
         }
 
-        DecisionsUIManager manager = DecisionsUIManager.Instance;
+        MissionManager manager = MissionManager.Instance;
         if (manager == null || string.IsNullOrEmpty(decisionIdObjetivo) ||
             manager.DecisionActualId != decisionIdObjetivo) return;
         if (manager.equipoInterior != null && manager.equipoInterior.IniciarRecorrido(decisionIdObjetivo, this)) return;
-        manager.RegistrarAccionDialogada(decisionIdObjetivo);
+        manager.gameManager.RegistrarAccionDialogada(manager, decisionIdObjetivo);
         if (!conservarAlCompletar) gameObject.SetActive(false);
         manager.AvanzarAlSiguientePaso();
     }
@@ -152,7 +152,7 @@ public sealed class ObjectiveMarker
     public ObjectiveMarker(Transform objetivo) { this.objetivo = objetivo; }
     public static bool CanShow()
     {
-        DecisionsUIManager decisiones = DecisionsUIManager.Instance;
+        MissionManager decisiones = MissionManager.Instance;
         if (decisiones != null && decisiones.AutobombaEnMovimiento) return false;
         if (decisiones != null && decisiones.panelDecisiones != null &&
             decisiones.panelDecisiones.activeInHierarchy) return false;

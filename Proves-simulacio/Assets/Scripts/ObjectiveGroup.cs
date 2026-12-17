@@ -1,8 +1,8 @@
 using UnityEngine;
 
-public class ObjectiveGroup : MonoBehaviour // Representa un grupo de objetivos que deben completarse para avanzar en la misión
+public class ObjectiveGroup : MonoBehaviour // Representa un grupo de objetivos que deben completarse para avanzar en la misiï¿½n
 {
-    [Header("Configuración del Objetivo")]
+    [Header("Configuraciï¿½n del Objetivo")]
     public string decisionIdObjetivo;
     public bool mostrarProgresoEnHUD = true;
 
@@ -47,29 +47,29 @@ public class ObjectiveGroup : MonoBehaviour // Representa un grupo de objetivos 
 
     public bool IsActiveDecision()
     {
-        if (DecisionsUIManager.Instance == null) return false;
+        if (MissionManager.Instance == null) return false;
 
-        string decisionActiva = DecisionsUIManager.Instance.DecisionActualId;
+        string decisionActiva = MissionManager.Instance.DecisionActualId;
         return !string.IsNullOrEmpty(decisionActiva) && decisionActiva.Trim() == decisionIdObjetivo.Trim();
     }
 
     public void RegistrarPuntoCompletado()
     {
-        if (puntosCompletados == 0 && DecisionsUIManager.Instance.textoObjetivoActual != null) // Guardamos el texto original del objetivo la primera vez que se completa un punto
+        if (puntosCompletados == 0 && MissionManager.Instance.textoObjetivoActual != null) // Guardamos el texto original del objetivo la primera vez que se completa un punto
         {
-            textoBaseObjetivo = DecisionsUIManager.Instance.textoObjetivoActual.text;
+            textoBaseObjetivo = MissionManager.Instance.textoObjetivoActual.text;
         }
 
         puntosCompletados++;
 
-        if (mostrarProgresoEnHUD && DecisionsUIManager.Instance.textoObjetivoActual != null) // Actualizamos el texto del objetivo en el HUD para reflejar el progreso
+        if (mostrarProgresoEnHUD && MissionManager.Instance.textoObjetivoActual != null) // Actualizamos el texto del objetivo en el HUD para reflejar el progreso
         {
-            DecisionsUIManager.Instance.textoObjetivoActual.text = $"{textoBaseObjetivo} ({puntosCompletados}/{puntosTotales})";
+            MissionManager.Instance.textoObjetivoActual.text = $"{textoBaseObjetivo} ({puntosCompletados}/{puntosTotales})";
         }
 
-        if (puntosCompletados >= puntosTotales) // Si se han completado todos los puntos, avanzamos al siguiente paso de la misión
+        if (puntosCompletados >= puntosTotales) // Si se han completado todos los puntos, avanzamos al siguiente paso de la misiï¿½n
         {
-            DecisionsUIManager.Instance.AvanzarAlSiguientePaso();
+            MissionManager.Instance.AvanzarAlSiguientePaso();
             SetActivo(false);
         }
     }
@@ -86,15 +86,15 @@ public class ObjectiveGroup : MonoBehaviour // Representa un grupo de objetivos 
             return textoBaseObjetivo;
         }
 
-        // Si todavía no hemos tocado ningún punto,
+        // Si todavï¿½a no hemos tocado ningï¿½n punto,
         // guardamos el texto que aparece actualmente en el HUD.
-        if (DecisionsUIManager.Instance != null &&
-            DecisionsUIManager.Instance.textoObjetivoActual != null)
+        if (MissionManager.Instance != null &&
+            MissionManager.Instance.textoObjetivoActual != null)
         {
-            return DecisionsUIManager.Instance.textoObjetivoActual.text;
+            return MissionManager.Instance.textoObjetivoActual.text;
         }
 
-        return ""; // Si no hay texto en el HUD, devolvemos una cadena vacía.
+        return ""; // Si no hay texto en el HUD, devolvemos una cadena vacï¿½a.
     }
 
     public void RestoreProgress(int completed, string baseText)
@@ -102,16 +102,16 @@ public class ObjectiveGroup : MonoBehaviour // Representa un grupo de objetivos 
         puntosCompletados = completed;
         textoBaseObjetivo = baseText;
 
-        if (mostrarProgresoEnHUD && IsActiveDecision() && DecisionsUIManager.Instance != null &&
-            DecisionsUIManager.Instance.textoObjetivoActual != null) // Actualizamos el texto del objetivo en el HUD para reflejar el progreso restaurado
+        if (mostrarProgresoEnHUD && IsActiveDecision() && MissionManager.Instance != null &&
+            MissionManager.Instance.textoObjetivoActual != null) // Actualizamos el texto del objetivo en el HUD para reflejar el progreso restaurado
         {
             if (puntosCompletados == 0) // Si no hay puntos completados, mostramos solo el texto base
             {
-                DecisionsUIManager.Instance.textoObjetivoActual.text = textoBaseObjetivo;
+                MissionManager.Instance.textoObjetivoActual.text = textoBaseObjetivo;
             }
             else // Si hay puntos completados, mostramos el texto base junto con el progreso
             {
-                DecisionsUIManager.Instance.textoObjetivoActual.text = $"{textoBaseObjetivo} ({puntosCompletados}/{puntosTotales})";
+                MissionManager.Instance.textoObjetivoActual.text = $"{textoBaseObjetivo} ({puntosCompletados}/{puntosTotales})";
             }
         }
     }

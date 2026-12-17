@@ -64,10 +64,14 @@
     <Compile Include="Assets\Scripts\IInteractuable.cs" />
     <Compile Include="Assets\Scripts\ObjectiveGroupCheckpoint.cs" />
     <Compile Include="Assets\Scripts\OpenableElement.cs" />
+    <Compile Include="Assets\Scripts\MissionManager.cs" />
     <Compile Include="Assets\Scripts\PlayerController.cs" />
     <Compile Include="Assets\Scripts\UIManager.cs" />
+    <Compile Include="Assets\Scripts\VehicleManager.cs" />
+    <Compile Include="Assets\Scripts\PoliceManager.cs" />
     <Compile Include="Assets\Scripts\ObjectiveTrigger.cs" />
     <Compile Include="Assets\Scripts\TimerController.cs" />
+    <Compile Include="Assets\Scripts\AutoescalaDeployment.cs" />
     <Compile Include="Assets\Scripts\DecisionsUIManager.cs" />
     <Compile Include="Assets\Scripts\DialogueData.cs" />
     <Compile Include="Assets\Scripts\ObjectiveGroup.cs" />
@@ -76,9 +80,12 @@
     <Compile Include="Assets\Scripts\DialogueTrigger.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
     <Compile Include="Assets\Scripts\CheckpointManager.cs" />
+    <Compile Include="Assets\Scripts\MissionData.cs" />
     <Compile Include="Assets\Scripts\InteriorTeamController.cs" />
     <Compile Include="Assets\Scripts\DialogueManager.cs" />
+    <Compile Include="Assets\Scripts\MissionUIManager.cs" />
     <Compile Include="Assets\Scripts\PlayerInteraction.cs" />
+    <Compile Include="Assets\Scripts\GameManager.cs" />
     <Compile Include="Assets\Scripts\HotZoneTrigger.cs" />
   </ItemGroup>
   <ItemGroup>

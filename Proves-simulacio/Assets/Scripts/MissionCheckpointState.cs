@@ -19,6 +19,7 @@ public class MissionCheckpointState // Guarda una copia del estado de la misión
     public string objectiveDescription;
     public bool bomberoPrioridadesUsado;
     public bool ventanaD8Abierta;
+    public float progresoDespliegueAutoescala;
     public string decisionEquipoInterior;
     public bool objetivoInteriorPendiente;
     public Vector3 posicionEquipoInterior;
