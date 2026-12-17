@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -5,6 +6,7 @@ using UnityEngine.AI;
 public class ClickToMove : MonoBehaviour
 {
     [SerializeField] private Transform destino;
+    public Transform Destino => destino; // Permite acceder al destino desde otros scripts sin exponerlo públicamente para modificarlo.
 
     private void Start()
     {
