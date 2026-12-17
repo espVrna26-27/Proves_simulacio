@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 public class MissionUIManager : MonoBehaviour
 {
-    internal GameManager gameManager;
+    private GameManager gameManager => MissionManager.Instance != null ? MissionManager.Instance.gameManager : null;
 
     public void MostrarOpciones(StepData paso, GameObject panel, TextMeshProUGUI titulo,
         TextMeshProUGUI descripcion, Button[] botones, Action<DecisionData> seleccionar)

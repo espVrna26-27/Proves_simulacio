@@ -1,10 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class PoliceManager : MonoBehaviour
 {
     private MissionManager manager;
+    private Transform[] salidasPolicia, rutaPoliciaDelante, rutaPoliciaDetras, modelosPolicia;
+    private float escalaInicialPolicia;
     private GameObject cochePolicia;
     private Transform[] policiasCalle;
     private GameObject[] barrerasCalle;
@@ -24,9 +27,14 @@ public class PoliceManager : MonoBehaviour
         accesoSeguridadDelante = delante;
         accesoSeguridadDetras = detras;
         velocidadPolicia = velocidad;
+        salidasPolicia = origen.salidasPolicia;
+        rutaPoliciaDelante = origen.rutaPoliciaDelante;
+        rutaPoliciaDetras = origen.rutaPoliciaDetras;
+        modelosPolicia = origen.modelosPolicia;
+        escalaInicialPolicia = origen.escalaInicialPolicia;
         for (int i = 0; i < escalaPoliciaOriginal.Length; i++)
-            if (policiasCalle != null && i < policiasCalle.Length && policiasCalle[i] != null)
-                escalaPoliciaOriginal[i] = policiasCalle[i].localScale;
+            if (modelosPolicia != null && i < modelosPolicia.Length && modelosPolicia[i] != null)
+                escalaPoliciaOriginal[i] = modelosPolicia[i].localScale;
     }
 
     public void ReanudarPolicias()
@@ -41,7 +49,9 @@ public class PoliceManager : MonoBehaviour
     {
         return cochePolicia != null && policiasCalle != null && policiasCalle.Length >= 2 &&
                barrerasCalle != null && barrerasCalle.Length >= 2 &&
-               policiasCalle[0] != null && policiasCalle[1] != null && barrerasCalle[0] != null && barrerasCalle[1] != null;
+               policiasCalle[0] != null && policiasCalle[1] != null && barrerasCalle[0] != null && barrerasCalle[1] != null &&
+               salidasPolicia != null && salidasPolicia.Length >= 2 && salidasPolicia[0] != null && salidasPolicia[1] != null &&
+               modelosPolicia != null && modelosPolicia.Length >= 2 && modelosPolicia[0] != null && modelosPolicia[1] != null;
     }
 
     public void ConfigurarPuntosPolicia(bool automaticos)
@@ -59,8 +69,18 @@ public class PoliceManager : MonoBehaviour
     {
         for (int i = 0; i < rutasPolicia.Length; i++)
         {
-            if (rutasPolicia[i] != null) StopCoroutine(rutasPolicia[i]);
+            if (rutasPolicia[i] != null)
+                StopCoroutine(rutasPolicia[i]);
+            
             rutasPolicia[i] = null;
+
+            if (policiasCalle != null && i < policiasCalle.Length && policiasCalle[i] != null)
+            {
+                NavMeshAgent agente = policiasCalle[i].GetComponent<NavMeshAgent>();
+
+                if (agente != null && agente.isActiveAndEnabled && agente.isOnNavMesh)
+                    agente.ResetPath();
+            }
         }
     }
 
@@ -87,15 +107,47 @@ public class PoliceManager : MonoBehaviour
     public void IniciarPolicias()
     {
         if (!PoliciaDisponible()) return;
+
         OcultarPolicias();
         cochePolicia.SetActive(true);
+
         for (int i = 0; i < 2; i++)
         {
-            float lado = i == 0 ? -1f : 1f;
-            policiasCalle[i].position = cochePolicia.transform.position + new Vector3(lado * 0.45f, 0.70f, 0f);
-            Vector3 escala = escalaPoliciaOriginal[i];
-            policiasCalle[i].localScale = new Vector3(escala.x, escala.y * 0.45f, escala.z);
-            policiasCalle[i].gameObject.SetActive(true);
+            /*
+            if (salidasPolicia == null || salidasPolicia.Length <= i || salidasPolicia[i] == null ||
+                modelosPolicia == null || modelosPolicia.Length <= i || modelosPolicia[i] == null)
+            {
+                Debug.LogWarning("Falta asignar la salida o el modelo del policía " + i, this);
+                continue;
+            }*/
+
+            Transform policia = policiasCalle[i];
+            NavMeshAgent agente = policia.GetComponent<NavMeshAgent>();
+
+            /*
+            if (agente == null)
+            {
+                Debug.LogWarning("El policía " + policia.name + " necesita un NavMeshAgent.", policia);
+                continue;
+            }*/
+
+            // Posicionamos al policía antes de activarlo.
+            policia.position = salidasPolicia[i].position;
+
+            Vector3 escalaNormal = escalaPoliciaOriginal[i];
+
+            modelosPolicia[i].localScale = new Vector3(escalaNormal.x, escalaNormal.y * escalaInicialPolicia, escalaNormal.z);
+
+            policia.gameObject.SetActive(true);
+
+            /*
+            if (!agente.isOnNavMesh)
+            {
+                Debug.LogWarning("El policía " + policia.name + " no está sobre la NavMesh. Revisa su punto de salida.", policia);
+                continue;
+            }*/
+
+            fasesPolicia[i] = 0;
             rutasPolicia[i] = StartCoroutine(MoverPolicia(i));
         }
     }
@@ -118,43 +170,121 @@ public class PoliceManager : MonoBehaviour
 
     private IEnumerator MoverPolicia(int indice)
     {
-        // El primer frame permite restaurar los objetivos antes de completar ninguno.
+        // Permite que los objetivos terminen de restaurarse
+        // antes de que un policía complete ninguno.
         yield return null;
+
         Transform policia = policiasCalle[indice];
-        while (fasesPolicia[indice] < 4)
+        NavMeshAgent agente = policia.GetComponent<NavMeshAgent>();
+
+        Transform[] ruta = indice == 0 ? rutaPoliciaDelante : rutaPoliciaDetras;
+
+        if (agente == null || !agente.isActiveAndEnabled || !agente.isOnNavMesh)
+        {
+            //Debug.LogWarning("El policía no tiene un agente activo sobre la NavMesh.", policia);
+
+            rutasPolicia[indice] = null;
+            yield break;
+        }
+
+        if (ruta == null || ruta.Length != 2)
+        {
+            Debug.LogWarning("La ruta del policía debe tener dos puntos.", policia);
+
+            rutasPolicia[indice] = null;
+            yield break;
+        }
+
+        agente.isStopped = false;
+
+        while (fasesPolicia[indice] < ruta.Length)
         {
             int fase = fasesPolicia[indice];
-            Vector3 destino = DestinoPolicia(indice, fase);
-            Vector3 posicion = policia.position;
-            if (fase != 0) posicion.y = destino.y;
-            Vector3 direccion = destino - posicion;
-            Vector3 horizontal = Vector3.ProjectOnPlane(direccion, Vector3.up);
-            if (horizontal.sqrMagnitude > 0.0001f) policia.rotation = Quaternion.LookRotation(horizontal, Vector3.up);
-            posicion = Vector3.MoveTowards(posicion, destino, Mathf.Max(0.1f, velocidadPolicia) * Time.deltaTime);
-            if (fase == 0)
+            Transform punto = ruta[fase];
+
+            if (punto == null)
             {
-                float distancia = Mathf.Abs(posicion.x - cochePolicia.transform.position.x);
-                float progreso = Mathf.InverseLerp(0.45f, 1.8f, distancia);
-                Vector3 escala = escalaPoliciaOriginal[indice];
-                policia.localScale = new Vector3(escala.x, escala.y * Mathf.Lerp(0.45f, 1f, progreso), escala.z);
+                //Debug.LogWarning("Falta asignar el punto " + fase + " de la ruta del policía " + policia.name, policia);
+
+                rutasPolicia[indice] = null;
+                yield break;
             }
-            else if ((posicion - destino).sqrMagnitude > 0.01f)
-                posicion.y += Mathf.Abs(Mathf.Sin(Time.time * 12f)) * 0.08f;
-            policia.position = posicion;
-            if ((new Vector2(posicion.x, posicion.z) - new Vector2(destino.x, destino.z)).sqrMagnitude < 0.0025f &&
-                (fase != 0 || Mathf.Abs(posicion.y - destino.y) < 0.05f))
+
+            if (!NavMesh.SamplePosition(punto.position, out NavMeshHit destino, 1f, agente.areaMask))
             {
-                policia.position = destino;
-                policia.localScale = escalaPoliciaOriginal[indice];
-                fasesPolicia[indice]++;
+                //Debug.LogWarning("El punto " + punto.name + " no está cerca de la NavMesh.", punto);
+
+                rutasPolicia[indice] = null;
+                yield break;
             }
+
+            NavMeshPath camino = new NavMeshPath();
+
+            if (!agente.CalculatePath(destino.position, camino) || camino.status != NavMeshPathStatus.PathComplete)
+            {
+                //Debug.LogWarning("El policía " + policia.name + " no puede llegar a " + punto.name, policia);
+
+                rutasPolicia[indice] = null;
+                yield break;
+            }
+
+            if (!agente.SetDestination(destino.position))
+            {
+                //Debug.LogWarning("No se ha podido iniciar la ruta del policía.", policia);
+
+                rutasPolicia[indice] = null;
+                yield break;
+            }
+
+            // Esperar a que Unity calcule la ruta.
             yield return null;
+
+            while (agente.pathPending)
+                yield return null;
+
+            while (agente.isActiveAndEnabled && agente.isOnNavMesh && agente.pathStatus == NavMeshPathStatus.PathComplete &&
+                   agente.remainingDistance > agente.stoppingDistance + 0.05f)
+            {
+                if (fase == 0 && modelosPolicia[indice] != null)
+                {
+                    float distanciaTotal = Vector3.Distance(salidasPolicia[indice].position, destino.position);
+
+                    float distanciaRestante = Vector3.Distance(policia.position, destino.position);
+
+                    float progreso = distanciaTotal > 0.01f ? 1f - Mathf.Clamp01(distanciaRestante / distanciaTotal) : 1f;
+
+                    Vector3 escalaNormal = escalaPoliciaOriginal[indice];
+
+                    modelosPolicia[indice].localScale = new Vector3(escalaNormal.x, escalaNormal.y * Mathf.Lerp(escalaInicialPolicia, 
+                        1f, progreso), escalaNormal.z);
+                }
+
+                yield return null;
+            }
+
+            if (!agente.isActiveAndEnabled ||
+                !agente.isOnNavMesh ||
+                agente.pathStatus != NavMeshPathStatus.PathComplete)
+            {
+                Debug.LogWarning("El policía no ha podido completar su ruta.", policia);
+
+                rutasPolicia[indice] = null;
+                yield break;
+            }
+
+            modelosPolicia[indice].localScale = escalaPoliciaOriginal[indice];
+            fasesPolicia[indice]++;
         }
-        policia.position = DestinoPolicia(indice, 3);
+
+        agente.ResetPath();
+
         barrerasCalle[indice].SetActive(true);
         rutasPolicia[indice] = null;
+
         ObjectiveTrigger objetivo = indice == 0 ? accesoSeguridadDelante : accesoSeguridadDetras;
-        if (objetivo != null) objetivo.CompletarPorPolicia();
+
+        if (objetivo != null)
+            objetivo.CompletarPorPolicia();
     }
 
     public void GuardarPolicias(MissionCheckpointState estado)
@@ -172,7 +302,7 @@ public class PoliceManager : MonoBehaviour
             estado.policiasActivos[i] = policiasCalle[i].gameObject.activeSelf;
             estado.posicionesPolicias[i] = policiasCalle[i].position;
             estado.rotacionesPolicias[i] = policiasCalle[i].rotation;
-            estado.escalasPolicias[i] = policiasCalle[i].localScale;
+            estado.escalasPolicias[i] = modelosPolicia[i].localScale;
             estado.barrerasActivas[i] = barrerasCalle[i].activeSelf;
             estado.fasesPolicias[i] = fasesPolicia[i];
         }
@@ -185,17 +315,36 @@ public class PoliceManager : MonoBehaviour
             estado.rotacionesPolicias == null || estado.rotacionesPolicias.Length < 2 ||
             estado.escalasPolicias == null || estado.escalasPolicias.Length < 2 ||
             estado.barrerasActivas == null || estado.barrerasActivas.Length < 2 ||
-            estado.fasesPolicias == null || estado.fasesPolicias.Length < 2) return;
+            estado.fasesPolicias == null || estado.fasesPolicias.Length < 2) 
+            return;
+
         DetenerPolicias();
         cochePolicia.SetActive(estado.cochePoliciaActivo);
         for (int i = 0; i < 2; i++)
         {
-            policiasCalle[i].position = estado.posicionesPolicias[i];
-            policiasCalle[i].rotation = estado.rotacionesPolicias[i];
-            policiasCalle[i].localScale = estado.escalasPolicias[i];
-            policiasCalle[i].gameObject.SetActive(estado.policiasActivos[i]);
+            Transform policia = policiasCalle[i];
+            NavMeshAgent agente = policia.GetComponent<NavMeshAgent>();
+
+            policia.gameObject.SetActive(false);
+            policia.position = estado.posicionesPolicias[i];
+            policia.rotation = estado.rotacionesPolicias[i];
+
+            modelosPolicia[i].localScale = estado.escalasPolicias[i];
+
+            policia.gameObject.SetActive(estado.policiasActivos[i]);
+
+            if (estado.policiasActivos[i] && agente != null)
+            {
+                if (!agente.isOnNavMesh || !agente.Warp(estado.posicionesPolicias[i]))
+                {
+                    Debug.LogWarning("No se ha podido restaurar al policía sobre la NavMesh.", policia);
+                }
+
+                policia.rotation = estado.rotacionesPolicias[i];
+            }
+
             barrerasCalle[i].SetActive(estado.barrerasActivas[i]);
-            fasesPolicia[i] = Mathf.Clamp(estado.fasesPolicias[i], 0, 4);
+            fasesPolicia[i] = Mathf.Clamp(estado.fasesPolicias[i], 0, 2);
             if (manager.StepActualId == "step_seguretat_inicial" && manager.DecisionActualId == "d5_seguretat_completa" &&
                 estado.policiasActivos[i] && !estado.barrerasActivas[i])
                 rutasPolicia[i] = StartCoroutine(MoverPolicia(i));

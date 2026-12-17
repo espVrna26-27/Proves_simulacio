@@ -28,6 +28,8 @@ public sealed class HotZoneTrigger : MonoBehaviour
                hotZone.ClosestPoint(posicion) == posicion;
     }
 
+    public Vector3 PuntoExterior(Vector3 punto, float margen) => ExteriorPoint(punto, margen);
+
     public Vector3 ExteriorPoint(Vector3 point, float margin)
     {
         margin = Mathf.Max(0f, margin);

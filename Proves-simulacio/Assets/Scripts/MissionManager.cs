@@ -103,6 +103,12 @@ public class MissionManager : MonoBehaviour
     public string StepActualId { get; internal set; }
     public static MissionManager Instance { get; private set; }
 
+    [Header("Rutas NavMesh de la policia")]
+    public Transform[] salidasPolicia = new Transform[2];
+    public Transform[] rutaPoliciaDelante;
+    public Transform[] rutaPoliciaDetras;
+    public Transform[] modelosPolicia = new Transform[2];
+    [Range(0.1f, 1f)] public float escalaInicialPolicia = 0.45f;
     [Header("End Game")]
     [SerializeField] private GameObject endGamePanel;
     public bool PartidaTerminada => endGamePanel != null && endGamePanel.activeSelf;

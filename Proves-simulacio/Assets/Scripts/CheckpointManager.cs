@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class CheckpointManager : MonoBehaviour
 {
@@ -9,7 +10,7 @@ public class CheckpointManager : MonoBehaviour
 
     private CharacterController characterController;
 
-    internal GameManager gameManager;
+    private GameManager gameManager => MissionManager.Instance != null ? MissionManager.Instance.gameManager : null;
 
     // Estado del jugador y del tiempo.
     private Vector3 checkpointPosition;
@@ -19,6 +20,20 @@ public class CheckpointManager : MonoBehaviour
 
     // Estado de la misi�n.
     private MissionCheckpointState missionCheckpoint;
+
+    [Header("Vecinos con NavMesh")]
+    [SerializeField] private ClickToMove[] vecinos;
+
+    private class EstadoVecino
+    {
+        public ClickToMove vecino;
+        public bool activo;
+        public Vector3 posicion;
+        public Quaternion rotacion;
+        public bool estabaCaminando;
+    }
+
+    private readonly List<EstadoVecino> vecinosCheckpoint = new List<EstadoVecino>();
 
     // Estado de los objetivos.
     private readonly List<ObjectiveGroupCheckpoint> gruposCheckpoint = new List<ObjectiveGroupCheckpoint>();
@@ -79,6 +94,7 @@ public class CheckpointManager : MonoBehaviour
 
         SaveObjectivesState();
         SaveDialoguesState();
+        GuardarVecinos();
 
         hasCheckpoint = true;
         Debug.Log("Checkpoint creado");
@@ -108,6 +124,7 @@ public class CheckpointManager : MonoBehaviour
         RestoreCheckpointState(missionCheckpoint);
         RestoreObjectivesState();
         RestoreDialoguesState();
+        RestaurarVecinos();
 
         Debug.Log("Volviendo al checkpoint");
     }
@@ -338,6 +355,74 @@ public class CheckpointManager : MonoBehaviour
             if (estado.Key != null)
             {
                 estado.Key.RestoreYaUsado(estado.Value);
+            }
+        }
+    }
+
+
+    private void GuardarVecinos()
+    {
+        vecinosCheckpoint.Clear();
+
+        if (vecinos == null) return;
+
+        foreach (ClickToMove vecino in vecinos)
+        {
+            if (vecino == null) continue;
+
+            NavMeshAgent agente = vecino.GetComponent<NavMeshAgent>();
+
+            bool caminando = agente != null &&
+                             agente.isActiveAndEnabled &&
+                             agente.isOnNavMesh &&
+                             (agente.pathPending || agente.hasPath);
+
+            vecinosCheckpoint.Add(new EstadoVecino
+            {
+                vecino = vecino,
+                activo = vecino.gameObject.activeSelf,
+                posicion = vecino.transform.position,
+                rotacion = vecino.transform.rotation,
+                estabaCaminando = caminando
+            });
+        }
+    }
+
+    private void RestaurarVecinos()
+    {
+        foreach (EstadoVecino estado in vecinosCheckpoint)
+        {
+            if (estado.vecino == null) continue;
+
+            GameObject objeto = estado.vecino.gameObject;
+            NavMeshAgent agente = objeto.GetComponent<NavMeshAgent>();
+
+            objeto.SetActive(false);
+
+            objeto.transform.position = estado.posicion;
+            objeto.transform.rotation = estado.rotacion;
+
+            objeto.SetActive(estado.activo);
+
+            if (!estado.activo || agente == null)
+                continue;
+
+            if (!agente.isOnNavMesh || !agente.Warp(estado.posicion))
+            {
+                Debug.LogWarning(
+                    "No se ha podido restaurar al vecino sobre la NavMesh.",
+                    objeto
+                );
+
+                continue;
+            }
+
+            objeto.transform.rotation = estado.rotacion;
+            agente.ResetPath();
+
+            if (estado.estabaCaminando && estado.vecino.Destino != null)
+            {
+                agente.SetDestination(estado.vecino.Destino.position);
             }
         }
     }

@@ -10,7 +10,7 @@ public class DialogueManager : MonoBehaviour
 {
     public static DialogueManager Instance { get; private set; }
 
-    internal GameManager gameManager;
+    private GameManager gameManager => MissionManager.Instance != null ? MissionManager.Instance.gameManager : null;
 
     public static event Action OnDialogueStarted;
     public static event Action OnDialogueEnded;
